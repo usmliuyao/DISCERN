@@ -1,5 +1,5 @@
 {
- "definition": "oracle = the relevant candidates of the SAME decoded list moved to the top in their original order; MRR_mls (GEAR's multi-label MRR) and R@20 of the decoded order and of the oracle order; GEAR-rule epochs; instrument = the stored trainer predictions (GEAR-protocol read)",
+ "definition": "oracle = the relevant candidates of the SAME decoded list moved to the top in their original order; MRR_mls (multi-label MRR) and R@20 of the decoded order and of the oracle order; selected epochs; from the stored trainer predictions",
  "LeCaRDv2 LC_base_g e17": {
   "n": 54,
   "MRR_mls_decoded": 0.1844,

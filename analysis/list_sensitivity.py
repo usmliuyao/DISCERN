@@ -12,14 +12,14 @@ Reads archived test predictions only. Gates: every decoded identifier is
 registered in the release identifier map, and a pair enters the tau average
 only when the two lists share at least four cases.
 
-Usage: python3 sniff/list_sensitivity.py [--json OUT]
+Usage: python3 analysis/list_sensitivity.py [--json OUT]
 """
 import argparse, collections, itertools, json, statistics
 
 E = "GEAR/Seq_ids/ELAM/decode_tree/"
 L = "GEAR/Seq_ids/LeCaRD_version2/decode_tree/"
-R = "paper1_jcm/results_G_elam_jcmc_20260905/ex_results_ELAM"
-C = "results_A_20260905/work3/ex/results/LeCaRD_version2"
+R = "results/ELAM"
+C = "results/LeCaRDv2"
 ARMS = [("ELAM", "base",    "s42", E, f"{R}/V2_base_s42_test_results.json",  5),
         ("ELAM", "base",    "s44", E, f"{R}/V2_base_s44_test_results.json",  5),
         ("ELAM", "base",    "s45", E, f"{R}/V2_base_s45_test_results.json",  8),
@@ -69,7 +69,7 @@ def tau(a, b, shared):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--json", default="paper1_jcm/paper_journal/figures/data/list_sensitivity.json")
+    ap.add_argument("--json", default="data/list_sensitivity.json")
     a = ap.parse_args()
     out = {"source": "archived test predictions; pairs of test queries whose decoded candidate set "
                      "is dominated by the same charge; Jaccard over the deduplicated case lists and "

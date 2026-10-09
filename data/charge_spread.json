@@ -1,5 +1,5 @@
 {
-  "source": "archived test predictions at the GEAR-rule checkpoints; charge = field 1 of the release identifier 0_<charge>_<case>_1, validated by gates G1-G3 against Seq_ids/<ds>/decode_tree/{index.json,2New.json}",
+  "source": "archived test predictions at the selected checkpoints; charge = field 1 of the release identifier 0_<charge>_<case>_1, validated by gates G1-G3 against Seq_ids/<ds>/decode_tree/{index.json,2New.json}",
   "gates": {
     "LeCaRDv2": {
       "charges_in_index": 100,
@@ -157,7 +157,7 @@
     },
     {
       "dataset": "LeCaRDv2",
-      "arm": "ID-only",
+      "arm": "w/o similarity",
       "file": "LC_jcm_g_test_results.json",
       "epoch": 20,
       "queries": 54,

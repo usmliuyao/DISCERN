@@ -21,28 +21,28 @@ Gates, asserted before any statistic is printed:
   G2 every decoded identifier is registered in the release identifier map;
   G3 exposure counts training queries only (evaluated test and dev held out).
 
-Usage: python3 sniff/order_probe.py [--json OUT] [--boot 2000]
+Usage: python3 analysis/order_probe.py [--json OUT] [--boot 2000]
 """
 import argparse, collections, itertools, json, random, statistics, os
-SANITIZED = os.environ.get('SANITIZED', '1') == '1'   # default since 09-30: exposure = training labels after held-out removal
+SANITIZED = os.environ.get('SANITIZED', '1') == '1'   # exposure = training labels after held-out removal
 
 ELAM = dict(
     key="GEAR/dataset/ELAM/ELAM_key_src/", tree="GEAR/Seq_ids/ELAM/decode_tree/",
-    arms=[("base s42", "paper1_jcm/results_G_elam_jcmc_20260905/ex_results_ELAM/V2_base_s42_test_results.json", 5),
-          ("base s44", "paper1_jcm/results_G_elam_jcmc_20260905/ex_results_ELAM/V2_base_s44_test_results.json", 5),
-          ("base s45", "paper1_jcm/results_G_elam_jcmc_20260905/ex_results_ELAM/V2_base_s45_test_results.json", 8),
-          ("DISCERN s42", "paper1_jcm/results_G_elam_jcmc_20260905/ex_results_ELAM/V2_jcmc_s42_test_results.json", 3),
-          ("DISCERN s44", "paper1_jcm/results_G_elam_jcmc_20260905/ex_results_ELAM/V2_jcmc_s44_test_results.json", 10),
-          ("DISCERN s45", "paper1_jcm/results_G_elam_jcmc_20260905/ex_results_ELAM/V2_jcmc_s45_test_results.json", 6),
-          ("ID-only s42", "paper1_jcm/results_G_elam_jcmc_20260905/ex_results_ELAM/V2_jcm_s42_test_results.json", 7),
-          ("ID-only s44", "paper1_jcm/results_G_elam_jcmc_20260905/ex_results_ELAM/V2_jcm_s44_test_results.json", 6),
-          ("ID-only s45", "paper1_jcm/results_G_elam_jcmc_20260905/ex_results_ELAM/V2_jcm_s45_test_results.json", 10)])
+    arms=[("base s42", "results/ELAM/V2_base_s42_test_results.json", 5),
+          ("base s44", "results/ELAM/V2_base_s44_test_results.json", 5),
+          ("base s45", "results/ELAM/V2_base_s45_test_results.json", 8),
+          ("DISCERN s42", "results/ELAM/V2_jcmc_s42_test_results.json", 3),
+          ("DISCERN s44", "results/ELAM/V2_jcmc_s44_test_results.json", 10),
+          ("DISCERN s45", "results/ELAM/V2_jcmc_s45_test_results.json", 6),
+          ("w/o similarity s42", "results/ELAM/V2_jcm_s42_test_results.json", 7),
+          ("w/o similarity s44", "results/ELAM/V2_jcm_s44_test_results.json", 6),
+          ("w/o similarity s45", "results/ELAM/V2_jcm_s45_test_results.json", 10)])
 LECARD = dict(
     key="GEAR/dataset/LeCaRD_version2/LeCaRD_version2_key_src/",
     tree="GEAR/Seq_ids/LeCaRD_version2/decode_tree/",
-    arms=[("base e17", "results_A_20260905/work3/ex/results/LeCaRD_version2/LC_base_g_test_results.json", 17),
-          ("DISCERN e19", "results_A_20260905/work3/ex/results/LeCaRD_version2/LC_jcmc_g_test_results.json", 19),
-          ("ID-only e20", "results_A_20260905/work3/ex/results/LeCaRD_version2/LC_jcm_g_test_results.json", 20)])
+    arms=[("base e17", "results/LeCaRDv2/LC_base_g_test_results.json", 17),
+          ("DISCERN e19", "results/LeCaRDv2/LC_jcmc_g_test_results.json", 19),
+          ("w/o similarity e20", "results/LeCaRDv2/LC_jcm_g_test_results.json", 20)])
 
 
 def id_map(tree):
@@ -160,7 +160,7 @@ def run(cfg, which, boot, rng):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--json", default="paper1_jcm/paper_journal/figures/data/order_probe.json")
+    ap.add_argument("--json", default="data/order_probe.json")
     ap.add_argument("--boot", type=int, default=2000)
     a = ap.parse_args()
     rng = random.Random(0)
@@ -189,7 +189,7 @@ def main():
     keys = ("exposure", "relevance", "exposure_equal_relevance", "relevance_equal_exposure",
             "exposure_equal_relevance_same_judgment", "relevance_equal_exposure_same_judgment",
             "conflict_exposure_first", "conflict_exposure_first_same_judgment")
-    for tag in ("base", "DISCERN", "ID-only"):
+    for tag in ("base", "DISCERN", "w/o similarity"):
         el = [r for r in out["arms"] if r["dataset"] == "ELAM" and r["arm"].startswith(tag)]
         out["ELAM_mean_3_seeds_" + tag] = {k: round(statistics.mean(r[k] for r in el), 4) for k in keys}
     el = [r for r in out["arms"] if r["dataset"] == "ELAM" and r["arm"].startswith("base")]
@@ -201,7 +201,7 @@ def main():
     json.dump(out, open(a.json, "w"), indent=2, ensure_ascii=False)
     print("\n  ELAM 3-seed means, base   :", out["ELAM_mean_3_seeds_base"])
     print("  ELAM 3-seed means, DISCERN:", out["ELAM_mean_3_seeds_DISCERN"])
-    print("  ELAM 3-seed means, ID-only:", out["ELAM_mean_3_seeds_ID-only"])
+    print("  ELAM 3-seed means, w/o similarity:", out["ELAM_mean_3_seeds_w/o similarity"])
     print("  wrote", a.json)
 
 

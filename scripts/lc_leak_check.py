@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""LeCaRDv2 held-out leak check (CPU) before launching LC_base / LC_jcm in work3. Builds the training data exactly as the runner would (same config,
+"""LeCaRDv2 held-out leak check (CPU) before training. Builds the training data exactly as the runner would (same config,
 same PrepareData) and scans every training row: (a) no input text equals a dev/test QUERY text (or contains its first 200 chars); (b) no dev/test
 qid appears anywhere in the training rows' targets/labels (as a string or as an encoded id); (c) dev ∩ test = ∅; (d) counts. Exit 0 = clean."""
 import sys, json, collections, argparse

@@ -70,7 +70,7 @@
    ]
   ]
  },
- "prediction_files": "paper1_jcm/results_G_elam_jcmc_20260905/ex_results_ELAM/V2_{base|jcmc}_{seed}_test_results.json",
+ "prediction_files": "results/ELAM/V2_{base|jcmc}_{seed}_test_results.json",
  "exposure_definition": "number of training queries (test and dev held out) for which the case is labelled relevant (atomicId_labels_2&1_dict.json)",
  "baseline_top5_s42": [
   "7ca8bd74-3eab-8e7d-e087-0dd460999a82",
@@ -468,16 +468,16 @@
    "bottom10_mean": 2.9,
    "spearman_rank_exposure": -0.64
   },
-  "note": "exposure of the 30 decoded cases under prefix 24 in rank order; computed 2026-09-28 from the base prediction files with the pick_example.py loaders"
+  "note": "exposure of the 30 decoded cases under prefix 24 in rank order"
  },
  "ranks_highest_grade_by_arm": {
-  "source": "sniff exposure/probe arms, recomputed 2026-09-30",
+  "source": "analysis/exposure_facts.py",
   "baseline": [
    8,
    11,
    12
   ],
-  "ID-only": [
+  "w/o similarity": [
    5,
    5,
    4
@@ -499,6 +499,6 @@
  },
  "exposure_sanitized": {
   "4b5e46cb-65ab-53ca-9d17-0f3fa1c5c0ec": 0,
-  "note": "held-out case: removed from every training label list, so its training exposure is 0 (was reported as 2)"
+  "note": "held-out case: removed from every training label list, so its training exposure is 0"
  }
 }

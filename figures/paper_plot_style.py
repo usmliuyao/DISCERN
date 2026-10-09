@@ -1,4 +1,4 @@
-"""Shared style for every data figure of the DISCERN paper (paper-figure skill, 2026-10-01).
+"""Shared style for the data figures (Figures 2 and 4).
 Matches the paper body (Computer Modern, sn-jnl \\textwidth = 372pt = 5.15in). Colour = model, fixed across figures."""
 import json, matplotlib
 matplotlib.use("Agg")
@@ -18,10 +18,10 @@ plt.rcParams.update({
 })
 TW = 5.15                       # \textwidth in inches
 D = "../data/"
-OUT = "../"
+OUT = "./"
 # colour = model, identical in every figure; luminance differs so the three survive grey-scale printing
-C = {"base": "#8c96a3", "idonly": "#e07a5f", "discern": "#24528c"}   # unified paper palette 2026-10-02: slate / coral / blue (same as Fig. 1 and Fig. 3)
-LAB = {"base": r"GEAR$^{*}$", "idonly": "DISCERN w/o similarity", "discern": "DISCERN"}
+C = {"base": "#8c96a3", "wo_sim": "#e07a5f", "discern": "#24528c"}   # slate / coral / blue, as in Figures 1 and 3
+LAB = {"base": "GEAR", "wo_sim": "DISCERN w/o similarity", "discern": "DISCERN"}
 EDGE = "#4d4d4d"
 DS = {"ELAM": "#2f7a72", "LeCaRDv2": "#8cc5bd"}   # one teal hue, two shades: datasets never clash with model colours   # dataset colours, used only where one model is shown (Fig. 2)
 GREEN = "#2e7d4f"
@@ -49,7 +49,7 @@ def save(fig, name):
     fig.savefig(OUT + name + ".pdf"); plt.close(fig); print("saved", name)
 
 def probe(PR, dataset, arm):
-    """arm in base / ID-only / DISCERN; ELAM = mean of three runs."""
+    """arm in base / w/o similarity / DISCERN; ELAM = mean of three runs."""
     if dataset == "ELAM":
         return PR[f"ELAM_mean_3_seeds_{arm}"]
     return [x for x in PR["arms"] if x["dataset"] == "LeCaRDv2" and x["arm"].startswith(arm)][0]

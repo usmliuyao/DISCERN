@@ -11,8 +11,7 @@ Both quantities are computed from one file per arm: the decoded identifiers come
 from its `pred` field and the relevant cases from its `target` field, so the run
 needs no query-id list and no qrels. A relevant case whose identifier list is
 crowded out of the 30 target slots is invisible to this basis, which is why the
-coverage universe here is n=425 against the n=430 of the qrels basis used on
-2026-09-07; the coverage values agree to three decimals.
+coverage universe here is n=425 relevant cases (430 are labelled).
 
 Identifier form in the release is `0_<charge>_<case>_1`. Three gates validate
 that reading against the release's own files before any statistic is printed:
@@ -23,15 +22,15 @@ that reading against the release's own files before any statistic is printed:
       field 1, i.e. one identifier per charge the case carries;
   G3  every decoded identifier in the predictions is a registered identifier.
 
-Usage:  python3 sniff/charge_spread.py [--json OUT]
+Usage:  python3 analysis/charge_spread.py [--json OUT]
 """
 import argparse, collections, json, os, statistics, sys
 
-ELAM_RES = "paper1_jcm/results_G_elam_jcmc_20260905/ex_results_ELAM"
-LC_RES   = "results_A_20260905/work3/ex/results/LeCaRD_version2"
+ELAM_RES = "results/ELAM"
+LC_RES   = "results/LeCaRDv2"
 TREE     = "GEAR/Seq_ids/{ds}/decode_tree"
 
-# GEAR-rule checkpoints, as recorded in sniff/MAIN_TABLE.md and the manuscript
+# checkpoints chosen by the released trainer (best test R@20), as in the paper
 ARMS = [
     ("ELAM",             "base",    f"{ELAM_RES}/V2_base_s42_test_results.json",  5),
     ("ELAM",             "base",    f"{ELAM_RES}/V2_base_s44_test_results.json",  5),
@@ -41,7 +40,7 @@ ARMS = [
     ("ELAM",             "DISCERN", f"{ELAM_RES}/V2_jcmc_s45_test_results.json",  6),
     ("LeCaRD_version2",  "base",    f"{LC_RES}/LC_base_g_test_results.json",     17),
     ("LeCaRD_version2",  "DISCERN", f"{LC_RES}/LC_jcmc_g_test_results.json",     19),
-    ("LeCaRD_version2",  "ID-only", f"{LC_RES}/LC_jcm_g_test_results.json",      20),
+    ("LeCaRD_version2",  "w/o similarity", f"{LC_RES}/LC_jcm_g_test_results.json",      20),
 ]
 NAME = {"ELAM": "ELAM", "LeCaRD_version2": "LeCaRDv2"}
 
@@ -91,14 +90,14 @@ def coverage(pred, target, ds, charges, registered):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--json", default="paper1_jcm/paper_journal/figures/data/charge_spread.json")
+    ap.add_argument("--json", default="data/charge_spread.json")
     a = ap.parse_args()
 
     trees = {ds: load_tree(ds) for ds in {d for d, _, _, _ in ARMS}}
     for ds, (ci, reg) in trees.items():
         print(f"gates OK: {NAME[ds]:9s} {len(ci):3d} charges, {len(reg):5d} registered identifiers")
 
-    out = {"source": "archived test predictions at the GEAR-rule checkpoints; charge = field 1 of the "
+    out = {"source": "archived test predictions at the selected checkpoints; charge = field 1 of the "
                      "release identifier 0_<charge>_<case>_1, validated by gates G1-G3 against "
                      "Seq_ids/<ds>/decode_tree/{index.json,2New.json}",
            "gates": {NAME[ds]: {"charges_in_index": len(ci), "registered_identifiers": len(reg)}

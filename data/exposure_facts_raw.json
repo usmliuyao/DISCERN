@@ -42,7 +42,7 @@
     ]
    }
   },
-  "ID-only - base": {
+  "w/o similarity - base": {
    "2-4": {
     "n_queries": 38,
     "dMRR": -0.0077,

@@ -1,5 +1,5 @@
 {
- "computed": "2026-09-07 01:20 from the released data files in GEAR/dataset (local copy) and the work4 dev split",
+ "source": "Released data files of GEAR (dataset/ELAM/ELAM_key_src, dataset/LeCaRD_version2/LeCaRD_version2_key_src) and the 150-query ELAM development split.",
  "ELAM": {
   "labelled_queries": 1762,
   "train_queries": 1465,
@@ -8,10 +8,9 @@
   "cases_atomicIds": 2363,
   "relevant_per_query_test": 2.46,
   "relevant_per_query_all": 3.84,
-  "relevant_per_query_train": 4.12,
-  "source": "ELAM_key_src/atomicId_labels_2&1_dict.json, test_set.json, atomicIds.json; dev split = results_G_elam_jcmc_20260905/dev_set_work4.json"
+  "relevant_per_query_train": 4.12
  },
- "LeCaRDv2_released_subset": {
+ "LeCaRDv2": {
   "labelled_queries": 653,
   "train_queries": 599,
   "test_entries": 92,
@@ -21,7 +20,6 @@
   "charge_case_identifiers": 2090,
   "charges": 100,
   "relevant_per_query_all": 4.86,
-  "relevant_per_query_test": 7.96,
-  "source": "LeCaRD_version2_key_src/labels.json, test_qids.json, pid_charges.json, total_crimes.json; distinct_texts from sniff/P13_CLAIM_CARD.md line 133 (duplicate text)"
+  "relevant_per_query_test": 7.96
  }
 }

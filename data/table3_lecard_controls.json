@@ -1,110 +1,5 @@
 {
- "source": "refine-logs/EXPERIMENT_RESULTS.md M3 (controls table on the content-aware e19 checkpoint, fixed instrument PYTHONHASHSEED=0/fp32/batch 1; baseline e17 and ID-only e20 rows; full-pool BM25) and sniff/MAIN_TABLE.md",
- "block1_content_aware_checkpoint_candidates": {
-  "candidate_source": "DISCERN e19, its own 30 constrained beams",
-  "R30_cap": 0.478,
-  "rows": [
-   [
-    "DISCERN: s_ID + w\u00b7content (w = 1.253)",
-    0.061,
-    0.203,
-    0.3,
-    0.43,
-    0.234
-   ],
-   [
-    "C1 identifier order only (w = 0)",
-    0.034,
-    0.159,
-    0.234,
-    0.379,
-    0.186
-   ],
-   [
-    "C2 content only",
-    0.066,
-    0.194,
-    0.288,
-    0.42,
-    0.229
-   ],
-   [
-    "C3 within-charge (charge blocks in identifier order, content inside)",
-    0.061,
-    0.189,
-    0.282,
-    0.427,
-    0.218
-   ],
-   [
-    "BM25 on the same 30 candidates",
-    0.064,
-    0.219,
-    0.328,
-    0.444,
-    0.274
-   ]
-  ],
-  "instrument": "fixed deterministic instrument (PYTHONHASHSEED=0, fp32, batch 1, sorted queries)"
- },
- "block2_other_checkpoints_own_candidates": {
-  "instrument": "fixed deterministic instrument; R@1/5/10 for the ID-only checkpoint were not read under it",
-  "rows": [
-   [
-    "GEAR (official code, ours) e17, own candidates (cap 0.487)",
-    0.039,
-    0.174,
-    0.245,
-    0.405,
-    0.188
-   ],
-   [
-    "DISCERN (ID-only) e20, own candidates (cap 0.476)",
-    null,
-    null,
-    null,
-    0.3915,
-    0.1851
-   ],
-   [
-    "C4 untrained-encoder cosine on the ID-only checkpoint's candidates (R@20 / MRR)",
-    null,
-    null,
-    null,
-    0.418,
-    0.24
-   ],
-   [
-    "C4 untrained-encoder cosine on the baseline checkpoint's candidates (R@20 / MRR)",
-    null,
-    null,
-    null,
-    0.429,
-    0.227
-   ]
-  ]
- },
- "block3_full_pool": {
-  "rows": [
-   [
-    "BM25, released data, full pool (ours)",
-    0.088,
-    0.319,
-    0.486,
-    0.618,
-    0.266
-   ],
-   [
-    "BM25 as printed in the baseline paper",
-    0.0435,
-    0.1452,
-    0.2549,
-    0.39,
-    0.1862
-   ]
-  ],
-  "note": "printed row not reproducible from the release; no cause attributed"
- },
+ "source": "The 30 cases DISCERN retrieves for each of the 54 LeCaRDv2 test queries, re-ranked with parts of the two-level score removed (scripts/lc_controls.py; deterministic re-run with PYTHONHASHSEED=0, fp32, batch 1).",
  "columns": [
   "R@1",
   "R@5",
@@ -112,30 +7,38 @@
   "R@20",
   "MRR_mls"
  ],
- "paired_delta_vs_reproduced_baseline": {
-  "DISCERN": {
-   "dMRR": 0.0501,
-   "ci": [
-    -0.006,
-    0.106
-   ],
-   "p": 0.083,
-   "dR20": 0.0311,
-   "ci_r20": [
-    -0.027,
-    0.08
-   ]
-  },
-  "ID-only": {
-   "dMRR": 0.003,
-   "ci": [
-    -0.048,
-    0.044
-   ],
-   "dR20": -0.017
-  }
- },
- "gear_protocol_reads_for_reference": {
-  "note": "GEAR-protocol (trainer) reads of the same checkpoints, a different instrument: baseline e17 R@20 0.4041 / MRR 0.1844 / R@30 0.4881; ID-only e20 0.3874 / 0.1871 / 0.4746; DISCERN e19 0.4352 / 0.2345 / 0.4873"
- }
+ "rows": [
+  [
+   "DISCERN (two-level score)",
+   0.061,
+   0.203,
+   0.3,
+   0.43,
+   0.234
+  ],
+  [
+   "w/o similarity term (generation probability only)",
+   0.034,
+   0.158,
+   0.234,
+   0.379,
+   0.186
+  ],
+  [
+   "w/o generation probability (similarity only)",
+   0.066,
+   0.194,
+   0.288,
+   0.42,
+   0.229
+  ],
+  [
+   "similarity within each predicted charge only",
+   0.061,
+   0.189,
+   0.282,
+   0.427,
+   0.218
+  ]
+ ]
 }

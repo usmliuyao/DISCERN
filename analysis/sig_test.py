@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Per-query MRR_mls from the archived test predictions, and a paired randomization (sign-flip) test
-DISCERN vs reproduced GEAR for the main table. Writes paper1_jcm/paper_journal/figures/data/sig_test.json.
+DISCERN vs reproduced GEAR for the main table. Writes data/sig_test.json.
 
 MRR_mls follows GEAR/model/metric.py _MRR(mode='multi_labels'): decoded identifiers are mapped to cases
 (release map decode_tree/2New.json), duplicates dropped in order (the released evaluation deduplicates to
@@ -10,7 +10,7 @@ Gate: the per-arm mean must reproduce the main-table value to 4 decimals, else a
 ELAM: the per-query values are averaged over the three seeds, then tested (147 queries).
 LeCaRDv2: one run (54 queries). Sign-flip test, 100,000 permutations, two-sided, seed 0."""
 import json, sys, random, statistics
-sys.path.insert(0, "sniff")
+sys.path.insert(0, "analysis")
 from order_probe import ELAM, LECARD, id_map, qids_of, golds_of
 
 def per_query(path, ep, i2c, labels=None):
@@ -59,4 +59,4 @@ for name, cfg in (("ELAM", ELAM), ("LeCaRDv2", LECARD)):
     p = signflip([t[q] - b[q] for q in qs])
     res[name] = {"n_queries": len(qs), "base": mb, "discern": mt, "delta": mt - mb, "p_signflip": p}
     print(f"  delta {mt-mb:+.4f}  p = {p:.4f}")
-json.dump(res, open("paper1_jcm/paper_journal/figures/data/sig_test.json", "w"), indent=1)
+json.dump(res, open("data/sig_test.json", "w"), indent=1)

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Evidence for the data facts the paper states (claim audit 2026-09-30).
+"""Evidence for the data facts the paper states .
 Reads only the released GEAR files and the saved LeCaRDv2 baseline test predictions; writes
-paper1_jcm/paper_journal/figures/data/data_facts.json.
- - input window: GEAR joins a text's sentences and keeps the first max_input_len = 512 characters
+data/data_facts.json.
+ - input window: the released data loader joins a text's sentences and keeps the first max_input_len = 512 characters
    (GEAR/data_loader/data_loaders.py:79-144, ex/config/*/GO.json); ELAM uses atomicId_sentences_dict_noh.json.
    "reaches the reasoning" = the court's reasoning marker 本院认为 lies inside the window.
  - charges per case: pid_charges.json.
@@ -39,9 +39,9 @@ tq = set(ld(LK + "test_qids.json"))
 out["LeCaRDv2"]["test_queries"] = window_share([qs[q] for q in tq if q in qs])
 # identifiers are 0_<charge>_<leaf>_1 and the LeCaRDv2 leaf is one number per case, so a case = its leaf;
 # exposure = Eq. (5): number of training queries whose benchmark labels mark the case relevant (labels.json, test queries held out),
-# the same definition as sniff/order_probe.py; the saved train targets are cut to 30 identifiers and would drop labels
+# the same definition as analysis/order_probe.py; the saved train targets are cut to 30 identifiers and would drop labels
 leaf = lambda i: i.split("_")[2]
-RD = R + "results_A_20260905/work3/ex/results/LeCaRD_version2/"
+RD = R + "results/LeCaRDv2/"
 ep = sys.argv[1] if len(sys.argv) > 1 else "17"
 tr = ld(RD + "LC_base_g_train_results.json"); tr = tr[sorted(tr, key=int)[-1]]   # targets do not depend on the epoch
 tq_targets = collections.defaultdict(set)                                             # one row per (query, sample); dedupe by query
@@ -61,5 +61,5 @@ for q, t, p in zip(d["atomic_id"], d["target"], d["pred"]):
         bins[b][0] += g in top; bins[b][1] += 1
 out["LeCaRDv2"]["baseline_R20_by_exposure"] = {"epoch": ep, "train_queries": len(tq_targets), "test_queries": len(d["atomic_id"]),
     "bins": {b: {"hit": h, "n": m, "rate": h / m} for b, (h, m) in sorted(bins.items())}}
-json.dump(out, open(R + "paper1_jcm/paper_journal/figures/data/data_facts.json", "w"), ensure_ascii=False, indent=1)
+json.dump(out, open(R + "data/data_facts.json", "w"), ensure_ascii=False, indent=1)
 print(json.dumps(out, ensure_ascii=False, indent=1))

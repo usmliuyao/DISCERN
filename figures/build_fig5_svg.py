@@ -1,11 +1,11 @@
-"""Figure 5 (case study) SVG master: the first twelve cases of the running example under three models (run 1).
-Same style as Fig. 1 / Fig. 3. Canvas 1100 px (1 px = 0.448 pt at 174 mm), smallest font 18 px.
-Data: paper_journal/figures/data/example_lists.json. Run: python3 build_fig5_svg.py -> fig5_master.svg/.pdf/_preview.png"""
+"""Figure 5 (case study): the first twelve cases of Example 1 under three models (first training run).
+Same style as Figs 1 and 3. Canvas 1100 px (1 px = 0.448 pt at 174 mm), smallest font 18 px.
+Data: data/example_lists.json. Run from figures/: python3 build_fig5_svg.py -> Fig5.svg/.pdf/_preview.png"""
 import json
 from svglib import *
 
-EX = json.load(open("../paper_journal/figures/data/example_lists.json"))
-COLS = [("base s42", "Charge-first generative retrieval", "#eef1f4"), ("ID-only s42", "DISCERN w/o similarity term", "#e07a5f"),
+EX = json.load(open("../data/example_lists.json"))
+COLS = [("base s42", "Charge-first generative retrieval", "#eef1f4"), ("w/o similarity s42", "DISCERN w/o similarity term", "#e07a5f"),
         ("DISCERN s42", "DISCERN", "#24528c")]
 # short fact phrase and category of every case in the three top-12 lists (read from the ELAM texts)
 FACT = {"1755": ("licences sold", "lic"), "1787": ("licences sold", "lic"), "1758": ("licences sold", "lic"),
@@ -108,5 +108,5 @@ text(X0 + 48, y, "popularity: training queries with the case labelled relevant",
 xx = X0 + 48 + tw("popularity: training queries with the case labelled relevant", F) + 40
 pill_at(xx + 24, y - 6, "13th", C["sub"]); text(xx + 58, y, "rank in the adjacent list, outside its top 12", F)
 end()
-save("fig5_master", W, H)
+save("Fig5", W, H)
 print("ok")

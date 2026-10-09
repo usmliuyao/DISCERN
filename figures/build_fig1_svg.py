@@ -1,6 +1,6 @@
-"""Figure 1 SVG master, version A (full page, sideways), v2: lettering >= 8 pt at 174 mm.
-Canvas 1100 px wide (1 px = 0.448 pt at 174 mm), smallest font 18 px. Data: paper, first training run, seed 42.
-Old 1600 px layout: build_fig1_svg_v1.py.  Run: python3 build_fig1_svg.py -> fig1_master.svg/.pdf/_preview.png"""
+"""Figure 1 (Example 1 under charge-first generative retrieval and under DISCERN), drawn as SVG and converted to PDF.
+Canvas 1100 px wide (1 px = 0.448 pt at 174 mm), smallest font 18 px. Data: the first training run (seed 42).
+Run from figures/: python3 build_fig1_svg.py -> Fig1.svg/.pdf/_preview.png"""
 from svglib import *
 C.update(dict(purple="#44546a", lav_bg="#f4f6f8"))  # no purple: charge/decoding in dark slate
 
@@ -82,7 +82,7 @@ def card(x, y, rank, cid, row):
         add(f'<circle cx="{x + 12 + d * 9.6}" cy="{y + 112}" r="3.6" fill="{C.get("expo", "#c9a227")}"/>')
     bw = 86 if rel else 108
     rect(x + CW / 2 - bw / 2, y + 120, bw, 22, C["green"] if rel else "#e6e6e6", r=11)
-    text(x + CW / 2, y + 137, "relevant" if rel else "not labelled", F, "white" if rel else "#555555", bold=rel, anchor="middle")
+    text(x + CW / 2, y + 137, "relevant" if rel else "non-relevant", F, "white" if rel else "#555555", bold=rel, anchor="middle")
     add("</g>")
 
 def row(gid, y, title, formula, items, tint, edge, tcol, outcome, ok, rid):
@@ -121,5 +121,5 @@ add(f'<circle cx="28" cy="568" r="5" fill="#c9a227"/>'); text(40, 574, "one trai
 text(40, 596, "with the case", F)
 text(40, 618, "labelled relevant", F)
 end()
-save("fig1_master", W, H)
+save("Fig1", W, H)
 print("ok")

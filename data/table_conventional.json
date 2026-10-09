@@ -1,0 +1,32 @@
+{
+ "source": "Test predictions at the same checkpoints as Table 4; every relevant case counts as a gain of 1; LeCaRDv2 at case level. ELAM = mean of three training runs, LeCaRDv2 = one run.",
+ "columns": [
+  "MRR (first relevant case)",
+  "MAP@30",
+  "nDCG@20"
+ ],
+ "ELAM": {
+  "GEAR": [
+   0.302427,
+   0.177724,
+   0.289481
+  ],
+  "DISCERN": [
+   0.331648,
+   0.18519,
+   0.298674
+  ]
+ },
+ "LeCaRDv2": {
+  "GEAR": [
+   0.3849,
+   0.1824,
+   0.305
+  ],
+  "DISCERN": [
+   0.52,
+   0.2265,
+   0.3681
+  ]
+ }
+}

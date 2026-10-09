@@ -24,4 +24,4 @@ ax[1].set_xticks(range(4)); ax[1].set_xticklabels([f"0\n$n$={b['0']['n']}", f"1-
                                                      f"3-5\n$n$={b['3-5']['n']}", f"$\\geq$6\n$n$={b['>=6']['n']}"], fontsize=7)
 ax[1].set_ylim(0, 1.12); ax[1].set_xlabel("popularity of the\nrelevant case"); ax[1].set_ylabel("share in the top 20")
 panel(ax[1], "b", "LeCaRDv2 top 20")
-save(fig, "fig4_baseline_v2")
+save(fig, "Fig2")

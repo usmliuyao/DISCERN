@@ -327,7 +327,7 @@
     },
     {
       "dataset": "ELAM",
-      "arm": "ID-only s42",
+      "arm": "w/o similarity s42",
       "epoch": 7,
       "queries": 147,
       "exposure": 0.7792,
@@ -381,7 +381,7 @@
     },
     {
       "dataset": "ELAM",
-      "arm": "ID-only s44",
+      "arm": "w/o similarity s44",
       "epoch": 6,
       "queries": 147,
       "exposure": 0.7666,
@@ -435,7 +435,7 @@
     },
     {
       "dataset": "ELAM",
-      "arm": "ID-only s45",
+      "arm": "w/o similarity s45",
       "epoch": 10,
       "queries": 147,
       "exposure": 0.7394,
@@ -597,7 +597,7 @@
     },
     {
       "dataset": "LeCaRDv2",
-      "arm": "ID-only e20",
+      "arm": "w/o similarity e20",
       "epoch": 20,
       "queries": 54,
       "exposure": 0.6478,
@@ -670,7 +670,7 @@
     "conflict_exposure_first": 0.6131,
     "conflict_exposure_first_same_judgment": 0.6291
   },
-  "ELAM_mean_3_seeds_ID-only": {
+  "ELAM_mean_3_seeds_w/o similarity": {
     "exposure": 0.7617,
     "relevance": 0.6616,
     "exposure_equal_relevance": 0.7541,

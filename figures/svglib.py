@@ -1,7 +1,5 @@
-"""Shared SVG helpers for the figure masters (split from build_fig1_svg.py).
-Figure 1 SVG master (editable): layout from the approved GPT Image 2.5 mock, data from the paper.
-Icons: Phosphor duotone (MIT). Every text is a real <text>, every region a named <g>.
-Run: python3 build_fig1_svg.py  ->  fig1_master.svg, fig1_master.pdf, fig1_preview.png"""
+"""Shared SVG helpers for Figures 1, 3 and 5.
+Icons: Phosphor duotone (MIT). Every text is a real <text>, every region a named <g>."""
 import json, re, html
 from PIL import ImageFont
 
