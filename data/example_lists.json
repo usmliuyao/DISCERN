@@ -1,0 +1,1935 @@
+{
+ "query": "674f8e2a-6a5c-f063-87c1-397fce744b83",
+ "relevant": {
+  "4bb6aab2-bdb2-052f-ba07-9905c5903e3a": {
+   "grade": 2,
+   "exposure": 8,
+   "leaf": "1755"
+  },
+  "4b5e46cb-65ab-53ca-9d17-0f3fa1c5c0ec": {
+   "grade": 1,
+   "exposure": 0,
+   "leaf": "1805"
+  },
+  "c2905375-96ba-66d8-ee82-33dddab9eacb": {
+   "grade": 1,
+   "exposure": 1,
+   "leaf": "1772"
+  }
+ },
+ "names": {
+  "4bb6aab2-bdb2-052f-ba07-9905c5903e3a": "highest grade",
+  "b3772d0f-7c5f-e6cb-a2e6-78f9ac7b7cb9": "tour guide",
+  "7ca8bd74-3eab-8e7d-e087-0dd460999a82": "bathhouse"
+ },
+ "lists": {
+  "base s42": [
+   {
+    "case": "7ca8bd74-3eab-8e7d-e087-0dd460999a82",
+    "leaf": "1775",
+    "exposure": 7,
+    "grade": 0,
+    "name": "bathhouse"
+   },
+   {
+    "case": "b3772d0f-7c5f-e6cb-a2e6-78f9ac7b7cb9",
+    "leaf": "1741",
+    "exposure": 14,
+    "grade": 0,
+    "name": "tour guide"
+   },
+   {
+    "case": "0222c4c9-6dfe-33cf-4b60-a4f0dcbedf84",
+    "leaf": "1787",
+    "exposure": 9,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "112a34c6-a7e1-fa46-0ff4-3243a2250f6f",
+    "leaf": "1756",
+    "exposure": 5,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "8c7f18fb-2028-a1df-948e-958343a6c3a7",
+    "leaf": "1811",
+    "exposure": 4,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "870e0c44-1d14-15bf-f293-ac9776dba2a2",
+    "leaf": "1817",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "8d64d5b3-1cc0-d53b-0d7c-0c26eb417375",
+    "leaf": "1783",
+    "exposure": 12,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "4bb6aab2-bdb2-052f-ba07-9905c5903e3a",
+    "leaf": "1755",
+    "exposure": 8,
+    "grade": 2,
+    "name": "highest grade"
+   },
+   {
+    "case": "6bb67e34-c69b-aff4-e331-6da4c747780a",
+    "leaf": "1770",
+    "exposure": 10,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "32d558a9-5590-ecc1-2487-822d18b850ff",
+    "leaf": "1779",
+    "exposure": 6,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "923820ef-be8e-2487-9ef5-4bff88846c0a",
+    "leaf": "1804",
+    "exposure": 6,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "44dc9532-9031-9602-fe15-a7cb7524b9c8",
+    "leaf": "1737",
+    "exposure": 4,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "477f260f-63fa-2677-11a9-6be72ab84ea3",
+    "leaf": "1774",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "db893cba-c863-09c6-fb0f-b4f153d92098",
+    "leaf": "1816",
+    "exposure": 1,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "ea4e6e32-2f6c-2337-c829-c3b5b4355736",
+    "leaf": "1777",
+    "exposure": 5,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "8f5c45e6-365e-9004-7e94-cf4511d762d7",
+    "leaf": "1806",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "9066d63c-1879-7780-0688-0c895a207a2e",
+    "leaf": "1786",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "ce108056-a82a-bc09-1f8d-822ab44d10a4",
+    "leaf": "1795",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "ccd162d9-4a16-5ad1-f339-1971359d5481",
+    "leaf": "1733",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "9b8aed04-a9bc-ad65-7e34-c419cd8b1562",
+    "leaf": "1773",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "72681043-93b0-f2d9-c5a1-7a680e29921b",
+    "leaf": "1758",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "1a80fb78-f61e-3f30-90ac-8180f91a2263",
+    "leaf": "1768",
+    "exposure": 2,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "26c5204c-7d40-ca5f-17a7-83199c996ccc",
+    "leaf": "1754",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "8056f78c-88dc-de4e-c622-1793d264b6c8",
+    "leaf": "1736",
+    "exposure": 4,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "135c8796-c060-6c56-9c95-ed040217271c",
+    "leaf": "1781",
+    "exposure": 2,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "9a8774db-17df-13c3-5205-c7df5bbca2fe",
+    "leaf": "1746",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "1322742e-55af-4b9a-9b1c-1c2eade72109",
+    "leaf": "1802",
+    "exposure": 5,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "c30da916-c3fc-3115-0a1e-81abb4c765af",
+    "leaf": "1753",
+    "exposure": 2,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "6b9ad958-8042-9b8b-9cd9-98c659ada783",
+    "leaf": "1778",
+    "exposure": 1,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "5bf956ce-b35b-d4dd-53b4-8cc4823e73d7",
+    "leaf": "1782",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   }
+  ],
+  "base s44": [
+   {
+    "case": "923820ef-be8e-2487-9ef5-4bff88846c0a",
+    "leaf": "1804",
+    "exposure": 6,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "8d64d5b3-1cc0-d53b-0d7c-0c26eb417375",
+    "leaf": "1783",
+    "exposure": 12,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "6bb67e34-c69b-aff4-e331-6da4c747780a",
+    "leaf": "1770",
+    "exposure": 10,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "0222c4c9-6dfe-33cf-4b60-a4f0dcbedf84",
+    "leaf": "1787",
+    "exposure": 9,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "7ca8bd74-3eab-8e7d-e087-0dd460999a82",
+    "leaf": "1775",
+    "exposure": 7,
+    "grade": 0,
+    "name": "bathhouse"
+   },
+   {
+    "case": "b3772d0f-7c5f-e6cb-a2e6-78f9ac7b7cb9",
+    "leaf": "1741",
+    "exposure": 14,
+    "grade": 0,
+    "name": "tour guide"
+   },
+   {
+    "case": "32d558a9-5590-ecc1-2487-822d18b850ff",
+    "leaf": "1779",
+    "exposure": 6,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "870e0c44-1d14-15bf-f293-ac9776dba2a2",
+    "leaf": "1817",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "112a34c6-a7e1-fa46-0ff4-3243a2250f6f",
+    "leaf": "1756",
+    "exposure": 5,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "44dc9532-9031-9602-fe15-a7cb7524b9c8",
+    "leaf": "1737",
+    "exposure": 4,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "4bb6aab2-bdb2-052f-ba07-9905c5903e3a",
+    "leaf": "1755",
+    "exposure": 8,
+    "grade": 2,
+    "name": "highest grade"
+   },
+   {
+    "case": "8c7f18fb-2028-a1df-948e-958343a6c3a7",
+    "leaf": "1811",
+    "exposure": 4,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "170c3d56-c9e7-4c7d-ad5f-1d553841c915",
+    "leaf": "1790",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "8f5c45e6-365e-9004-7e94-cf4511d762d7",
+    "leaf": "1806",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "ce108056-a82a-bc09-1f8d-822ab44d10a4",
+    "leaf": "1795",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "9a8774db-17df-13c3-5205-c7df5bbca2fe",
+    "leaf": "1746",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "72681043-93b0-f2d9-c5a1-7a680e29921b",
+    "leaf": "1758",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "ea4e6e32-2f6c-2337-c829-c3b5b4355736",
+    "leaf": "1777",
+    "exposure": 5,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "1322742e-55af-4b9a-9b1c-1c2eade72109",
+    "leaf": "1802",
+    "exposure": 5,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "5bf956ce-b35b-d4dd-53b4-8cc4823e73d7",
+    "leaf": "1782",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "26c5204c-7d40-ca5f-17a7-83199c996ccc",
+    "leaf": "1754",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "b633b39b-d3f0-83f8-acfa-df77828e5c33",
+    "leaf": "1803",
+    "exposure": 2,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "41ea5ce5-bc0f-cf33-7798-722b331c255e",
+    "leaf": "1780",
+    "exposure": 2,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "db893cba-c863-09c6-fb0f-b4f153d92098",
+    "leaf": "1816",
+    "exposure": 1,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "9b8aed04-a9bc-ad65-7e34-c419cd8b1562",
+    "leaf": "1773",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "135c8796-c060-6c56-9c95-ed040217271c",
+    "leaf": "1781",
+    "exposure": 2,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "8056f78c-88dc-de4e-c622-1793d264b6c8",
+    "leaf": "1736",
+    "exposure": 4,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "477f260f-63fa-2677-11a9-6be72ab84ea3",
+    "leaf": "1774",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "6febe495-bf29-2575-e5a8-ce9f103cbcda",
+    "leaf": "1764",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "9066d63c-1879-7780-0688-0c895a207a2e",
+    "leaf": "1786",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   }
+  ],
+  "base s45": [
+   {
+    "case": "32d558a9-5590-ecc1-2487-822d18b850ff",
+    "leaf": "1779",
+    "exposure": 6,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "8d64d5b3-1cc0-d53b-0d7c-0c26eb417375",
+    "leaf": "1783",
+    "exposure": 12,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "0222c4c9-6dfe-33cf-4b60-a4f0dcbedf84",
+    "leaf": "1787",
+    "exposure": 9,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "b3772d0f-7c5f-e6cb-a2e6-78f9ac7b7cb9",
+    "leaf": "1741",
+    "exposure": 14,
+    "grade": 0,
+    "name": "tour guide"
+   },
+   {
+    "case": "870e0c44-1d14-15bf-f293-ac9776dba2a2",
+    "leaf": "1817",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "9b8aed04-a9bc-ad65-7e34-c419cd8b1562",
+    "leaf": "1773",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "8c7f18fb-2028-a1df-948e-958343a6c3a7",
+    "leaf": "1811",
+    "exposure": 4,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "6399bb75-4003-c415-76a8-eba9bc3f18a1",
+    "leaf": "1748",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "ea4e6e32-2f6c-2337-c829-c3b5b4355736",
+    "leaf": "1777",
+    "exposure": 5,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "112a34c6-a7e1-fa46-0ff4-3243a2250f6f",
+    "leaf": "1756",
+    "exposure": 5,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "923820ef-be8e-2487-9ef5-4bff88846c0a",
+    "leaf": "1804",
+    "exposure": 6,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "4bb6aab2-bdb2-052f-ba07-9905c5903e3a",
+    "leaf": "1755",
+    "exposure": 8,
+    "grade": 2,
+    "name": "highest grade"
+   },
+   {
+    "case": "6bb67e34-c69b-aff4-e331-6da4c747780a",
+    "leaf": "1770",
+    "exposure": 10,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "44dc9532-9031-9602-fe15-a7cb7524b9c8",
+    "leaf": "1737",
+    "exposure": 4,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "7ca8bd74-3eab-8e7d-e087-0dd460999a82",
+    "leaf": "1775",
+    "exposure": 7,
+    "grade": 0,
+    "name": "bathhouse"
+   },
+   {
+    "case": "9ac879d0-9580-914c-5933-57f00bafb000",
+    "leaf": "1729",
+    "exposure": 4,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "5bf956ce-b35b-d4dd-53b4-8cc4823e73d7",
+    "leaf": "1782",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "1322742e-55af-4b9a-9b1c-1c2eade72109",
+    "leaf": "1802",
+    "exposure": 5,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "26c5204c-7d40-ca5f-17a7-83199c996ccc",
+    "leaf": "1754",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "981af8ca-1836-df20-dda7-2c5e9739efea",
+    "leaf": "1799",
+    "exposure": 2,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "ccd162d9-4a16-5ad1-f339-1971359d5481",
+    "leaf": "1733",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "9066d63c-1879-7780-0688-0c895a207a2e",
+    "leaf": "1786",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "8f5c45e6-365e-9004-7e94-cf4511d762d7",
+    "leaf": "1806",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "d5eb4d82-ab3d-9b77-1cd2-c037c8d755bb",
+    "leaf": "1739",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "9a8774db-17df-13c3-5205-c7df5bbca2fe",
+    "leaf": "1746",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "bbcc72f1-f942-465f-c76a-68bc716cb31b",
+    "leaf": "1744",
+    "exposure": 2,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "ce108056-a82a-bc09-1f8d-822ab44d10a4",
+    "leaf": "1795",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "477f260f-63fa-2677-11a9-6be72ab84ea3",
+    "leaf": "1774",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "8056f78c-88dc-de4e-c622-1793d264b6c8",
+    "leaf": "1736",
+    "exposure": 4,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "ef75e269-a058-9445-244f-27d97c088730",
+    "leaf": "1809",
+    "exposure": 2,
+    "grade": 0,
+    "name": ""
+   }
+  ],
+  "DISCERN s42": [
+   {
+    "case": "4bb6aab2-bdb2-052f-ba07-9905c5903e3a",
+    "leaf": "1755",
+    "exposure": 8,
+    "grade": 2,
+    "name": "highest grade"
+   },
+   {
+    "case": "0222c4c9-6dfe-33cf-4b60-a4f0dcbedf84",
+    "leaf": "1787",
+    "exposure": 9,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "8d64d5b3-1cc0-d53b-0d7c-0c26eb417375",
+    "leaf": "1783",
+    "exposure": 12,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "b3772d0f-7c5f-e6cb-a2e6-78f9ac7b7cb9",
+    "leaf": "1741",
+    "exposure": 14,
+    "grade": 0,
+    "name": "tour guide"
+   },
+   {
+    "case": "44dc9532-9031-9602-fe15-a7cb7524b9c8",
+    "leaf": "1737",
+    "exposure": 4,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "72681043-93b0-f2d9-c5a1-7a680e29921b",
+    "leaf": "1758",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "ebc3652c-d85a-9154-b4fc-e181dac3bb3e",
+    "leaf": "1769",
+    "exposure": 1,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "870e0c44-1d14-15bf-f293-ac9776dba2a2",
+    "leaf": "1817",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "6bb67e34-c69b-aff4-e331-6da4c747780a",
+    "leaf": "1770",
+    "exposure": 10,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "6399bb75-4003-c415-76a8-eba9bc3f18a1",
+    "leaf": "1748",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "41ea5ce5-bc0f-cf33-7798-722b331c255e",
+    "leaf": "1780",
+    "exposure": 2,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "5f5330cb-f2d1-7bcf-56fd-d679977a0199",
+    "leaf": "1765",
+    "exposure": 2,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "7ca8bd74-3eab-8e7d-e087-0dd460999a82",
+    "leaf": "1775",
+    "exposure": 7,
+    "grade": 0,
+    "name": "bathhouse"
+   },
+   {
+    "case": "9066d63c-1879-7780-0688-0c895a207a2e",
+    "leaf": "1786",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "e722d67f-4b9f-d3bd-e3fa-58f36c081771",
+    "leaf": "1750",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "ccd162d9-4a16-5ad1-f339-1971359d5481",
+    "leaf": "1733",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "ea4e6e32-2f6c-2337-c829-c3b5b4355736",
+    "leaf": "1777",
+    "exposure": 5,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "923820ef-be8e-2487-9ef5-4bff88846c0a",
+    "leaf": "1804",
+    "exposure": 6,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "db893cba-c863-09c6-fb0f-b4f153d92098",
+    "leaf": "1816",
+    "exposure": 1,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "9b8aed04-a9bc-ad65-7e34-c419cd8b1562",
+    "leaf": "1773",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "8c7f18fb-2028-a1df-948e-958343a6c3a7",
+    "leaf": "1811",
+    "exposure": 4,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "670a052f-6f3f-1995-3d36-a44479664371",
+    "leaf": "1792",
+    "exposure": 2,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "477f260f-63fa-2677-11a9-6be72ab84ea3",
+    "leaf": "1774",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "32d558a9-5590-ecc1-2487-822d18b850ff",
+    "leaf": "1779",
+    "exposure": 6,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "1a80fb78-f61e-3f30-90ac-8180f91a2263",
+    "leaf": "1768",
+    "exposure": 2,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "c30da916-c3fc-3115-0a1e-81abb4c765af",
+    "leaf": "1753",
+    "exposure": 2,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "135c8796-c060-6c56-9c95-ed040217271c",
+    "leaf": "1781",
+    "exposure": 2,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "112a34c6-a7e1-fa46-0ff4-3243a2250f6f",
+    "leaf": "1756",
+    "exposure": 5,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "5bf956ce-b35b-d4dd-53b4-8cc4823e73d7",
+    "leaf": "1782",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "8056f78c-88dc-de4e-c622-1793d264b6c8",
+    "leaf": "1736",
+    "exposure": 4,
+    "grade": 0,
+    "name": ""
+   }
+  ],
+  "DISCERN s44": [
+   {
+    "case": "0222c4c9-6dfe-33cf-4b60-a4f0dcbedf84",
+    "leaf": "1787",
+    "exposure": 9,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "b3772d0f-7c5f-e6cb-a2e6-78f9ac7b7cb9",
+    "leaf": "1741",
+    "exposure": 14,
+    "grade": 0,
+    "name": "tour guide"
+   },
+   {
+    "case": "4bb6aab2-bdb2-052f-ba07-9905c5903e3a",
+    "leaf": "1755",
+    "exposure": 8,
+    "grade": 2,
+    "name": "highest grade"
+   },
+   {
+    "case": "6bb67e34-c69b-aff4-e331-6da4c747780a",
+    "leaf": "1770",
+    "exposure": 10,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "8d64d5b3-1cc0-d53b-0d7c-0c26eb417375",
+    "leaf": "1783",
+    "exposure": 12,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "7ca8bd74-3eab-8e7d-e087-0dd460999a82",
+    "leaf": "1775",
+    "exposure": 7,
+    "grade": 0,
+    "name": "bathhouse"
+   },
+   {
+    "case": "112a34c6-a7e1-fa46-0ff4-3243a2250f6f",
+    "leaf": "1756",
+    "exposure": 5,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "32d558a9-5590-ecc1-2487-822d18b850ff",
+    "leaf": "1779",
+    "exposure": 6,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "923820ef-be8e-2487-9ef5-4bff88846c0a",
+    "leaf": "1804",
+    "exposure": 6,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "72681043-93b0-f2d9-c5a1-7a680e29921b",
+    "leaf": "1758",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "1322742e-55af-4b9a-9b1c-1c2eade72109",
+    "leaf": "1802",
+    "exposure": 5,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "bbcc72f1-f942-465f-c76a-68bc716cb31b",
+    "leaf": "1744",
+    "exposure": 2,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "9a8774db-17df-13c3-5205-c7df5bbca2fe",
+    "leaf": "1746",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "8c7f18fb-2028-a1df-948e-958343a6c3a7",
+    "leaf": "1811",
+    "exposure": 4,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "5bf956ce-b35b-d4dd-53b4-8cc4823e73d7",
+    "leaf": "1782",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "8056f78c-88dc-de4e-c622-1793d264b6c8",
+    "leaf": "1736",
+    "exposure": 4,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "9b8aed04-a9bc-ad65-7e34-c419cd8b1562",
+    "leaf": "1773",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "26c5204c-7d40-ca5f-17a7-83199c996ccc",
+    "leaf": "1754",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "135c8796-c060-6c56-9c95-ed040217271c",
+    "leaf": "1781",
+    "exposure": 2,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "6399bb75-4003-c415-76a8-eba9bc3f18a1",
+    "leaf": "1748",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "170c3d56-c9e7-4c7d-ad5f-1d553841c915",
+    "leaf": "1790",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "870e0c44-1d14-15bf-f293-ac9776dba2a2",
+    "leaf": "1817",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "ccd162d9-4a16-5ad1-f339-1971359d5481",
+    "leaf": "1733",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "93365a43-55f6-7fdd-da24-7dd885046b4f",
+    "leaf": "1743",
+    "exposure": 2,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "ce108056-a82a-bc09-1f8d-822ab44d10a4",
+    "leaf": "1795",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "44dc9532-9031-9602-fe15-a7cb7524b9c8",
+    "leaf": "1737",
+    "exposure": 4,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "477f260f-63fa-2677-11a9-6be72ab84ea3",
+    "leaf": "1774",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "b633b39b-d3f0-83f8-acfa-df77828e5c33",
+    "leaf": "1803",
+    "exposure": 2,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "8d0ee9c3-caf3-716c-ca30-5cc3d0719dca",
+    "leaf": "1757",
+    "exposure": 2,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "5f5330cb-f2d1-7bcf-56fd-d679977a0199",
+    "leaf": "1765",
+    "exposure": 2,
+    "grade": 0,
+    "name": ""
+   }
+  ],
+  "DISCERN s45": [
+   {
+    "case": "b3772d0f-7c5f-e6cb-a2e6-78f9ac7b7cb9",
+    "leaf": "1741",
+    "exposure": 14,
+    "grade": 0,
+    "name": "tour guide"
+   },
+   {
+    "case": "6bb67e34-c69b-aff4-e331-6da4c747780a",
+    "leaf": "1770",
+    "exposure": 10,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "0222c4c9-6dfe-33cf-4b60-a4f0dcbedf84",
+    "leaf": "1787",
+    "exposure": 9,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "4bb6aab2-bdb2-052f-ba07-9905c5903e3a",
+    "leaf": "1755",
+    "exposure": 8,
+    "grade": 2,
+    "name": "highest grade"
+   },
+   {
+    "case": "32d558a9-5590-ecc1-2487-822d18b850ff",
+    "leaf": "1779",
+    "exposure": 6,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "923820ef-be8e-2487-9ef5-4bff88846c0a",
+    "leaf": "1804",
+    "exposure": 6,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "9ac879d0-9580-914c-5933-57f00bafb000",
+    "leaf": "1729",
+    "exposure": 4,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "ea4e6e32-2f6c-2337-c829-c3b5b4355736",
+    "leaf": "1777",
+    "exposure": 5,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "870e0c44-1d14-15bf-f293-ac9776dba2a2",
+    "leaf": "1817",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "8056f78c-88dc-de4e-c622-1793d264b6c8",
+    "leaf": "1736",
+    "exposure": 4,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "9a8774db-17df-13c3-5205-c7df5bbca2fe",
+    "leaf": "1746",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "6febe495-bf29-2575-e5a8-ce9f103cbcda",
+    "leaf": "1764",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "72681043-93b0-f2d9-c5a1-7a680e29921b",
+    "leaf": "1758",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "8d64d5b3-1cc0-d53b-0d7c-0c26eb417375",
+    "leaf": "1783",
+    "exposure": 12,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "670a052f-6f3f-1995-3d36-a44479664371",
+    "leaf": "1792",
+    "exposure": 2,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "112a34c6-a7e1-fa46-0ff4-3243a2250f6f",
+    "leaf": "1756",
+    "exposure": 5,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "ebc3652c-d85a-9154-b4fc-e181dac3bb3e",
+    "leaf": "1769",
+    "exposure": 1,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "1322742e-55af-4b9a-9b1c-1c2eade72109",
+    "leaf": "1802",
+    "exposure": 5,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "5f5330cb-f2d1-7bcf-56fd-d679977a0199",
+    "leaf": "1765",
+    "exposure": 2,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "41ea5ce5-bc0f-cf33-7798-722b331c255e",
+    "leaf": "1780",
+    "exposure": 2,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "ce108056-a82a-bc09-1f8d-822ab44d10a4",
+    "leaf": "1795",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "9b8aed04-a9bc-ad65-7e34-c419cd8b1562",
+    "leaf": "1773",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "6b9ad958-8042-9b8b-9cd9-98c659ada783",
+    "leaf": "1778",
+    "exposure": 1,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "8c7f18fb-2028-a1df-948e-958343a6c3a7",
+    "leaf": "1811",
+    "exposure": 4,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "44dc9532-9031-9602-fe15-a7cb7524b9c8",
+    "leaf": "1737",
+    "exposure": 4,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "b633b39b-d3f0-83f8-acfa-df77828e5c33",
+    "leaf": "1803",
+    "exposure": 2,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "477f260f-63fa-2677-11a9-6be72ab84ea3",
+    "leaf": "1774",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "7ca8bd74-3eab-8e7d-e087-0dd460999a82",
+    "leaf": "1775",
+    "exposure": 7,
+    "grade": 0,
+    "name": "bathhouse"
+   },
+   {
+    "case": "e722d67f-4b9f-d3bd-e3fa-58f36c081771",
+    "leaf": "1750",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "bbcc72f1-f942-465f-c76a-68bc716cb31b",
+    "leaf": "1744",
+    "exposure": 2,
+    "grade": 0,
+    "name": ""
+   }
+  ],
+  "ID-only s42": [
+   {
+    "case": "b3772d0f-7c5f-e6cb-a2e6-78f9ac7b7cb9",
+    "leaf": "1741",
+    "exposure": 14,
+    "grade": 0,
+    "name": "tour guide"
+   },
+   {
+    "case": "0222c4c9-6dfe-33cf-4b60-a4f0dcbedf84",
+    "leaf": "1787",
+    "exposure": 9,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "8d64d5b3-1cc0-d53b-0d7c-0c26eb417375",
+    "leaf": "1783",
+    "exposure": 12,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "6bb67e34-c69b-aff4-e331-6da4c747780a",
+    "leaf": "1770",
+    "exposure": 10,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "4bb6aab2-bdb2-052f-ba07-9905c5903e3a",
+    "leaf": "1755",
+    "exposure": 8,
+    "grade": 2,
+    "name": "highest grade"
+   },
+   {
+    "case": "923820ef-be8e-2487-9ef5-4bff88846c0a",
+    "leaf": "1804",
+    "exposure": 6,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "7ca8bd74-3eab-8e7d-e087-0dd460999a82",
+    "leaf": "1775",
+    "exposure": 7,
+    "grade": 0,
+    "name": "bathhouse"
+   },
+   {
+    "case": "8f5c45e6-365e-9004-7e94-cf4511d762d7",
+    "leaf": "1806",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "8c7f18fb-2028-a1df-948e-958343a6c3a7",
+    "leaf": "1811",
+    "exposure": 4,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "870e0c44-1d14-15bf-f293-ac9776dba2a2",
+    "leaf": "1817",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "32d558a9-5590-ecc1-2487-822d18b850ff",
+    "leaf": "1779",
+    "exposure": 6,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "477f260f-63fa-2677-11a9-6be72ab84ea3",
+    "leaf": "1774",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "112a34c6-a7e1-fa46-0ff4-3243a2250f6f",
+    "leaf": "1756",
+    "exposure": 5,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "9a8774db-17df-13c3-5205-c7df5bbca2fe",
+    "leaf": "1746",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "9b8aed04-a9bc-ad65-7e34-c419cd8b1562",
+    "leaf": "1773",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "6399bb75-4003-c415-76a8-eba9bc3f18a1",
+    "leaf": "1748",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "d5eb4d82-ab3d-9b77-1cd2-c037c8d755bb",
+    "leaf": "1739",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "c30da916-c3fc-3115-0a1e-81abb4c765af",
+    "leaf": "1753",
+    "exposure": 2,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "ef75e269-a058-9445-244f-27d97c088730",
+    "leaf": "1809",
+    "exposure": 2,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "bbcc72f1-f942-465f-c76a-68bc716cb31b",
+    "leaf": "1744",
+    "exposure": 2,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "981af8ca-1836-df20-dda7-2c5e9739efea",
+    "leaf": "1799",
+    "exposure": 2,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "ea4e6e32-2f6c-2337-c829-c3b5b4355736",
+    "leaf": "1777",
+    "exposure": 5,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "72681043-93b0-f2d9-c5a1-7a680e29921b",
+    "leaf": "1758",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "1322742e-55af-4b9a-9b1c-1c2eade72109",
+    "leaf": "1802",
+    "exposure": 5,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "ccd162d9-4a16-5ad1-f339-1971359d5481",
+    "leaf": "1733",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "9066d63c-1879-7780-0688-0c895a207a2e",
+    "leaf": "1786",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "9ac879d0-9580-914c-5933-57f00bafb000",
+    "leaf": "1729",
+    "exposure": 4,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "2a888880-7acb-dc72-96c2-0be0eb58a7d2",
+    "leaf": "1732",
+    "exposure": 1,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "1a80fb78-f61e-3f30-90ac-8180f91a2263",
+    "leaf": "1768",
+    "exposure": 2,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "8d0ee9c3-caf3-716c-ca30-5cc3d0719dca",
+    "leaf": "1757",
+    "exposure": 2,
+    "grade": 0,
+    "name": ""
+   }
+  ],
+  "ID-only s44": [
+   {
+    "case": "b3772d0f-7c5f-e6cb-a2e6-78f9ac7b7cb9",
+    "leaf": "1741",
+    "exposure": 14,
+    "grade": 0,
+    "name": "tour guide"
+   },
+   {
+    "case": "0222c4c9-6dfe-33cf-4b60-a4f0dcbedf84",
+    "leaf": "1787",
+    "exposure": 9,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "6bb67e34-c69b-aff4-e331-6da4c747780a",
+    "leaf": "1770",
+    "exposure": 10,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "8d64d5b3-1cc0-d53b-0d7c-0c26eb417375",
+    "leaf": "1783",
+    "exposure": 12,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "4bb6aab2-bdb2-052f-ba07-9905c5903e3a",
+    "leaf": "1755",
+    "exposure": 8,
+    "grade": 2,
+    "name": "highest grade"
+   },
+   {
+    "case": "32d558a9-5590-ecc1-2487-822d18b850ff",
+    "leaf": "1779",
+    "exposure": 6,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "7ca8bd74-3eab-8e7d-e087-0dd460999a82",
+    "leaf": "1775",
+    "exposure": 7,
+    "grade": 0,
+    "name": "bathhouse"
+   },
+   {
+    "case": "ea4e6e32-2f6c-2337-c829-c3b5b4355736",
+    "leaf": "1777",
+    "exposure": 5,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "923820ef-be8e-2487-9ef5-4bff88846c0a",
+    "leaf": "1804",
+    "exposure": 6,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "112a34c6-a7e1-fa46-0ff4-3243a2250f6f",
+    "leaf": "1756",
+    "exposure": 5,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "8c7f18fb-2028-a1df-948e-958343a6c3a7",
+    "leaf": "1811",
+    "exposure": 4,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "870e0c44-1d14-15bf-f293-ac9776dba2a2",
+    "leaf": "1817",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "1322742e-55af-4b9a-9b1c-1c2eade72109",
+    "leaf": "1802",
+    "exposure": 5,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "9b8aed04-a9bc-ad65-7e34-c419cd8b1562",
+    "leaf": "1773",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "135c8796-c060-6c56-9c95-ed040217271c",
+    "leaf": "1781",
+    "exposure": 2,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "477f260f-63fa-2677-11a9-6be72ab84ea3",
+    "leaf": "1774",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "b633b39b-d3f0-83f8-acfa-df77828e5c33",
+    "leaf": "1803",
+    "exposure": 2,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "8f5c45e6-365e-9004-7e94-cf4511d762d7",
+    "leaf": "1806",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "d5eb4d82-ab3d-9b77-1cd2-c037c8d755bb",
+    "leaf": "1739",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "b63b4954-8026-dd7d-1adb-3ac667a2cdfd",
+    "leaf": "1751",
+    "exposure": 1,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "c30da916-c3fc-3115-0a1e-81abb4c765af",
+    "leaf": "1753",
+    "exposure": 2,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "bbcc72f1-f942-465f-c76a-68bc716cb31b",
+    "leaf": "1744",
+    "exposure": 2,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "6dbb7a76-3d38-a9fc-a77a-d39cef8c8e34",
+    "leaf": "1788",
+    "exposure": 2,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "44dc9532-9031-9602-fe15-a7cb7524b9c8",
+    "leaf": "1737",
+    "exposure": 4,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "9ac879d0-9580-914c-5933-57f00bafb000",
+    "leaf": "1729",
+    "exposure": 4,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "1bcc4615-d840-1086-38bd-812982cd5bd4",
+    "leaf": "1759",
+    "exposure": 1,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "5bf956ce-b35b-d4dd-53b4-8cc4823e73d7",
+    "leaf": "1782",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "9066d63c-1879-7780-0688-0c895a207a2e",
+    "leaf": "1786",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "8d0ee9c3-caf3-716c-ca30-5cc3d0719dca",
+    "leaf": "1757",
+    "exposure": 2,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "ebc3652c-d85a-9154-b4fc-e181dac3bb3e",
+    "leaf": "1769",
+    "exposure": 1,
+    "grade": 0,
+    "name": ""
+   }
+  ],
+  "ID-only s45": [
+   {
+    "case": "b3772d0f-7c5f-e6cb-a2e6-78f9ac7b7cb9",
+    "leaf": "1741",
+    "exposure": 14,
+    "grade": 0,
+    "name": "tour guide"
+   },
+   {
+    "case": "923820ef-be8e-2487-9ef5-4bff88846c0a",
+    "leaf": "1804",
+    "exposure": 6,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "0222c4c9-6dfe-33cf-4b60-a4f0dcbedf84",
+    "leaf": "1787",
+    "exposure": 9,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "4bb6aab2-bdb2-052f-ba07-9905c5903e3a",
+    "leaf": "1755",
+    "exposure": 8,
+    "grade": 2,
+    "name": "highest grade"
+   },
+   {
+    "case": "7ca8bd74-3eab-8e7d-e087-0dd460999a82",
+    "leaf": "1775",
+    "exposure": 7,
+    "grade": 0,
+    "name": "bathhouse"
+   },
+   {
+    "case": "8d64d5b3-1cc0-d53b-0d7c-0c26eb417375",
+    "leaf": "1783",
+    "exposure": 12,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "6bb67e34-c69b-aff4-e331-6da4c747780a",
+    "leaf": "1770",
+    "exposure": 10,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "9b8aed04-a9bc-ad65-7e34-c419cd8b1562",
+    "leaf": "1773",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "870e0c44-1d14-15bf-f293-ac9776dba2a2",
+    "leaf": "1817",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "9ac879d0-9580-914c-5933-57f00bafb000",
+    "leaf": "1729",
+    "exposure": 4,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "8c7f18fb-2028-a1df-948e-958343a6c3a7",
+    "leaf": "1811",
+    "exposure": 4,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "ea4e6e32-2f6c-2337-c829-c3b5b4355736",
+    "leaf": "1777",
+    "exposure": 5,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "9066d63c-1879-7780-0688-0c895a207a2e",
+    "leaf": "1786",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "26c5204c-7d40-ca5f-17a7-83199c996ccc",
+    "leaf": "1754",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "32d558a9-5590-ecc1-2487-822d18b850ff",
+    "leaf": "1779",
+    "exposure": 6,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "477f260f-63fa-2677-11a9-6be72ab84ea3",
+    "leaf": "1774",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "dd7ba0f2-ddb1-5adc-8543-ac154e2fbc52",
+    "leaf": "1808",
+    "exposure": 2,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "6b9ad958-8042-9b8b-9cd9-98c659ada783",
+    "leaf": "1778",
+    "exposure": 1,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "6399bb75-4003-c415-76a8-eba9bc3f18a1",
+    "leaf": "1748",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "44dc9532-9031-9602-fe15-a7cb7524b9c8",
+    "leaf": "1737",
+    "exposure": 4,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "135c8796-c060-6c56-9c95-ed040217271c",
+    "leaf": "1781",
+    "exposure": 2,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "981af8ca-1836-df20-dda7-2c5e9739efea",
+    "leaf": "1799",
+    "exposure": 2,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "d5eb4d82-ab3d-9b77-1cd2-c037c8d755bb",
+    "leaf": "1739",
+    "exposure": 3,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "1322742e-55af-4b9a-9b1c-1c2eade72109",
+    "leaf": "1802",
+    "exposure": 5,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "112a34c6-a7e1-fa46-0ff4-3243a2250f6f",
+    "leaf": "1756",
+    "exposure": 5,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "670a052f-6f3f-1995-3d36-a44479664371",
+    "leaf": "1792",
+    "exposure": 2,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "bbcc72f1-f942-465f-c76a-68bc716cb31b",
+    "leaf": "1744",
+    "exposure": 2,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "f7ffe962-877e-cdba-1cb0-013efd70645e",
+    "leaf": "1784",
+    "exposure": 2,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "2a888880-7acb-dc72-96c2-0be0eb58a7d2",
+    "leaf": "1732",
+    "exposure": 1,
+    "grade": 0,
+    "name": ""
+   },
+   {
+    "case": "b63b4954-8026-dd7d-1adb-3ac667a2cdfd",
+    "leaf": "1751",
+    "exposure": 1,
+    "grade": 0,
+    "name": ""
+   }
+  ]
+ }
+}

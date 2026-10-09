@@ -1,0 +1,51 @@
+{
+ "definition": "oracle = the relevant candidates of the SAME decoded list moved to the top in their original order; MRR_mls (GEAR's multi-label MRR) and R@20 of the decoded order and of the oracle order; GEAR-rule epochs; instrument = the stored trainer predictions (GEAR-protocol read)",
+ "LeCaRDv2 LC_base_g e17": {
+  "n": 54,
+  "MRR_mls_decoded": 0.1844,
+  "MRR_mls_oracle_same_candidates": 0.5413,
+  "R20_decoded": 0.4041,
+  "R20_oracle_same_candidates": 0.4881
+ },
+ "LeCaRDv2 LC_jcmc_g e19": {
+  "n": 54,
+  "MRR_mls_decoded": 0.2345,
+  "MRR_mls_oracle_same_candidates": 0.5191,
+  "R20_decoded": 0.4352,
+  "R20_oracle_same_candidates": 0.4873
+ },
+ "ELAM V2_base_s42 e5": {
+  "n": 147,
+  "MRR_mls_decoded": 0.2363,
+  "MRR_mls_oracle_same_candidates": 0.7008
+ },
+ "ELAM V2_base_s44 e5": {
+  "n": 147,
+  "MRR_mls_decoded": 0.2129,
+  "MRR_mls_oracle_same_candidates": 0.7103
+ },
+ "ELAM V2_base_s45 e8": {
+  "n": 147,
+  "MRR_mls_decoded": 0.2076,
+  "MRR_mls_oracle_same_candidates": 0.7356
+ },
+ "ELAM V2_jcmc_s42 e3": {
+  "n": 147,
+  "MRR_mls_decoded": 0.256,
+  "MRR_mls_oracle_same_candidates": 0.7475
+ },
+ "ELAM V2_jcmc_s44 e10": {
+  "n": 147,
+  "MRR_mls_decoded": 0.2646,
+  "MRR_mls_oracle_same_candidates": 0.7313
+ },
+ "ELAM V2_jcmc_s45 e6": {
+  "n": 147,
+  "MRR_mls_decoded": 0.2225,
+  "MRR_mls_oracle_same_candidates": 0.7328
+ },
+ "ELAM 3-seed means": {
+  "baseline oracle": 0.7156,
+  "DISCERN oracle": 0.7372
+ }
+}

@@ -1,0 +1,93 @@
+{
+  "source": "archived test predictions; pairs of test queries whose decoded candidate set is dominated by the same charge; Jaccard over the deduplicated case lists and Kendall tau over the cases the two lists share (at least 4)",
+  "arms": [
+    {
+      "dataset": "ELAM",
+      "arm": "base",
+      "seed": "s42",
+      "epoch": 5,
+      "query_pairs": 494,
+      "jaccard": 0.6768,
+      "kendall_tau": 0.4455,
+      "tau_pairs": 494
+    },
+    {
+      "dataset": "ELAM",
+      "arm": "base",
+      "seed": "s44",
+      "epoch": 5,
+      "query_pairs": 479,
+      "jaccard": 0.749,
+      "kendall_tau": 0.5844,
+      "tau_pairs": 479
+    },
+    {
+      "dataset": "ELAM",
+      "arm": "base",
+      "seed": "s45",
+      "epoch": 8,
+      "query_pairs": 476,
+      "jaccard": 0.6786,
+      "kendall_tau": 0.4194,
+      "tau_pairs": 476
+    },
+    {
+      "dataset": "ELAM",
+      "arm": "DISCERN",
+      "seed": "s42",
+      "epoch": 3,
+      "query_pairs": 477,
+      "jaccard": 0.5341,
+      "kendall_tau": 0.2662,
+      "tau_pairs": 477
+    },
+    {
+      "dataset": "ELAM",
+      "arm": "DISCERN",
+      "seed": "s44",
+      "epoch": 10,
+      "query_pairs": 506,
+      "jaccard": 0.5231,
+      "kendall_tau": 0.4267,
+      "tau_pairs": 506
+    },
+    {
+      "dataset": "ELAM",
+      "arm": "DISCERN",
+      "seed": "s45",
+      "epoch": 6,
+      "query_pairs": 477,
+      "jaccard": 0.481,
+      "kendall_tau": 0.2594,
+      "tau_pairs": 477
+    },
+    {
+      "dataset": "LeCaRDv2",
+      "arm": "base",
+      "seed": "e17",
+      "epoch": 17,
+      "query_pairs": 38,
+      "jaccard": 0.3305,
+      "kendall_tau": 0.0966,
+      "tau_pairs": 32
+    },
+    {
+      "dataset": "LeCaRDv2",
+      "arm": "DISCERN",
+      "seed": "e19",
+      "epoch": 19,
+      "query_pairs": 38,
+      "jaccard": 0.2945,
+      "kendall_tau": 0.0936,
+      "tau_pairs": 35
+    }
+  ],
+  "ELAM_mean_3_seeds_base": {
+    "jaccard": 0.7015,
+    "kendall_tau": 0.4831
+  },
+  "ELAM_mean_3_seeds_DISCERN": {
+    "jaccard": 0.5127,
+    "kendall_tau": 0.3174
+  }
+}

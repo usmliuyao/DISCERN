@@ -1,0 +1,193 @@
+{
+ "source": "sniff/P13_CLAIM_CARD.md RESULTS (decode-mode incl. the 22:10 09-06 full-budget append; random-negative), refine-logs/EXPERIMENT_RESULTS.md M0/M1, sniff/MAIN_TABLE.md ablation rows; ELAM, 3 seeds, GEAR-rule epochs, \u0394MRR_mls, query-bootstrap CI conditional on seeds and checkpoints; all deltas/CIs re-read 2026-09-07 with PYTHONHASHSEED=0 (rr_seed0.json), 6-decimal values, rounded half-up at render",
+ "panelA_arm_vs_reproduced_baseline": [
+  {
+   "arm": "+ decode switch (training-time beam decode mode)",
+   "delta": 0.001937,
+   "ci": [
+    -0.018933,
+    0.023161
+   ],
+   "per_seed": [
+    -0.020024,
+    0.019953,
+    0.005883
+   ],
+   "reading": "full-budget (s45 hash-0 run to 10 epochs)",
+   "alt_reading": {
+    "label": "pre-registered relaunch (s45 hash 1)",
+    "delta": -0.010195,
+    "ci": [
+     -0.035563,
+     0.014865
+    ],
+    "per_seed": [
+     -0.020024,
+     0.019953,
+     -0.030514
+    ]
+   }
+  },
+  {
+   "arm": "+ uniform-random-negative discrimination (same loss family, negatives = 30 random registered cases)",
+   "delta": -0.010392,
+   "ci": [
+    -0.031998,
+    0.012341
+   ],
+   "per_seed": [
+    -0.023126,
+    -0.01487,
+    0.006821
+   ]
+  },
+  {
+   "arm": "DISCERN (ID-only, w = 0)",
+   "delta": 0.026989,
+   "ci": [
+    0.001557,
+    0.052499
+   ],
+   "per_seed": [
+    0.028588,
+    0.026244,
+    0.026134
+   ]
+  },
+  {
+   "arm": "DISCERN",
+   "delta": 0.028765,
+   "ci": [
+    0.001823,
+    0.057344
+   ],
+   "per_seed": [
+    0.019681,
+    0.051685,
+    0.01493
+   ],
+   "seed_level_t_interval": [
+    -0.020894,
+    0.078424
+   ]
+  }
+ ],
+ "panelB_planned_contrasts": [
+  {
+   "contrast": "DISCERN \u2212 decode control",
+   "delta": 0.026828,
+   "ci": [
+    -0.001098,
+    0.055733
+   ],
+   "per_seed": [
+    0.039705,
+    0.031732,
+    0.009048
+   ],
+   "reading": "full-budget",
+   "alt_reading": {
+    "label": "relaunch",
+    "delta": 0.03896,
+    "ci": [
+     0.009252,
+     0.070689
+    ],
+    "per_seed": [
+     0.039705,
+     0.031732,
+     0.045444
+    ]
+   }
+  },
+  {
+   "contrast": "DISCERN \u2212 random-negative control",
+   "delta": 0.039157,
+   "ci": [
+    0.011158,
+    0.067985
+   ],
+   "per_seed": [
+    0.042807,
+    0.066554,
+    0.008109
+   ]
+  },
+  {
+   "contrast": "DISCERN (ID-only) \u2212 decode control",
+   "delta": 0.025052,
+   "ci": [
+    -0.001495,
+    0.051905
+   ],
+   "per_seed": [
+    0.048613,
+    0.006291,
+    0.020251
+   ],
+   "reading": "full-budget",
+   "alt_reading": {
+    "label": "relaunch",
+    "delta": 0.037184,
+    "ci": [
+     0.009,
+     0.065897
+    ],
+    "per_seed": [
+     0.048613,
+     0.006291,
+     0.056648
+    ]
+   }
+  },
+  {
+   "contrast": "DISCERN (ID-only) \u2212 random-negative control",
+   "delta": 0.03738,
+   "ci": [
+    0.009473,
+    0.064884
+   ],
+   "per_seed": [
+    0.051715,
+    0.041113,
+    0.019313
+   ]
+  }
+ ],
+ "panelB_note": "both contrasts reuse the same three DISCERN runs; non-independent",
+ "panelC_one_seed_component_ablation_seed42": [
+  {
+   "variant": "pairwise margin only (A+B, no sibling term)",
+   "delta": 0.0075,
+   "ci": [
+    -0.03,
+    0.046
+   ]
+  },
+  {
+   "variant": "sibling term only (0.1)",
+   "delta": -0.0279,
+   "ci": [
+    -0.067,
+    0.008
+   ]
+  },
+  {
+   "variant": "A-only pairs + sibling",
+   "delta": -0.0126,
+   "ci": [
+    -0.051,
+    0.025
+   ]
+  },
+  {
+   "variant": "full ID-only (A+B+sibling)",
+   "delta": 0.0286,
+   "ci": [
+    -0.0093,
+    0.0681
+   ]
+  }
+ ],
+ "panelC_note": "seed 42 only; every interval includes 0; inconclusive"
+}

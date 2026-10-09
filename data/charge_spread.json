@@ -1,0 +1,193 @@
+{
+  "source": "archived test predictions at the GEAR-rule checkpoints; charge = field 1 of the release identifier 0_<charge>_<case>_1, validated by gates G1-G3 against Seq_ids/<ds>/decode_tree/{index.json,2New.json}",
+  "gates": {
+    "LeCaRDv2": {
+      "charges_in_index": 100,
+      "registered_identifiers": 2090
+    },
+    "ELAM": {
+      "charges_in_index": 97,
+      "registered_identifiers": 2363
+    }
+  },
+  "arms": [
+    {
+      "dataset": "ELAM",
+      "arm": "base",
+      "file": "V2_base_s42_test_results.json",
+      "epoch": 5,
+      "queries": 147,
+      "candidates_per_query": [
+        30
+      ],
+      "charges_mean": 1.122,
+      "charges_median": 1,
+      "charges_min": 1,
+      "charges_max": 4,
+      "largest_block_share_mean": 0.9757,
+      "distinct_charges_over_all_queries": 24,
+      "charge_coverage": 0.9834,
+      "coverage_n": 362
+    },
+    {
+      "dataset": "ELAM",
+      "arm": "base",
+      "file": "V2_base_s44_test_results.json",
+      "epoch": 5,
+      "queries": 147,
+      "candidates_per_query": [
+        30
+      ],
+      "charges_mean": 1.129,
+      "charges_median": 1,
+      "charges_min": 1,
+      "charges_max": 4,
+      "largest_block_share_mean": 0.9712,
+      "distinct_charges_over_all_queries": 24,
+      "charge_coverage": 1.0,
+      "coverage_n": 362
+    },
+    {
+      "dataset": "ELAM",
+      "arm": "base",
+      "file": "V2_base_s45_test_results.json",
+      "epoch": 8,
+      "queries": 147,
+      "candidates_per_query": [
+        30
+      ],
+      "charges_mean": 1.122,
+      "charges_median": 1,
+      "charges_min": 1,
+      "charges_max": 4,
+      "largest_block_share_mean": 0.9785,
+      "distinct_charges_over_all_queries": 24,
+      "charge_coverage": 1.0,
+      "coverage_n": 362
+    },
+    {
+      "dataset": "ELAM",
+      "arm": "DISCERN",
+      "file": "V2_jcmc_s42_test_results.json",
+      "epoch": 3,
+      "queries": 147,
+      "candidates_per_query": [
+        30
+      ],
+      "charges_mean": 1.068,
+      "charges_median": 1,
+      "charges_min": 1,
+      "charges_max": 3,
+      "largest_block_share_mean": 0.9868,
+      "distinct_charges_over_all_queries": 24,
+      "charge_coverage": 0.9834,
+      "coverage_n": 362
+    },
+    {
+      "dataset": "ELAM",
+      "arm": "DISCERN",
+      "file": "V2_jcmc_s44_test_results.json",
+      "epoch": 10,
+      "queries": 147,
+      "candidates_per_query": [
+        30
+      ],
+      "charges_mean": 1.061,
+      "charges_median": 1,
+      "charges_min": 1,
+      "charges_max": 2,
+      "largest_block_share_mean": 0.988,
+      "distinct_charges_over_all_queries": 24,
+      "charge_coverage": 1.0,
+      "coverage_n": 362
+    },
+    {
+      "dataset": "ELAM",
+      "arm": "DISCERN",
+      "file": "V2_jcmc_s45_test_results.json",
+      "epoch": 6,
+      "queries": 147,
+      "candidates_per_query": [
+        30
+      ],
+      "charges_mean": 1.054,
+      "charges_median": 1,
+      "charges_min": 1,
+      "charges_max": 3,
+      "largest_block_share_mean": 0.9921,
+      "distinct_charges_over_all_queries": 24,
+      "charge_coverage": 0.9834,
+      "coverage_n": 362
+    },
+    {
+      "dataset": "LeCaRDv2",
+      "arm": "base",
+      "file": "LC_base_g_test_results.json",
+      "epoch": 17,
+      "queries": 54,
+      "candidates_per_query": [
+        30
+      ],
+      "charges_mean": 3.722,
+      "charges_median": 3.0,
+      "charges_min": 1,
+      "charges_max": 9,
+      "largest_block_share_mean": 0.6821,
+      "distinct_charges_over_all_queries": 56,
+      "charge_coverage": 0.9741,
+      "coverage_n": 425
+    },
+    {
+      "dataset": "LeCaRDv2",
+      "arm": "DISCERN",
+      "file": "LC_jcmc_g_test_results.json",
+      "epoch": 19,
+      "queries": 54,
+      "candidates_per_query": [
+        30
+      ],
+      "charges_mean": 3.963,
+      "charges_median": 3.5,
+      "charges_min": 1,
+      "charges_max": 11,
+      "largest_block_share_mean": 0.6722,
+      "distinct_charges_over_all_queries": 61,
+      "charge_coverage": 0.9765,
+      "coverage_n": 425
+    },
+    {
+      "dataset": "LeCaRDv2",
+      "arm": "ID-only",
+      "file": "LC_jcm_g_test_results.json",
+      "epoch": 20,
+      "queries": 54,
+      "candidates_per_query": [
+        30
+      ],
+      "charges_mean": 3.389,
+      "charges_median": 3.0,
+      "charges_min": 1,
+      "charges_max": 8,
+      "largest_block_share_mean": 0.6809,
+      "distinct_charges_over_all_queries": 60,
+      "charge_coverage": 0.96,
+      "coverage_n": 425
+    }
+  ],
+  "by_dataset": {
+    "ELAM": {
+      "arms": 6,
+      "charges_mean": 1.09,
+      "charges_median": 1.0,
+      "largest_block_share_mean": 0.982,
+      "charges_max": 4
+    },
+    "LeCaRDv2": {
+      "arms": 3,
+      "charges_mean": 3.69,
+      "charges_median": 3.0,
+      "largest_block_share_mean": 0.678,
+      "charges_max": 11
+    }
+  }
+}

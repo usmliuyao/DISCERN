@@ -1,0 +1,33 @@
+{
+ "source": "callouts 1–2 typed from paper1_jcm/refine-logs/EXPERIMENT_RESULTS.md M2 diagnosis lines 36–37 (charge coverage; beam order vs oracle-charge-pool random order); callout 3 computed exactly by figures/scripts/oracle_same_candidates.py (../data/oracle.json): baseline e17 decoded order vs relevance-label oracle order of the SAME 30 decoded candidates, PID level, GEAR-protocol stored predictions",
+ "callouts": [
+  {
+   "label": "gold-associated charge covered",
+   "text": "share of relevant cases whose charge appears among the charges of the 30 decoded identifiers",
+   "value": 0.9741,
+   "range_three_checkpoints": [
+    0.96,
+    0.9765
+   ],
+   "unit": "share of relevant cases (n=425)",
+   "checkpoints": "baseline e17 0.9741; DISCERN e19 0.9765; ID-only e20 0.9600; n=425; recomputed 2026-09-18 by sniff/charge_spread.py from each stored prediction file alone (its pred field against its own target field) with the release identifier index; the 09-07 values 0.9744/0.9767/0.9605 over n=430 came from the qrels basis, whose script was not kept - the two bases agree to three decimals"
+  },
+  {
+   "label": "cases under it unordered",
+   "text": "R@20 of the beam order vs a random order over the oracle-charge pool",
+   "beam_order": 0.404,
+   "random_within_charge": 0.426,
+   "unit": "R@20",
+   "beam_order_source": "baseline LC_base_g e17, released evaluation, oracle.json R20_decoded 0.4041 (corrected 2026-09-30: the earlier 0.387 was the ID-only e20 reading, claim audit C0756)"
+  },
+  {
+   "label": "headroom inside the same 30",
+   "text": "MRR_mls of the decoded order vs the relevance-label-oracle order of the same 30 candidates (baseline e17)",
+   "decoded_order": 0.1844,
+   "oracle_same_candidates": 0.5413,
+   "beams_cover_relevant_R30": 0.4881,
+   "unit": "MRR_mls"
+  }
+ ],
+ "dataset": "LeCaRDv2 (released subset, 54 test queries), representative implementation run from its official code under the capped protocol"
+}

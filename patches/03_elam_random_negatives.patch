@@ -1,0 +1,1122 @@
+diff -ruN gear/data_loader/data_loaders.py elam_randneg/data_loader/data_loaders.py
+--- gear/data_loader/data_loaders.py	2026-10-09 04:00:45
++++ elam_randneg/data_loader/data_loaders.py	2026-10-09 04:00:45
+@@ -103,11 +103,20 @@
+                 for atomic_id, pair_list in data_src.items():
+                     for ith,pair in enumerate(pair_list):
+                         sent_list,docid = pair
++                        _rel = data_provider.get_relevant_new_id_list(atomic_id)
++                        if (config.get("heldout_label_sanitize", False) if hasattr(config, "get") else config.config.get("heldout_label_sanitize", False)):  # P0_DEV_V2
++                            _held_ids = getattr(data_provider, "_heldout_new_ids", None)
++                            if _held_ids is None:
++                                _held_ids = data_provider._heldout_new_ids = set(data_provider.get_new_id(a) for a in getattr(data_provider, "heldout_set", set()))
++                                print("|||P0_DEV_V2: sanitizing training label lists; held-out IDs =", len(_held_ids))
++                            _L = len(_rel)  # v1 lists are already repeat-padded to labels_size by _truncate_cp; keep that layout (the model reshapes to bs*labels_size)
++                            _rel = [i for i in _rel if i not in _held_ids] or [data_provider.get_new_id(atomic_id)]
++                            _rel = (_rel * ((_L + len(_rel) - 1) // len(_rel)))[:_L]
+                         self.data_list.append([
+                             atomic_id,                                                                      # 0
+                             ''.join(sent_list)[ : config["ELAM_data_loaders"]["max_input_len"]],            # 1
+                             docid,                                                                          # 2
+-                            data_provider.get_relevant_new_id_list(atomic_id),                              # 3
++                            _rel,                                                                           # 3  (P0_DEV_V2: sanitized when enabled)
+                             1 if ith==0 else 0                                                              # 4
+                         ]) 
+                         
+@@ -368,6 +377,12 @@
+     # }
+     train_data_src = data["train"]
+     test_data_src = data["test"]
++    if data.get("dev"):  # P0_DEV
++        dev_gen = GR_Dataset(data["dev"], config, ex_id, data_provider, mode='test')
++        config["_dev_loader"] = DataLoader(dev_gen, batch_size=config[data_provider.dataset_name + "_data_loaders"]['batch_size'],
++                                           shuffle=False, num_workers=0, collate_fn=GR_Collate(tokenizer, config, data_provider, mode='test'))
++    else:
++        config["_dev_loader"] = None
+     train_data_generator = GR_Dataset(train_data_src, config, ex_id,
+                                             data_provider,mode='train')
+     test_data_genarator = GR_Dataset(test_data_src, config, ex_id, 
+diff -ruN gear/model/model.py elam_randneg/model/model.py
+--- gear/model/model.py	2026-10-09 04:00:45
++++ elam_randneg/model/model.py	2026-10-09 04:00:45
+@@ -2,7 +2,7 @@
+ import torch
+ import torch.nn.functional as F
+ from base import BaseModel
+-from transformers.generation_logits_process import LogitsProcessor, LogitsProcessorList
++from transformers import LogitsProcessor, LogitsProcessorList
+ 
+ 
+ def pad_or_truncate(tensor, size, padding_value=0):
+@@ -67,6 +67,17 @@
+         self.dbg = dbg
+         self.labels_size = self.config[data_provider.dataset_name + "_data_prepare"]["labels_size"] 
+         self.tree_root = data_provider.root
++        # I9_CONTENT: content-aware candidate discrimination (JCM). Enabled by top-level config "content": true.
++        _cfg = self.config if hasattr(self.config, "get") else self.config.config
++        self._content_on = bool(_cfg.get("content", False))
++        if self._content_on:
++            assert bool(_cfg.get("share_encoder", False)), "I9_CONTENT requires share_encoder = true (query encoding is taken from the shared encoder pass)"
++            assert int(_cfg.get("n_gpu", 1)) == 1, "I9_CONTENT requires n_gpu = 1 (the document table lives on the module instance; DataParallel replicas would rebuild it every step)"
++            self.content_w = torch.nn.Parameter(torch.tensor(float(_cfg.get("content_w_init", 1.0))))
++            self._content_tau = float(_cfg.get("content_tau", 0.1)); self._content_refresh = int(_cfg.get("content_refresh", 500))
++            self._content_lambda = float(_cfg.get("content_lambda", 1.0))
++            self._c_docs = None; self._c_tok = None; self._c_texts = None; self._c_sid_row = None; self._E = None; self._c_rows = None; self._c_variant = None; self._c_L = None
++            self._c_steps = 0; self._c_dirty = False; self._c_refreshes = 0; self._c_stats = None; self._c_eval_stats = None
+            
+     def process_label_input(self, inputs, batch_size, input_ids_seq_len):
+         decoder_input_ids = torch.cat([
+@@ -129,13 +140,33 @@
+         if eval_time: 
+             original_loss=0.0
+         else:
+-            outputs = self.model(
+-                input_ids = inputs['input_ids'].contiguous(),
+-                attention_mask = inputs['attention_mask'].contiguous(),
+-                labels = inputs['label_1_batch'].contiguous(),
+-                use_cache=True
+-                )
++            self._share_enc = bool((self.config.get("share_encoder", False) if hasattr(self.config, "get") else self.config.config.get("share_encoder", False)))  # FASTENC
++            if self._share_enc:
++                self._enc_H = self.model.encoder(input_ids=inputs['input_ids'].contiguous(), attention_mask=inputs['attention_mask'].contiguous()).last_hidden_state
++                if getattr(self, "_content_on", False) and self.model.training: self._content_train_step(inputs)   # I9_CONTENT
++                outputs = self.model(
++                    encoder_outputs = (self._enc_H,),
++                    attention_mask = inputs['attention_mask'].contiguous(),
++                    labels = inputs['label_1_batch'].contiguous(),
++                    use_cache=True
++                    )
++            else:
++                outputs = self.model(
++                    input_ids = inputs['input_ids'].contiguous(),
++                    attention_mask = inputs['attention_mask'].contiguous(),
++                    labels = inputs['label_1_batch'].contiguous(),
++                    use_cache=True
++                    )
+             original_loss = outputs.loss
++            # I6_SIB: sibling-softmax — CE restricted to the tokens the constraint tree allows at each ID position
++            sib_lambda = float(self.config.get("sib_lambda", 0.0)) if hasattr(self.config, "get") else float(self.config.config.get("sib_lambda", 0.0))
++            if not getattr(self, "_sib_printed", False):
++                print("|||I6_SIB: resolved sib_lambda =", sib_lambda); self._sib_printed = True  # F6: make the resolved value visible
++            if sib_lambda > 0 and self.tree_root is not None:
++                sib_loss = self._sibling_softmax_loss(outputs.logits, inputs['label_1_batch'])
++                if not self._sib_nonempty:
++                    raise RuntimeError("I6_SIB_F6: sibling loss found no tree-aligned positions in this batch (label layout / tree mismatch)")
++                original_loss = original_loss + sib_lambda * sib_loss
+         
+ 
+         if extra or eval_time:
+@@ -155,6 +186,8 @@
+                 top_p = self.config["generate_setup"]["top_p"],
+                 early_stopping=self.config["generate_setup"]["early_stopping"],
+             )
++            if getattr(self, "_content_on", False) and not self.model.training:            # I9_CONTENT: order candidates by s_ID + w * content
++                beam_search_sequences = self._content_reorder(inputs, beam_search_sequences, num_beams)
+             ret =  (
+             self.data_provider.decode_tree_decode_batch(beam_search_sequences,self.tokenizer.eos_token_id) \
+                 if self.data_provider.docid_ty.startswith("decode_tree") \
+@@ -167,6 +200,10 @@
+ 
+         ####################### labels scores  #######################
+         label_input = self.process_label_input(inputs, batch_size, input_ids_seq_len)
++        if getattr(self, "_share_enc", False):  # FASTENC
++            reps = inputs["effective_labels_lens"].to(self._enc_H.device)
++            label_input = {k: v for k, v in label_input.items() if k != "input_ids"}
++            label_input["encoder_outputs"] = (self._enc_H.repeat_interleave(reps, dim=0),)
+         labels_big_batch_output_logits_origin = self.model(**label_input).logits # (label_big_batch_size, labels_seq_len, vocab_size)
+         labels_big_batch_output_logits =  F.log_softmax(labels_big_batch_output_logits_origin, dim=-1)
+ 
+@@ -188,6 +225,9 @@
+         
+          
+         # # else:
++        _decode_eval = bool(self.config.get("beam_decode_eval", False) if hasattr(self.config, "get") else self.config.config.get("beam_decode_eval", False))  # I9_MARGIN_DECODE
++        _was_training = self.model.training
++        if _decode_eval and _was_training: self.model.eval()   # dropout off for the training-time beam decode only (scoring passes stay in train mode)
+         beam_search_output = self.model.generate(
+             input_ids = inputs['input_ids'],
+             attention_mask = inputs['attention_mask'],
+@@ -202,6 +242,7 @@
+             # return_dict_in_generate=True,
+             # output_scores=True
+         )
++        if _decode_eval and _was_training: self.model.train()  # I9_MARGIN_DECODE
+         # beam_search_sequences, sequences_scores = (
+         #     beam_search_output.sequences,  # (batch_size * nb, seq_len)
+         #     beam_search_output.sequences_scores  # (batch_size * nb, )
+@@ -221,6 +262,9 @@
+         
+ 
+         beams_input = self.process_beams_input( inputs, beam_search_sequences, self.config["generate_setup"]["num_beams"])
++        if getattr(self, "_share_enc", False):  # FASTENC
++            beams_input = {k: v for k, v in beams_input.items() if k != "input_ids"}
++            beams_input["encoder_outputs"] = (self._enc_H.repeat_interleave(self.config["generate_setup"]["num_beams"], dim=0),)
+         
+         beams_big_batch_output_logits = self.model(**beams_input).logits # (batch_size * nb, labels_seq_len, vocab_size)
+ 
+@@ -239,15 +283,22 @@
+        
+         pred_ids = beam_search_sequences.reshape([batch_size, -1, beam_search_sequences.shape[-1]])
+         pred_ids = pred_ids[:,:label_ids.shape[1],1:1+label_ids.shape[-1]]   # shape ([bs, labels_sizes, seq_len-1])
+-        reward = -torch.abs(label_ids - pred_ids)
+-
+         weight = torch.pow(self.config["cost_lambda"], torch.arange(label_ids.shape[-1], requires_grad=False).float()).to(label_ids.device)  # 
+-        
+         mu = 1.0
+-        #----#
+-        equal_to_zero = (reward == 0)
+-        reward = reward * weight.unsqueeze(0).unsqueeze(1)
+-        reward[equal_to_zero] = mu
++        _reward_mode = (self.config.get("reward_mode", "release") if hasattr(self.config, "get") else self.config.config.get("reward_mode", "release"))
++        if _reward_mode == "setmatch":  # I2_SETMATCH: score each beam against its best-matching gold ID; indicator rewards, no numeric distance
++            match = (pred_ids.unsqueeze(2) == label_ids.unsqueeze(1))                      # (bs, nb, nl, L)
++            r_all = torch.where(match, torch.full_like(match, mu, dtype=torch.float), -mu * weight.view(1, 1, 1, -1).expand_as(match).float())
++            best = r_all.sum(-1).argmax(dim=2)                                              # (bs, nb): best gold label per beam
++            reward = torch.gather(r_all, 2, best.unsqueeze(-1).unsqueeze(-1).expand(-1, -1, 1, r_all.shape[-1])).squeeze(2)  # (bs, nb, L)
++            if not getattr(self, "_i2_printed", False):
++                print("|||I2_SETMATCH: reward_mode = setmatch (set-matched indicator reward)"); self._i2_printed = True
++        else:  # release behaviour
++            reward = -torch.abs(label_ids - pred_ids)
++            #----#
++            equal_to_zero = (reward == 0)
++            reward = reward * weight.unsqueeze(0).unsqueeze(1)
++            reward[equal_to_zero] = mu
+         
+         # if not torch.equal(reward, torch.zeros_like(reward)):
+         #     reward = reward * weight.unsqueeze(0).unsqueeze(1)
+@@ -257,17 +308,293 @@
+         
+         
+         RL_loss = (reward * - beams_big_batch_scores_per_node[:,:reward.shape[1],:]).mean()  * rl_lambda
++
++        # I9_MARGIN: pairwise hinge over the constrained beams (gold beams vs non-gold beams; missed gold IDs vs non-gold beams)
++        _margin_lambda = float(self.config["loss_setup"].get("margin_lambda", 0.0))
++        if _margin_lambda > 0:
++            margin_loss = self._beam_margin_loss(beams_big_batch_scores_per_node, beam_search_sequences, inputs, labels_big_batch_output_logits, batch_size) * _margin_lambda
++        else:
++            margin_loss = 0.0
+   
++        if getattr(self, "_content_on", False) and not self.model.training:                # I9_CONTENT: evaluation through the full branch (LM_loss_only false) re-orders too
++            beam_search_sequences = self._content_reorder(inputs, beam_search_sequences, num_beams)
+         ret =  (
+             self.data_provider.decode_tree_decode_batch(beam_search_sequences,self.tokenizer.eos_token_id) \
+                 if self.data_provider.docid_ty.startswith("decode_tree") \
+                 else self.tokenizer.batch_decode(beam_search_sequences, skip_special_tokens=True),
+-            original_loss + RL_loss + expert_loss
++            original_loss + RL_loss + expert_loss + margin_loss
+         )
+ 
+         return ret
+ 
+     
++    ####################### I6_SIB: sibling-softmax #######################
++    def _sibling_softmax_loss(self, logits, labels):
++        '''
++        logits: (bs, L, V) from teacher-forced decoding of the gold ID; labels: (bs, L) gold ID tokens (pad/eos included).
++        For each position t whose gold token is a tree node (not eos/pad), restrict the softmax to the children of the
++        gold prefix labels[:t] in the constraint tree and take CE of the gold token. Mean over valid positions.
++        '''
++        bs, L, V = logits.shape
++        losses = []
++        for b in range(bs):
++            cur = self.tree_root
++            for t in range(L):
++                tok = int(labels[b, t].item())
++                if cur is None or tok not in cur.children:
++                    break
++                sib = list(cur.children.keys())
++                if len(sib) > 1:
++                    idx = torch.tensor(sib, device=logits.device, dtype=torch.long)
++                    lg = logits[b, t, idx].float()
++                    target = torch.tensor(sib.index(tok), device=logits.device)
++                    losses.append(F.cross_entropy(lg.unsqueeze(0), target.unsqueeze(0)))
++                cur = cur.children[tok]
++                if tok == self.tokenizer.eos_token_id:
++                    break
++        self._sib_nonempty = bool(losses)
++        if not losses:
++            return logits.sum() * 0.0
++        return torch.stack(losses).mean()
++
++    ####################### I9_CONTENT: content-aware candidate discrimination #######################
++    def set_content_docs(self, sid2text: dict):
++        '''sid2text: semantic id string ("0_23_690_1") -> the document text the model indexes for that id (same representation).'''
++        assert getattr(self, "_content_on", False), "I9_CONTENT: set_content_docs called with content = false"
++        items = [(sid, txt) for sid, txt in sid2text.items() if txt]
++        assert len(items) > 0, "I9_CONTENT: empty document registry (entry-script hook registered nothing)"
++        self._c_texts = []; t2row = {}; self._c_sid_row = []
++        for sid, txt in items:
++            if txt not in t2row: t2row[txt] = len(self._c_texts); self._c_texts.append(txt)
++            self._c_sid_row.append(t2row[txt])
++        self._c_docs = items
++        self._c_tok = [tuple(self.data_provider.decode_tree_encode(sid, return_ty="list")) for sid, _ in items]
++        print(f"|||I9_CONTENT: docs registered = {len(items)} ids over {len(self._c_texts)} distinct texts, tau = {self._content_tau}, refresh every {self._content_refresh} training steps (+ once per evaluation pass), w_init = {float(self.content_w.item()):.3f}, aux content_lambda = {self._content_lambda}")
++
++    def _content_resolve(self, rows):
++        '''Pick the id-token layout of the batch rows (full id tokens, or the leading tree token dropped) and build key -> E row.'''
++        if self._c_variant is not None: return
++        assert self._c_tok is not None, "I9_CONTENT: set_content_docs() was never called (entry script hook missing)"
++        pad = self.tokenizer.pad_token_id; L = rows.shape[-1]
++        nonpad = [self._content_key(r) for r in rows.reshape(-1, L).tolist() if any(x != pad for x in r)]
++        def _lay(t, drop):
++            return self._content_key((list(t)[1:] if drop else list(t))[:L])
++        best, cov = None, -1.0
++        for name, drop in (("full", False), ("drop0", True)):
++            keys = set(_lay(t, drop) for t in self._c_tok); c = sum(1 for r in nonpad if r in keys) / max(1, len(nonpad))
++            if c > cov: best, cov = (name, drop), c
++        assert cov >= 0.9, f"I9_CONTENT: label rows do not match the registered doc ids under either layout (best coverage {cov:.2f})"
++        self._c_variant = best[0]; self._c_L = L; self._c_rows = {}
++        for i, t in enumerate(self._c_tok): self._c_rows.setdefault(_lay(t, best[1]), self._c_sid_row[i])
++        assert len(self._c_rows) == len(self._c_tok), f"I9_CONTENT: {len(self._c_tok) - len(self._c_rows)} distinct ids collide on one key (lossy key construction)"
++        print(f"|||I9_CONTENT: key layout = {best[0]} (L = {L}), row coverage on the first batch = {cov:.3f}, distinct keys = {len(self._c_rows)}")
++
++    def _content_key(self, row):
++        '''Row of id tokens -> lookup key: trailing pad tokens stripped (so label rows and decoded beams of different padded lengths share keys).'''
++        pad = self.tokenizer.pad_token_id; r = list(row)
++        while r and r[-1] == pad: r.pop()
++        return tuple(r)
++
++    @torch.no_grad()
++    def _content_refresh_E(self, training):
++        '''Re-encode every registered document with the current encoder (eval mode, no grad) -> self._E (N, d), L2-normalised.'''
++        assert self._c_texts, "I9_CONTENT: doc table is empty (set_content_docs() not called or registered nothing)"
++        was = self.model.training; self.model.eval()
++        dev = next(self.model.parameters()).device; max_len = self.config[self.data_provider.dataset_name + "_data_loaders"]["max_input_len"]
++        embs = []
++        for i in range(0, len(self._c_texts), 64):
++            enc = self.tokenizer(self._c_texts[i:i + 64], padding="longest", max_length=max_len, truncation=True, return_tensors="pt").to(dev)
++            H = self.model.encoder(input_ids=enc.input_ids, attention_mask=enc.attention_mask).last_hidden_state.float()
++            m = enc.attention_mask.unsqueeze(-1).float(); e = (H * m).sum(1) / m.sum(1).clamp(min=1.0)
++            embs.append(torch.nn.functional.normalize(e, dim=-1))
++        self._E = torch.cat(embs, 0); self._c_refreshes += 1; self._c_dirty = False
++        if training: self._c_steps = 0                                                         # only a TRAINING refresh restarts the 500-step schedule; evaluation refreshes are read-only
++        if was: self.model.train()
++
++    def _content_q(self, inputs):
++        '''Query encoding from the shared encoder pass (self._enc_H, grad on): masked mean pool, L2-normalised -> (bs, d).'''
++        H = self._enc_H.float(); m = inputs["attention_mask"].unsqueeze(-1).float()
++        return torch.nn.functional.normalize((H * m).sum(1) / m.sum(1).clamp(min=1.0), dim=-1)
++
++    def _content_scores(self, q, tok_rows):
++        '''q: (bs, d) fp32; tok_rows: (bs, n, L) id tokens in the batch layout -> (scores (bs, n) = cos/tau in fp32, valid mask (bs, n)).
++        Ids without registered content get the per-query mean of the valid candidates (neutral) and valid = False.'''
++        idx = torch.tensor([[self._c_rows.get(self._content_key(r), -1) for r in rows] for rows in tok_rows.tolist()], device=q.device, dtype=torch.long)
++        valid = idx >= 0
++        Eg = self._E[idx.clamp(min=0)]                                                       # (bs, n, d) fp32
++        with torch.autocast(device_type=q.device.type, enabled=False):                        # bf16 autocast would quantise same-charge cosines into ties
++            sc = torch.einsum("bd,bnd->bn", q.float(), Eg.float()) / self._content_tau
++        vf = valid.to(sc.dtype); fill = ((sc * vf).sum(1, keepdim=True) / vf.sum(1, keepdim=True).clamp(min=1.0)).detach()
++        return torch.where(valid, sc, fill.expand_as(sc)), valid
++
++    @staticmethod
++    def _content_order(seqs, s):
++        '''seqs: (bs*nb, S) decoded sequences; s: (bs, nb) scores -> the same sequences re-ordered per query by s descending (stable).'''
++        bs, nb = s.shape; order = torch.argsort(s.float(), dim=1, descending=True, stable=True)
++        x = seqs.reshape(bs, nb, -1)
++        return torch.gather(x, 1, order.unsqueeze(-1).expand_as(x)).reshape(bs * nb, -1), order
++
++    def _content_train_step(self, inputs):
++        '''Called once per TRAINING forward (right after the shared encoder pass): refresh schedule, dirty flag, evaluation-pass summary.'''
++        st = self._c_eval_stats
++        if st is not None and st["n"] > 0:
++            print(f"|||I9_CONTENT eval summary: batches = {st['n']}, positions moved = {st['moved']/st['n']:.3f}, candidates with content = {st['valid']/st['n']:.3f}, std(w*c)/std(s_ID) = {st['ratio']/st['n']:.3f}, distinct content levels/query = {st['levels']/st['n']:.1f}")
++            self._c_eval_stats = None
++        if self._E is None or self._c_steps >= self._content_refresh: self._content_refresh_E(training=True)
++        self._c_steps += 1; self._c_dirty = True
++
++    @torch.no_grad()
++    def _content_reorder(self, inputs, beam_seqs, nb):
++        '''Inference: order the judgment-constrained candidates by s_ID + w * s_content (both computed with the current weights).'''
++        if self._E is None or self._c_dirty: self._content_refresh_E(training=False)          # fresh table for this evaluation pass; does not touch the training schedule
++        bs = inputs["input_ids"].shape[0]
++        if self._c_variant is None: self._content_resolve(beam_seqs[:, 1:])                    # layout from the decoded ids themselves (never from evaluation labels)
++        L = min(self._c_L, beam_seqs.shape[1] - 1)
++        self._enc_H = self.model.encoder(input_ids=inputs["input_ids"], attention_mask=inputs["attention_mask"]).last_hidden_state
++        binp = self.process_beams_input(inputs, beam_seqs, nb); binp = {k: v for k, v in binp.items() if k != "input_ids"}
++        binp["encoder_outputs"] = (self._enc_H.repeat_interleave(nb, dim=0),)
++        logp = F.log_softmax(self.model(**binp).logits[:, :L], dim=-1)                       # (bs*nb, L, V): the same L positions as training
++        pn = self._get_cumulative_log_prob_1(logp, beam_seqs[:, 1:1 + L], self.tokenizer.eos_token_id, self.tokenizer.pad_token_id)
++        s_id = pn.reshape(bs, nb, -1).float().sum(-1)                                        # (bs, nb) = the training-time s_ID
++        pred = beam_seqs.reshape(bs, nb, -1)[:, :, 1:1 + L]
++        c, valid = self._content_scores(self._content_q(inputs), pred)
++        wc = self.content_w.detach().float() * c; s = s_id + wc
++        seqs, order = self._content_order(beam_seqs, s)
++        moved = (order != torch.arange(nb, device=order.device).unsqueeze(0)).float().mean().item()
++        ratio = (wc.std() / s_id.std().clamp(min=1e-6)).item(); levels = float(sum(len(torch.unique(c[i])) for i in range(bs)) / bs)
++        st = self._c_eval_stats
++        if st is None: st = self._c_eval_stats = {"n": 0, "moved": 0.0, "valid": 0.0, "ratio": 0.0, "levels": 0.0}
++        st["n"] += 1; st["moved"] += moved; st["valid"] += valid.float().mean().item(); st["ratio"] += ratio; st["levels"] += levels
++        if st["n"] == 1: print(f"|||I9_CONTENT eval: reorder active (w = {float(self.content_w.item()):.3f}, refreshes = {self._c_refreshes}); first batch: positions moved = {moved:.2f}, candidates with content = {valid.float().mean().item():.3f}, std(w*c)/std(s_ID) = {ratio:.3f}, distinct content levels/query = {levels:.1f}")
++        return seqs
++
++    def _beam_margin_loss(self, beams_pn, beam_seqs, inputs, labels_logp, batch_size):
++        '''Pairwise hinge on sequence log-prob sums.
++        beams_pn: (bs, nb, L') per-node log-probs of the decoded beams (pads zeroed) from the beams forward pass;
++        beam_seqs: (bs*nb, S) decoded token ids incl. the decoder-start token at position 0;
++        labels_logp: (bs*nl, L, V) log-softmax of the teacher-forced gold labels; inputs["label_list_batch"]: (bs*nl, L) gold ID
++        token ids (repeat-padded to labels_size). Pairs: A = (gold beam, non-gold beam); B = (unique gold ID absent from the
++        beams, non-gold beam). loss = mean over pairs of relu(m - (s_pos - s_neg)).'''
++        ls = self.config["loss_setup"]; m = float(ls.get("margin_m", 1.0))
++        pad = self.tokenizer.pad_token_id; eos = self.tokenizer.eos_token_id
++        lab = inputs["label_list_batch"]; L = lab.shape[-1]; nl = self.labels_size
++        assert lab.shape[0] == batch_size * nl, f"I9_MARGIN: label layout must be batch_size*labels_size ({lab.shape[0]} != {batch_size}*{nl}); ragged layouts unsupported"
++        label_ids = lab.reshape(batch_size, nl, L)                                          # (bs, nl, L)
++        nb = beams_pn.shape[1]
++        pred_ids = beam_seqs.reshape(batch_size, nb, -1)[:, :, 1:1 + L]                     # (bs, nb, <=L)
++        if pred_ids.shape[-1] < L:
++            pred_ids = torch.nn.functional.pad(pred_ids, (0, L - pred_ids.shape[-1]), value=pad)
++        if beams_pn.shape[-1] < L:
++            beams_pn = torch.nn.functional.pad(beams_pn, (0, L - beams_pn.shape[-1]), value=0.0)
++        s_beam = beams_pn[:, :, :L].sum(-1)                                                 # (bs, nb)  differentiable
++        gold_pn = self._get_cumulative_log_prob_1(labels_logp, lab, eos, pad).reshape(batch_size, nl, L)
++        s_gold = gold_pn.sum(-1)                                                            # (bs, nl)  differentiable
++        c_beam = c_gold = None
++        if getattr(self, "_content_on", False):                                              # I9_CONTENT: s = s_ID + w * s_content on the same candidate set
++            if self._E is None: self._content_refresh_E(training=self.model.training)
++            self._content_resolve(lab)
++            _q = self._content_q(inputs)
++            c_beam, _vb = self._content_scores(_q, pred_ids)                                  # (bs, nb)
++            c_gold, _vg = self._content_scores(_q, label_ids)                                 # (bs, nl)
++            s_id_beam = s_beam
++            s_beam = s_beam + self.content_w * c_beam; s_gold = s_gold + self.content_w * c_gold
++        lab_pad = (label_ids == pad)                                                        # (bs, nl, L)
++        eq = (pred_ids.unsqueeze(2) == label_ids.unsqueeze(1)) | lab_pad.unsqueeze(1)       # (bs, nb, nl, L)
++        match = eq.all(-1) & ~lab_pad[:, :, 0].unsqueeze(1)                                  # (bs, nb, nl); an all-pad label row never matches
++        is_gold_beam = match.any(2)                                                         # (bs, nb)
++        in_beam_gold = match.any(1)                                                         # (bs, nl)
++        same = (label_ids.unsqueeze(2) == label_ids.unsqueeze(1)).all(-1)                   # (bs, nl, nl)
++        earlier = torch.tril(torch.ones(nl, nl, dtype=torch.bool, device=label_ids.device), diagonal=-1)
++        uniq = ~(same & earlier.unsqueeze(0)).any(-1) & ~lab_pad[:, :, 0]                   # first occurrence of each distinct gold; drop all-pad rows
++        neg = ~is_gold_beam                                                                 # (bs, nb)
++        mA = is_gold_beam.unsqueeze(2) & neg.unsqueeze(1)                                   # (bs, nb, nb): (gold beam i, non-gold beam j)
++        hA = torch.relu(m - (s_beam.unsqueeze(2) - s_beam.unsqueeze(1))) * mA
++        mB = (uniq & ~in_beam_gold).unsqueeze(2) & neg.unsqueeze(1)                         # (bs, nl, nb): (missed gold k, non-gold beam j)
++        if str(ls.get("margin_pairs", "AB")).upper() == "A": mB = torch.zeros_like(mB)       # I9_PAIRS: ablation — in-beam pairs only (LTRGR-style), no missed-gold pairs
++        hB = torch.relu(m - (s_gold.unsqueeze(2) - s_beam.unsqueeze(1))) * mB
++        hN = None; mN = None; c_neg = None                                                 # I9_NEG_INBATCH rev 2 (control): generic random negatives instead of the judgment-constrained candidates
++        if str(ls.get("margin_negatives", "beams")).lower() == "random":
++            assert getattr(self, "_share_enc", False), "I9_NEG_INBATCH requires share_encoder = true (scores the negatives on the shared encoder states)"
++            assert str(ls.get("margin_mode", "hinge")).lower() == "hinge", "I9_NEG_INBATCH supports margin_mode = hinge only"
++            assert c_beam is not None and self._c_variant is not None, "I9_NEG_INBATCH requires content = true (the registered document set is the negative pool)"
++            K = int(ls.get("margin_neg_k", nb))
++            if getattr(self, "_nib_pool", None) is None:                                     # build the pool once: every registered id as a label-layout row (N, L)
++                drop = (self._c_variant == "drop0"); rows = []
++                for t in self._c_tok:
++                    r = (list(t)[1:] if drop else list(t))[:L]; rows.append(r + [pad] * (L - len(r)))
++                self._nib_pool = torch.tensor(rows, dtype=torch.long, device=lab.device)
++                _cfg = self.config if hasattr(self.config, "get") else self.config.config
++                self._nib_gen = torch.Generator(device=lab.device.type).manual_seed(int(_cfg.get("seed", 42)))
++            pool = self._nib_pool; N = pool.shape[0]
++            own = ~lab_pad[:, :, 0]                                                          # (bs, nl) real gold rows of each query
++            is_own = ((label_ids.unsqueeze(2) == pool.view(1, 1, N, L)).all(-1) & own.unsqueeze(2)).any(1)   # (bs, N): pool id is a gold of query i
++            pool_ok = ~is_own                                                                # (bs, N)
++            Kn = min(K, max(1, int(pool_ok.sum(1).min().item())))
++            r = torch.rand(batch_size, N, generator=self._nib_gen, device=lab.device).masked_fill(~pool_ok, 2.0)   # own golds sort last
++            sel = r.argsort(dim=1)[:, :Kn]                                                   # (bs, Kn) pool indices, distinct per query
++            valid_neg = torch.gather(pool_ok, 1, sel)                                        # (bs, Kn)
++            neg_ids = pool[sel]                                                              # (bs, Kn, L)
++            dec_in = torch.cat([torch.zeros(batch_size * Kn, 1, dtype=torch.long, device=lab.device), neg_ids.reshape(batch_size * Kn, L)], dim=-1)[:, :-1]
++            out_n = self.model(encoder_outputs=(self._enc_H.repeat_interleave(Kn, dim=0),), attention_mask=inputs["attention_mask"].repeat_interleave(Kn, dim=0), decoder_input_ids=dec_in)
++            logp_n = F.log_softmax(out_n.logits[:, :L], dim=-1)                              # (bs*Kn, L, V), same positions as the gold/beam scoring passes
++            s_neg = self._get_cumulative_log_prob_1(logp_n, neg_ids.reshape(batch_size * Kn, L), eos, pad).reshape(batch_size, Kn, L).sum(-1)   # (bs, Kn) differentiable
++            c_neg, _vn = self._content_scores(_q, neg_ids); s_neg = s_neg + self.content_w * c_neg
++            mN = uniq.unsqueeze(2) & valid_neg.unsqueeze(1)                                  # (bs, nl, Kn): every distinct gold of the query vs every sampled negative
++            hN = torch.relu(m - (s_gold.unsqueeze(2) - s_neg.unsqueeze(1))) * mN
++            mA = torch.zeros_like(mA); hA = torch.zeros_like(hA); mB = torch.zeros_like(mB); hB = torch.zeros_like(hB)   # the judgment-constrained pairs are OFF in this arm
++            self._nib_last = (sel.detach(), valid_neg.detach(), neg_ids.detach())          # diagnostics / selftest
++            if not getattr(self, "_nib_printed", False):
++                self._nib_printed = True; print(f"|||I9_NEG_INBATCH: margin_negatives = random, K = {K} (realised {Kn}), pool = {N} registered ids (own golds excluded), pairs A/B disabled, negatives scored by the labels-pass decoder on the shared encoder states, aux on the same pairs")
++            if self.model.training:
++                sn = getattr(self, "_nib_stats", None)
++                if sn is None: sn = self._nib_stats = {"calls": 0, "acc": torch.zeros(4, device=lab.device)}
++                sn["calls"] += 1; sn["acc"] = sn["acc"] + torch.stack([mN.sum().float(), ((hN > 0) & mN).sum().float(), valid_neg.float().sum(1).mean(), (valid_neg.sum(1) == 0).float().sum()])
++                if sn["calls"] % 100 == 0:
++                    a = sn["acc"].tolist(); print(f"|||I9_NEG_INBATCH stats@{sn['calls']}: pairsN/batch={a[0]/100:.1f} violatedN={a[1]/max(1.0, a[0]):.3f} negatives/query={a[2]/100:.1f} zero-negative-queries/batch={a[3]/100:.3f}"); sn["acc"] = torch.zeros(4, device=lab.device)
++        nA = mA.sum(); nB = mB.sum(); nN = mN.sum() if mN is not None else torch.zeros((), dtype=torch.long, device=lab.device); n_pairs = (nA + nB + nN).float()   # I9_NEG_INBATCH
++        loss = (hA.sum() + hB.sum() + (hN.sum() if hN is not None else 0.0)) / torch.clamp(n_pairs, min=1.0)
++        hinge_only = loss                                                                   # I9_CONTENT: keep the I9_MARGIN diagnostic comparable across arms
++        if c_beam is not None and self._content_lambda > 0:                                 # I9_CONTENT aux: the same pairs on the content score alone, restricted to candidates that have content
++            if self.model.training and not bool((_vg | ~uniq).all()):                          # training golds must have content; evaluation golds may be held-out cases (masked, no assert)
++                _bad = [self._content_key(r) for r, u, v in zip(label_ids.reshape(-1, label_ids.shape[-1]).tolist(), uniq.reshape(-1).tolist(), _vg.reshape(-1).tolist()) if u and not v]
++                raise AssertionError(f"I9_CONTENT: {len(_bad)} training gold ids have no registered content (doc table incomplete); e.g. {_bad[:5]}; layout={self._c_variant} L={self._c_L} registered={len(self._c_rows)}")
++            mA_c = mA & _vb.unsqueeze(2) & _vb.unsqueeze(1)                                   # (bs, nb, nb)
++            mB_c = mB & _vg.unsqueeze(2) & _vb.unsqueeze(1)                                   # (bs, nl, nb)
++            hA_c = torch.relu(m - (c_beam.unsqueeze(2) - c_beam.unsqueeze(1))) * mA_c
++            hB_c = torch.relu(m - (c_gold.unsqueeze(2) - c_beam.unsqueeze(1))) * mB_c
++            hN_c = None; nN_c = 0                                                             # I9_NEG_INBATCH
++            if c_neg is not None:
++                mN_c = mN & _vg.unsqueeze(2) & _vn.unsqueeze(1)                                   # (bs, nl, Kn)
++                hN_c = torch.relu(m - (c_gold.unsqueeze(2) - c_neg.unsqueeze(1))) * mN_c; nN_c = mN_c.sum()
++            nA_c = mA_c.sum(); nB_c = mB_c.sum()
++            aux = (hA_c.sum() + hB_c.sum() + (hN_c.sum() if hN_c is not None else 0.0)) / torch.clamp((nA_c + nB_c + nN_c).float(), min=1.0)   # I9_NEG_INBATCH
++            loss = loss + self._content_lambda * aux
++            if self.model.training:
++                cs = self._c_stats
++                if cs is None: cs = self._c_stats = {"calls": 0, "acc": torch.zeros(9, device=loss.device)}
++                cs["calls"] += 1
++                gv = is_gold_beam & _vb; nv = neg & _vb; missed = uniq & ~in_beam_gold & _vg
++                g_mean = (c_beam * gv).sum() / torch.clamp(gv.sum(), min=1); n_mean = (c_beam * nv).sum() / torch.clamp(nv.sum(), min=1)
++                b_mean = (c_gold * missed).sum() / torch.clamp(missed.sum(), min=1)
++                ratio = (self.content_w.detach() * c_beam).std() / torch.clamp(s_id_beam.detach().float().std(), min=1e-6)
++                cs["acc"] = cs["acc"] + torch.stack([aux.detach().float(), g_mean.detach().float(), n_mean.detach().float(), b_mean.detach().float(),
++                    ((hA_c > 0) & mA_c).sum().float() / torch.clamp(nA_c.float(), min=1.0), ((hB_c > 0) & mB_c).sum().float() / torch.clamp(nB_c.float(), min=1.0),
++                    _vb.float().mean(), (_vg & uniq).sum().float() / torch.clamp(uniq.sum().float(), min=1.0), ratio.float()])
++                if cs["calls"] % 100 == 0:
++                    a = [x / 100 for x in cs["acc"].tolist()]; print(f"|||I9_CONTENT stats@{cs['calls']}: aux_loss={a[0]:.4f} content(gold beams)={a[1]:.3f} content(non-gold)={a[2]:.3f} content(missed golds)={a[3]:.3f} auxA_violated={a[4]:.3f} auxB_violated={a[5]:.3f} beams_with_content={a[6]:.3f} golds_with_content={a[7]:.3f} std(w*c)/std(s_ID)={a[8]:.3f} w={float(self.content_w.item()):.3f} refreshes={self._c_refreshes}"); cs["acc"] = torch.zeros(9, device=loss.device)
++        if not getattr(self, "_i9_printed", False):
++            self._i9_printed = True; print(f"|||I9_MARGIN: resolved margin_lambda = {float(ls.get('margin_lambda', 0.0))}, margin_m = {m}, margin_pairs = {ls.get('margin_pairs', 'AB')}, margin_negatives = {ls.get('margin_negatives', 'beams')}, num_beams = {nb}, labels_size = {nl}, L = {L}")
++        if self.model.training:                                                             # bookkeeping only, training batches only (no effect on the loss)
++            st = getattr(self, "_i9_stats", None)
++            if st is None: st = self._i9_stats = {"calls": 0, "acc": torch.zeros(6, device=loss.device)}
++            st["calls"] += 1
++            st["acc"] = st["acc"] + torch.stack([nA.float(), (nB + nN).float(), hinge_only.detach().float(), (((hA > 0) & mA).sum() + ((hB > 0) & mB).sum() + (((hN > 0) & mN).sum() if hN is not None else 0)).float(), (uniq & in_beam_gold).sum().float(), uniq.sum().float()])  # accumulate on device; one host sync per 100 batches
++            if st["calls"] % 100 == 0:
++                a = st["acc"].tolist(); tot = max(1.0, a[0] + a[1])
++                print(f"|||I9_MARGIN stats@{st['calls']}: pairsA/batch={a[0]/100:.1f} pairsB/batch={a[1]/100:.1f} violated={a[3]/tot:.3f} mean_loss={a[2]/100:.4f} gold_in_beam={a[4]/max(1.0,a[5]):.3f}")
++                st["acc"] = torch.zeros(6, device=loss.device)
++        return loss
++
+     ####################### for REINFORCE #######################
+     
+     def _get_reward(self, beam_search_list_batch, label_list_batch, lambda_1=1., lambda_2=5e-2):
+diff -ruN gear/preprocess/data_prepare.py elam_randneg/preprocess/data_prepare.py
+--- gear/preprocess/data_prepare.py	2026-10-09 04:00:45
++++ elam_randneg/preprocess/data_prepare.py	2026-10-09 04:00:45
+@@ -89,6 +89,73 @@
+         return result
+ 
+ 
++
++# EXPO_BAL: exposure-balanced replication of query->target pairs (config-gated; default off = unchanged)
++def _expo_balance(ownTxt_to_relevantDocId, cfg, log=print):
++    eb = (cfg or {}).get("exposure_balance") or {}
++    if not eb: return ownTxt_to_relevantDocId
++    alpha = float(eb.get("alpha", 0.5)); cap = float(eb.get("cap", 4.0))
++    import statistics
++    deg = {}
++    for q, pairs in ownTxt_to_relevantDocId.items():
++        for _, tid in set((None, t) for _, t in pairs): deg[tid] = deg.get(tid, 0) + 1
++    if not deg: return ownTxt_to_relevantDocId
++    ref = statistics.median(deg.values())
++    import collections
++    out = collections.defaultdict(list); before = after = 0; hist = {}  # keep defaultdict semantics: queries with only own-id rows read [] downstream (integration KeyError)
++    for q, pairs in ownTxt_to_relevantDocId.items():
++        new = []
++        for sent, tid in pairs:
++            w = max(1.0, min(cap, (ref / deg[tid]) ** alpha)); k = int(w + 0.5); hist[k] = hist.get(k, 0) + 1  # round half up (Opus r7 F6); histogram fix (codex r4 F7: the statement had been swallowed by the comment)
++            new.extend([[sent, tid]] * k); before += 1; after += k
++        out[q] = new
++    log("|||EXPO_BAL: alpha=%g cap=%g ref(median deg)=%g targets=%d pair-rows(occurrences, repeat-padded) %d -> %d  replication histogram=%s" % (alpha, cap, ref, len(deg), before, after, dict(sorted(hist.items()))))
++    return out
++
++
++
++# ELEMENT_VIEWS: element-view augmentation rows (config-gated; default off = unchanged)
++def _element_views(ownTxt_to_ownDocId, heldout_set, get_new_id, cfg, log=print):
++    ev = (cfg or {}).get("element_views") or {}
++    if not ev: return ownTxt_to_ownDocId
++    import json, random, collections
++    S = {a: [x for x in v if isinstance(x, str)] for a, v in json.load(open(ev.get("sent_path", "dataset/ELAM/ELAM_key_src/atomicId_sentences_dict_noh.json"))).items()}
++    rat = collections.defaultdict(lambda: collections.defaultdict(set)); n_rec = n_used = n_mis = 0
++    for line in open(ev.get("raw_path", "sniff/ELAM.json")):
++        r = json.loads(line); a, b = r["id"].split("|"); n_rec += 1
++        if a in heldout_set or b in heldout_set: continue          # Opus r9 BLOCKER: annotations from pairs with a held-out (dev/test) case never reach training
++        if (a in S and len(r["case_A"][0]) != len(S[a])) or (b in S and len(r["case_B"][0]) != len(S[b])): n_mis += 1; continue   # Opus r9 F5: sentence-count mismatch -> skip
++        n_used += 1
++        for side, aid in (("case_A", a), ("case_B", b)):
++            for idx, ty in r[side][1]:
++                if aid in S and idx < len(S[aid]): rat[aid][int(ty)].add(idx)
++    kinds = list(ev.get("views", ["23", "2", "3"])); rc = ev.get("random_control", False); assert isinstance(rc, bool), "random_control must be a JSON boolean"  # Opus r9 F3
++    rng = random.Random(int(ev.get("seed", 0)))
++    added = 0; docs = 0; per_kind = collections.Counter(); skipped_heldout = 0
++    for a in sorted(ownTxt_to_ownDocId):          # only documents that already have an indexing row (non-held-out)
++        if a in heldout_set: skipped_heldout += 1; continue
++        if a not in rat or a not in S: continue
++        base = sorted(rat[a][2] | rat[a][3]) or sorted(rat[a][1])
++        if not base: continue
++        seen = set(); got = 0
++        if rc:  # control: same counts, NESTED like the treatment, drawn from NON-rationale sentences only (Opus r9 F2)
++            pool = [i for i in range(len(S[a])) if i not in rat[a][1] and i not in rat[a][2] and i not in rat[a][3]]
++            if len(pool) < len(base): pool = list(range(len(S[a])))
++            R23 = sorted(rng.sample(pool, min(len(base), len(pool)))); ctrl = {"23": R23}
++            for k in ("2", "3"):
++                n = len(rat[a][int(k)]); ctrl[k] = sorted(rng.sample(R23, min(n, len(R23)))) if n else []
++        for k in kinds:
++            idx = base if k == "23" else sorted(rat[a][int(k)])
++            if not idx or tuple(idx) in seen: continue
++            seen.add(tuple(idx))
++            if rc: idx = ctrl["23"] if k == "23" else ctrl[k]
++            ownTxt_to_ownDocId[a].append([[S[a][i] for i in idx], get_new_id(a)]); added += 1; per_kind[k] += 1; got += 1
++        docs += int(got > 0)
++    assert added > 0, "ELEMENT_VIEWS enabled but no rows added"
++    log("|||ELEMENT_VIEWS: random_control=%s views=%s seed=%s raw=%s records=%d used(train-train)=%d mismatched=%d docs_with_views=%d rows_added=%d per_kind=%s" % (rc, kinds, ev.get("seed", 0), ev.get("raw_path", "sniff/ELAM.json"), n_rec, n_used, n_mis, docs, added, dict(per_kind)))
++    return ownTxt_to_ownDocId
++
++
+ class PrepareData:
+     '''
+     
+@@ -157,6 +224,12 @@
+                 self.data_prepare_config['test_set_path']
+             with open(degree1_as_test_set_path,'r') as f: 
+                 self.test_set = json.load(f)
++            # P0_DEV: optional dev split, treated like test for indexing/pair construction
++            self.dev_set = []
++            if self.data_prepare_config.get('dev_set_path'):
++                with open(self.data_prepare_config['dev_set_path'],'r') as f:
++                    self.dev_set = json.load(f)
++            self.heldout_set = set(self.test_set) | set(self.dev_set)
+ 
+             
+         elif dataset_name == 'LeCaRDv2':
+@@ -195,6 +268,13 @@
+             self.test_set = list(map(str,self.test_set))
+             # self.multi_charge_test_set = list(map(str,self.multi_charge_test_set)) 
+             self.qids = list(self.qid_labels_dict_metrics.keys())
++            self.dev_set = []  # P0_DEV_LC: dev queries (held out on the query side; never trained on)
++            if self.data_prepare_config.get('dev_set_path'):
++                with open(self.data_prepare_config['dev_set_path'], 'r') as f:
++                    self.dev_set = list(map(str, json.load(f)))
++            self.heldout_set = set(self.test_set) | set(self.dev_set)
++            assert not (set(self.test_set) & set(self.dev_set)), "P0_DEV_LC: dev/test overlap"
++            print("|||P0_DEV_LC: LeCaRDv2 test", len(set(self.test_set)), "unique; dev", len(self.dev_set))
+             
+         
+         self.root = None # defualt none
+@@ -455,6 +535,7 @@
+         final_train_pair_data = defaultdict(list)
+         final_train_list_data = {} # {atomic_id: [text, [docid1, docid2, ...]], ...}
+         final_test_data = {} # {atomic_id: [text, [docid1, docid2, ...]], ...}
++        final_dev_data = {}  # P0_DEV_LC
+         self.qid_relevantNewId_dict = {}
+         for qid in self.qids:
+             relevant_new_sematic_ids_list = self.get_relevant_new_multiIds_list(qid)
+@@ -465,7 +546,9 @@
+         for qid in self.qids:
+ 
+             sentence_list = atomicId_sentencesSelected_pq_dict['q'][qid]
+-            if qid not in self.test_set:
++            if qid in getattr(self, 'dev_set', []):  # P0_DEV_LC: dev queries evaluated like test, never trained on
++                final_dev_data[qid] = [sentence_list,self.qid_relevantNewId_dict[qid]]
++            elif qid not in self.test_set:
+                 for new_sematic_id in self.qid_relevantNewId_dict[qid]:
+                     final_train_pair_data[qid].append([sentence_list,new_sematic_id]) 
+                 final_train_list_data[qid] = [sentence_list,self.qid_relevantNewId_dict[qid]]
+@@ -495,9 +578,8 @@
+             final_model_input['train'] = final_train_pair_data
+         
+         final_model_input['test'] = final_test_data
+-
+-        
+-        
++        final_model_input['dev'] = final_dev_data  # P0_DEV_LC
++        print("|||P0_DEV_LC: train queries", len(final_train_pair_data), "dev", len(final_dev_data), "test", len(final_test_data))
+         return final_model_input,extra_input
+         
+         
+@@ -611,7 +693,7 @@
+                 k = data_prepare_config["words1_QGen_k"]
+                 all_words = list(set([word for charge in total_crimes for word in crime_words_dict[charge]]))
+                 for id_str,sent_list in atomicId_sentences_dict.items():
+-                    if id_str not in self.test_set:
++                    if id_str not in self.heldout_set:  # P0_DEV_F1: dev queries use the all-charges corpus, like test
+                         charges = pid_charges[id_str]
+                         words = list(set([word for charge in charges for word in crime_words_dict[charge]]))
+                         orignal_s = "".join(sent_list)
+@@ -643,7 +725,7 @@
+                 all_words = list(set([word for charge in total_crimes for word in crime_words_dict[charge]]))
+ 
+                 for id_str,sent_list in atomicId_sentences_dict.items():
+-                    if id_str not in self.test_set:
++                    if id_str not in self.heldout_set:  # P0_DEV_F1: dev queries use the all-charges corpus, like test
+                         charges = pid_charges[id_str]
+                         words = list(set([word for charge in charges for word in crime_words_dict[charge]]))
+                         orignal_s = "".join(sent_list)
+@@ -661,9 +743,21 @@
+                         most_common_words = [word for word, times in counter.most_common(k) if times > 0]
+                         atomicId_words_dict[id_str] += most_common_words
+             
+-            for id_str,sent_list in atomicId_sentences_dict.items():
+-                atomicId_sentencesSelected_dict[atomic_id] = \
+-                                remove_duplicates(atomicId_words_dict[atomic_id]) + sentence_list    
++            if data_prepare_config.get("rationale_fix", False):  # C1_RATIONALE_FIX: keywords + *selected* sentences for every doc
++                _budget = data_prepare_config.get("rationale_budget", False)  # F5: re-select sentences under (max_len - prefix) so keywords do not truncate the tail
++                _n_budget = 0
++                for id_str in list(atomicId_sentencesSelected_dict.keys()):
++                    _kw = remove_duplicates(atomicId_words_dict[id_str])
++                    _sel = atomicId_sentencesSelected_dict[id_str]
++                    if _budget and QGen_mode in ["jieba", "lac"]:
++                        _sel = self.get_sentences_selected(atomicId_sentences_dict[id_str], atomicId_QGenScore_seg_dict[id_str],
++                                                           max_len=max(64, max_input_len - len("".join(_kw))), original_order=original_order); _n_budget += 1
++                    atomicId_sentencesSelected_dict[id_str] = _kw + _sel
++                print("C1_RATIONALE_FIX: keyword prefixes attached to {} docs (budgeted re-selection: {})".format(len(atomicId_sentencesSelected_dict), _n_budget))
++            else:  # released behaviour (stale variables: only one key is (re)written)
++                for id_str,sent_list in atomicId_sentences_dict.items():
++                    atomicId_sentencesSelected_dict[atomic_id] = \
++                                    remove_duplicates(atomicId_words_dict[atomic_id]) + sentence_list    
+      
+         
+         print("------TIME------->",time.time()-start_time)
+@@ -756,7 +850,7 @@
+                 caseId_qgList_dict = json.load(f)
+         
+         for atomic_id in self.atomicId_labels_dict:
+-            if atomic_id in self.test_set: 
++            if atomic_id in self.heldout_set:  # P0_DEV
+                 continue
+             sent_list = atomicId_sentencesSelected_dict[atomic_id]
+             new_id = self.get_new_id(atomic_id)
+@@ -766,15 +860,17 @@
+                 for j in range(1,1+num):
+                     extra_input[atomic_id+" fakeQ{}".format(j)].append([[caseId_qgList_dict[atomic_id][j-1]],new_id]) # add QG  
+         
++        ownTxt_to_ownDocId = _element_views(ownTxt_to_ownDocId, self.heldout_set, self.get_new_id, config.config if hasattr(config, 'config') else config)  # ELEMENT_VIEWS
+         for atomic_id,relevant_atomicId_list in self.atomicId_labels_dict.items():
+-            if atomic_id in self.test_set: 
++            if atomic_id in self.heldout_set:  # P0_DEV (query side)
+                 continue
+             for relevant_atomicId in relevant_atomicId_list:
+-                if relevant_atomicId in self.test_set: 
++                if relevant_atomicId in self.heldout_set:  # P0_DEV (target side)
+                     continue
+                 sent_list = atomicId_sentencesSelected_dict[atomic_id] 
+                 ownTxt_to_relevantDocId[atomic_id].append([sent_list, self.get_new_id(relevant_atomicId)])
+                 
++        ownTxt_to_relevantDocId = _expo_balance(ownTxt_to_relevantDocId, config.config if hasattr(config, 'config') else config)  # EXPO_BAL
+         used_atomicIds1 = set(ownTxt_to_ownDocId.keys())
+         used_atomicIds2 = set(ownTxt_to_relevantDocId.keys())
+         check = len(used_atomicIds1) == len(used_atomicIds2)
+@@ -790,9 +886,15 @@
+ 
+         final_train_list_data = {} # {atomic_id: [text, [docid1, docid2, ...]], ...}
+         final_test_data = {} # {atomic_id: [text, [docid1, docid2, ...]], ...}
++        final_dev_data = {}  # P0_DEV
+         
+         for atomic_id in self.atomicId_labels_dict:
+-            if atomic_id in self.test_set: 
++            if atomic_id in self.dev_set:  # P0_DEV: dev queries evaluated like test, never trained on
++                final_dev_data[atomic_id] = [
++                    atomicId_sentencesSelected_dict[atomic_id],
++                    [ self.get_new_id(relevant_atomic_id) for relevant_atomic_id in self.atomicId_labels_dict[atomic_id]]
++                ]
++            elif atomic_id in self.test_set: 
+                 final_test_data[atomic_id] = [
+                     atomicId_sentencesSelected_dict[atomic_id], # sent list
+                     [ self.get_new_id(relevant_atomic_id) # self.atomicId_docid_dict[relevant_atomic_id]
+@@ -813,6 +915,7 @@
+         else: 
+             final_model_input['train'] = final_train_pair_data
+         final_model_input['test'] = final_test_data
++        final_model_input['dev'] = final_dev_data  # P0_DEV
+ 
+             
+ 
+diff -ruN gear/train.py elam_randneg/train.py
+--- gear/train.py	2026-10-09 04:00:45
++++ elam_randneg/train.py	2026-10-09 04:00:45
+@@ -25,6 +25,8 @@
+ 
+ def main(config, config_path):
+     logger = config.get_logger('train')
++    _seed = int(config.config.get('seed', 42))  # SEED_KNOB
++    torch.manual_seed(_seed); np.random.seed(_seed); import random as _random; _random.seed(_seed); print('|||SEED_KNOB: seed =', _seed)
+ 
+     if config["model_path"].endswith('T5') or config["model_path"].endswith('Randeng-T5-77M-MultiTask-Chinese'):
+         special_tokens = ["<extra_id_{}>".format(i) for i in range(100)]
+@@ -91,7 +93,7 @@
+         raise ValueError("{}".format(config["model_path"]))    
+     
+     if config["gradient_ckpt"]:
+-        mode_model.config.gradient_checkpointing = True
++        mode_model.gradient_checkpointing_enable()  # PORT: new HF API
+     
+     model = RankinglossModel(mode_model, model_tokenizer,  data_provider, 
+                      config=config, dbg=config["model_dbg"])
+@@ -110,6 +112,10 @@
+ 
+     # prepare for (multi-device) GPU training
+     device, device_ids = prepare_device(config['n_gpu'])
++    if getattr(model, "_content_on", False):  # I9_CONTENT: ELAM indexes each non-held-out case's own text as the FIRST pair of its train entry (ownTxt -> own id); test/dev cases are never indexed
++        _ml = config["ELAM_data_loaders"]["max_input_len"]
++        _tr = final_model_input["train"] if "train" in final_model_input else final_model_input["train_pair"]
++        model.set_content_docs({_prs[0][1]: "".join(_prs[0][0])[:_ml] for _a, _prs in _tr.items() if _prs})
+     model = model.to(device)
+     if len(device_ids) > 1:
+         print("Let's use GPUs:", device_ids)
+@@ -132,7 +138,8 @@
+                       extra_train_loader=extra_train_loader,
+                       lr_scheduler=lr_scheduler,
+                       ex_id=ex_id,
+-                      data_provider=data_provider
++                      data_provider=data_provider,
++                      len_epoch=(config["len_epoch"] if "len_epoch" in config.config else None)  # LEN_EPOCH_KNOB
+     )
+ 
+     
+@@ -140,7 +147,7 @@
+ 
+ 
+ if __name__ == '__main__':
+-    torch.autograd.set_detect_anomaly(True)
++    torch.autograd.set_detect_anomaly(False)  # PORT: anomaly mode is speed-only, no numeric effect
+     args = argparse.ArgumentParser(description='PyTorch Template')
+     args.add_argument('-c', '--config', default="./config.json", type=str,
+                       help='config file path (default: None)')
+diff -ruN gear/train_LeCaRDv2_join.py elam_randneg/train_LeCaRDv2_join.py
+--- gear/train_LeCaRDv2_join.py	2026-10-09 04:00:45
++++ elam_randneg/train_LeCaRDv2_join.py	2026-10-09 04:00:45
+@@ -31,6 +31,8 @@
+ 
+ def main(config, config_path):
+     logger = config.get_logger('train')
++    _seed = int(config.config.get('seed', 42))  # SEED_KNOB
++    torch.manual_seed(_seed); np.random.seed(_seed); import random as _random; _random.seed(_seed); print('|||SEED_KNOB: seed =', _seed)
+ 
+     if config["model_path"].endswith('T5') or config["model_path"].endswith('Randeng-T5-77M-MultiTask-Chinese'):
+         special_tokens = ["<extra_id_{}>".format(i) for i in range(100)]
+@@ -84,6 +86,9 @@
+ 
+     # prepare for (multi-device) GPU training
+     device, device_ids = prepare_device(config['n_gpu'])
++    if getattr(model, "_content_on", False):  # I9_CONTENT: register indexed document texts = the extra-loader strings (LeCaRDv2: extra_input["pid X"] = [[sent_list, new_id], ...])
++        _ml = config[dataset_name + "_data_loaders"]["max_input_len"]
++        model.set_content_docs({new_id: "".join(sl)[:_ml] for _k, _prs in extra_input.items() if " fakeQ" not in _k for sl, new_id in _prs})
+     model = model.to(device)
+     if len(device_ids) > 1:
+         print("Let's use GPUs:", device_ids)
+@@ -117,7 +122,7 @@
+ 
+ 
+ if __name__ == '__main__':
+-    torch.autograd.set_detect_anomaly(True)
++    torch.autograd.set_detect_anomaly(False)  # PORT: anomaly mode is speed-only, no numeric effect
+     args = argparse.ArgumentParser(description='PyTorch Template')
+     args.add_argument('-c', '--config', default="./config.json", type=str,
+                       help='config file path (default: None)')
+diff -ruN gear/trainer/trainer.py elam_randneg/trainer/trainer.py
+--- gear/trainer/trainer.py	2026-10-09 04:00:45
++++ elam_randneg/trainer/trainer.py	2026-10-09 04:00:45
+@@ -33,6 +33,39 @@
+     
+ 
+ 
++
++
++# RECIPE_V3: linear warm-up + grad clipping, config-gated (default off = unchanged behaviour, no output)
++class _RecipeV3:
++    def __init__(self, config, optimizer, accelerator=None):
++        cfg = config.config if hasattr(config, "config") else config
++        r = cfg.get("recipe", {}) or {}
++        self.warmup = int(r.get("warmup_steps", 0) or 0); self.clip = float(r.get("grad_clip", 0) or 0)
++        self.optimizer = optimizer; self.accelerator = accelerator; self.step_n = 0; self.base = None
++        self.on = (self.warmup > 0 or self.clip > 0); self._n = 0; self._bind = 0; self._norm_sum = 0.0; self._scale_sum = 0.0
++        if self.on: print("|||RECIPE_V3: warmup_steps =", self.warmup, "grad_clip =", self.clip)
++    def epoch_start(self):
++        self.base = [g["lr"] for g in self.optimizer.param_groups]; self._n = 0; self._bind = 0; self._norm_sum = 0.0; self._scale_sum = 0.0
++    def before_step(self, params):
++        if not self.on: return
++        if self.accelerator is not None and not getattr(self.accelerator, "sync_gradients", True): return  # skipped accumulation micro-step (codex r3 F1)
++        self.step_n += 1; gn = None
++        if self.clip > 0:
++            gn = self.accelerator.clip_grad_norm_(params, self.clip) if self.accelerator is not None else torch.nn.utils.clip_grad_norm_(params, self.clip)
++            gn = float(gn) if gn is not None else None  # Opus r6 F2: some accelerate/DeepSpeed paths return None
++            if gn is not None: self._n += 1; self._norm_sum += gn; self._bind += int(gn > self.clip); self._scale_sum += min(1.0, self.clip / gn) if gn > 0 else 1.0
++        if self.warmup > 0 and self.base is not None:
++            f = min(1.0, self.step_n / float(self.warmup))
++            for g, b in zip(self.optimizer.param_groups, self.base): g["lr"] = b * f
++        if self.step_n <= 60 or (self.step_n % 100 == 0 and self.step_n <= 3000):  # first 60 steps every step (norm probe), then every 100
++            print("|||RECIPE_V3 stats@%d: pre_clip_grad_norm=%s lr=%.3e" % (self.step_n, ("%.3f" % gn) if gn is not None else "na", self.optimizer.param_groups[0]["lr"]))
++    def epoch_end(self):
++        if not self.on: return
++        if self.base is not None:
++            for g, b in zip(self.optimizer.param_groups, self.base): g["lr"] = b
++        if self._n: print("|||RECIPE_V3 epoch summary: updates=%d clip_bind_rate=%.3f mean_pre_clip_norm=%.3f mean_rescale=%.3f" % (self._n, self._bind / self._n, self._norm_sum / self._n, self._scale_sum / self._n))  # Opus r6 F3
++
++
+ class Trainer(BaseTrainer):
+     """
+     Trainer class
+@@ -71,6 +104,7 @@
+         self.test_data_loader = test_data_loader
+         self.extra_train_loader = extra_train_loader
+         self.lr_scheduler = lr_scheduler
++        self.recipe = _RecipeV3(config, self.optimizer, getattr(self, 'accelerator', None))  # RECIPE_V3
+         self.log_step = 20 if "log_step" not in config else config["log_step"]
+ 
+         # assert atomicId_labels_dict is not None and atomicId_docid_dict is not None
+@@ -80,6 +114,22 @@
+         self.test_metrics =  OutputMetricTracker(self.config["ELAM_output"], metric_ftns, 
+                                                  data_provider, 
+                                                  writer=self.writer, mode='test', ex_id=self.ex_id,)
++        # P0_DEV: dev loader (prepared by accelerate below) + dev tracker; selection uses dev only
++        self.dev_data_loader = self.config.get("_dev_loader", None) if isinstance(self.config, dict) else self.config.config.get("_dev_loader", None)
++        if self.dev_data_loader is not None:
++            self.dev_data_loader = self.accelerator.prepare(self.dev_data_loader)
++            self.dev_metrics = OutputMetricTracker(self.config["ELAM_output"], metric_ftns, data_provider,
++                                                   writer=self.writer, mode='dev', ex_id=self.ex_id,)
++        self.select_on = 'dev' if self.dev_data_loader is not None else 'test'
++        print("|||P0_DEV: checkpoint selection on:", self.select_on)
++        _cfg = self.config.config if hasattr(self.config, "config") else self.config
++        self.final_epochs = int(_cfg.get("final_fixed_epochs", 0) or 0)  # FINAL_RUN
++        if self.dev_data_loader is None and self.final_epochs > 0:  # FINAL_RUN: train+dev, fixed epochs, one test read
++            assert int(_cfg["trainer"]["epochs"]) == self.final_epochs, ("FINAL_RUN: trainer.epochs must equal final_fixed_epochs", _cfg["trainer"]["epochs"], self.final_epochs)
++            self.select_on = "final"; print("|||FINAL_RUN: fixed epochs =", self.final_epochs, "; no checkpoint selection; test read once at epoch", self.final_epochs)
++        if self.select_on == 'test' and not _cfg.get("allow_test_selection", False):
++            raise RuntimeError("P0_DEV_F2: no dev split configured and allow_test_selection is not set — refusing to select checkpoints on test")
++        _cfg.pop("_dev_loader", None)  # P0_DEV_F13: do not pickle the DataLoader into checkpoints via the config
+         
+         self.best_key_metrics = {k:0.0 for k in self.config["key_metrics"]}
+         
+@@ -102,6 +152,7 @@
+         
+         
+         self.model.train()
++        self.recipe.epoch_start()  # RECIPE_V3
+         loss_per_epoch = 0.
+         batch_num = 0
+         self.train_metrics.start_a_epoch(epoch)
+@@ -131,6 +182,7 @@
+                     loss_per_epoch += loss.item()
+                     self.accelerator.backward(loss)
+                     # pdb.set_trace()
++                    self.recipe.before_step(self.model.parameters())  # RECIPE_V3
+                     self.optimizer.step()
+         
+         
+@@ -152,6 +204,7 @@
+                     # loss = loss.mean()  
+                     loss_per_epoch += loss.item()
+                     self.accelerator.backward(loss)
++                    self.recipe.before_step(self.model.parameters())  # RECIPE_V3
+                     self.optimizer.step()
+                     # if batch_idx % gradient_accumulation_steps == 0 or batch_idx == len(self.train_data_loader):
+                     #     self.optimizer.step()
+@@ -188,6 +241,7 @@
+                 # loss = loss.mean()  # ？
+                 loss_per_epoch += loss.item()
+                 self.accelerator.backward(loss)
++                self.recipe.before_step(self.model.parameters())  # RECIPE_V3
+                 self.optimizer.step()
+                 self.writer.set_step((epoch - 1) * self.len_epoch + batch_idx)
+                 self.train_metrics.collect_a_batch(epoch,
+@@ -224,6 +278,7 @@
+                 loss.backward()
+                 
+                 if (batch_idx+1) % accumulation_steps == 0:
++                    self.recipe.before_step(self.model.parameters())  # RECIPE_V3
+                     self.optimizer.step()
+                     self.optimizer.zero_grad()
+                 # ######## YWJ fp16
+@@ -254,8 +309,20 @@
+         print('|||train epoch {} TIME: {}'.format( epoch, get_time(self.start_time)))
+         print("|||MEM: {}%".format(psutil.virtual_memory().percent)) 
+ 
+-        save_or_not_dict = self._test_epoch(epoch)
++        # P0_DEV: evaluate dev (selection) and test (record only) every epoch
++        if self.select_on == 'dev':
++            save_or_not_dict = self._eval_epoch(epoch, self.dev_data_loader, self.dev_metrics, select=True)
++            self._eval_epoch(epoch, self.test_data_loader, self.test_metrics, select=False)
++        elif self.select_on == 'final':  # FINAL_RUN: evaluate + save only at the fixed last epoch
++            if epoch == self.final_epochs:
++                self._eval_epoch(epoch, self.test_data_loader, self.test_metrics, select=False)
++                save_or_not_dict = {m: True for m in self.best_key_metrics}
++            else:
++                save_or_not_dict = {}
++        else:
++            save_or_not_dict = self._test_epoch(epoch)
+ 
++        self.recipe.epoch_end()  # RECIPE_V3 (unconditional; codex r3 F2)
+         if self.lr_scheduler is not None:
+             self.lr_scheduler.step()
+             
+@@ -276,6 +343,29 @@
+ 
+         print('|||test epoch {} TIME: {}'.format( epoch, get_time(self.start_time)))
+         return 
++
++    def _eval_epoch(self, epoch, loader, tracker, select):
++        # P0_DEV: generic evaluation; select=True updates best_key_metrics (dev), select=False only records (test)
++        self.model.eval()
++        print("\n{} EPOCH {}".format(tracker.mode.upper(), epoch))
++        tracker.start_a_epoch(epoch)
++        with torch.no_grad():
++            for batch_idx, (data_batch, target_1_batch, target_list_batch, atomic_id_batch) in enumerate(loader):
++                bath_pred, loss = self.model(data_batch, extra=self.config["LM_loss_only"])
++                tracker.collect_a_batch(epoch, target_batch=target_list_batch, pred_batch=bath_pred,
++                                        atomic_id_batch=atomic_id_batch, loss_batch=loss.item())
++        metrics_result = tracker.end_a_epoch(epoch)
++        print('|||{} result:{}'.format(tracker.mode, metrics_result))
++        print('|||{} epoch {} TIME: {}'.format(tracker.mode, epoch, get_time(self.start_time)))
++        save_dict = {}
++        if select:
++            for metric in self.best_key_metrics:
++                if metric in metrics_result:
++                    if metrics_result[metric] > self.best_key_metrics[metric]:
++                        save_dict[metric] = True; self.best_key_metrics[metric] = metrics_result[metric]
++                    else:
++                        save_dict[metric] = False
++        return save_dict
+     
+     
+     def _test_epoch(self, epoch):
+@@ -427,6 +517,7 @@
+         self.test_data_loader = test_data_loader
+         self.extra_train_loader = extra_train_loader
+         self.lr_scheduler = lr_scheduler
++        self.recipe = _RecipeV3(config, self.optimizer, getattr(self, 'accelerator', None))  # RECIPE_V3
+         # self.log_step = int(np.sqrt(train_data_loader.batch_size))
+         self.log_step = 100 if "log_step" not in config else config["log_step"]
+ 
+@@ -437,6 +528,22 @@
+         self.test_metrics =  OutputMetricTracker_LeCaRDv2(self.config[self.dataset_name+"_output"], metric_ftns, 
+                                                  data_provider, 
+                                                  writer=self.writer, mode='test', ex_id=self.ex_id,)
++        # P0_DEV_LC: dev loader + tracker; selection on dev only; test recorded only
++        _cfg = self.config if isinstance(self.config, dict) else self.config.config
++        self.dev_data_loader = _cfg.get("_dev_loader", None)
++        if self.dev_data_loader is not None:
++            self.dev_data_loader = self.accelerator.prepare(self.dev_data_loader)
++            self.dev_metrics = OutputMetricTracker_LeCaRDv2(self.config[self.dataset_name+"_output"], metric_ftns, data_provider,
++                                                            writer=self.writer, mode='dev', ex_id=self.ex_id,)
++        self.select_on = 'dev' if self.dev_data_loader is not None else 'test'
++        print("|||P0_DEV_LC: checkpoint selection on:", self.select_on)
++        self.final_epochs = int(_cfg.get("final_fixed_epochs", 0) or 0)  # FINAL_RUN
++        if self.dev_data_loader is None and self.final_epochs > 0:  # FINAL_RUN: train+dev, fixed epochs, one test read
++            assert int(_cfg["trainer"]["epochs"]) == self.final_epochs, ("FINAL_RUN: trainer.epochs must equal final_fixed_epochs", _cfg["trainer"]["epochs"], self.final_epochs)
++            self.select_on = "final"; print("|||FINAL_RUN: fixed epochs =", self.final_epochs, "; no checkpoint selection; test read once at epoch", self.final_epochs)
++        if self.select_on == 'test' and not _cfg.get("allow_test_selection", False):
++            raise RuntimeError("P0_DEV_LC_F2: no dev split configured and allow_test_selection is not set — refusing to select checkpoints on test")
++        _cfg.pop("_dev_loader", None)  # F13: never pickle the DataLoader via the config
+ 
+         self.best_key_metrics = {k:0.0 for k in self.config["key_metrics"]}
+         
+@@ -466,6 +573,7 @@
+         
+         
+         self.model.train()
++        self.recipe.epoch_start()  # RECIPE_V3
+         loss_per_epoch = 0.
+         batch_num = 0
+         self.train_metrics.start_a_epoch(epoch)
+@@ -500,6 +608,7 @@
+                         loss_per_epoch += loss.item()
+                         self.accelerator.backward(loss)
+                         # pdb.set_trace()
++                        self.recipe.before_step(self.model.parameters())  # RECIPE_V3
+                         self.optimizer.step()
+         
+         
+@@ -523,6 +632,7 @@
+                     loss_per_epoch += loss.item()
+                     self.accelerator.backward(loss)
+                     # pdb.set_trace()
++                    self.recipe.before_step(self.model.parameters())  # RECIPE_V3
+                     self.optimizer.step()
+                     # pdb.set_trace()
+                     self.writer.set_step((epoch - 1) * self.len_epoch + batch_idx)
+@@ -561,6 +671,7 @@
+                 # loss = loss.mean() 
+                 loss_per_epoch += loss.item()
+                 self.accelerator.backward(loss)
++                self.recipe.before_step(self.model.parameters())  # RECIPE_V3
+                 self.optimizer.step()
+                 self.writer.set_step((epoch - 1) * self.len_epoch + batch_idx)
+                 self.train_metrics.collect_a_batch(epoch,
+@@ -592,6 +703,7 @@
+                 loss = loss.mean()  
+                 loss_per_epoch += loss.item()
+                 loss.backward()
++                self.recipe.before_step(self.model.parameters())  # RECIPE_V3
+                 self.optimizer.step()
+                 self.writer.set_step((epoch - 1) * self.len_epoch + batch_idx)
+                 self.train_metrics.collect_a_batch(epoch,
+@@ -616,8 +728,20 @@
+         print("|||MEM: {}%".format(psutil.virtual_memory().percent)) 
+ 
+ 
+-        save_or_not_dict = self._test_epoch(epoch)
++        # P0_DEV_LC: evaluate dev (selection) and test (record only) every epoch
++        if self.select_on == 'dev':
++            save_or_not_dict = self._eval_epoch(epoch, self.dev_data_loader, self.dev_metrics, select=True)
++            self._eval_epoch(epoch, self.test_data_loader, self.test_metrics, select=False)
++        elif self.select_on == 'final':  # FINAL_RUN: evaluate + save only at the fixed last epoch
++            if epoch == self.final_epochs:
++                self._eval_epoch(epoch, self.test_data_loader, self.test_metrics, select=False)
++                save_or_not_dict = {m: True for m in self.best_key_metrics}
++            else:
++                save_or_not_dict = {}
++        else:
++            save_or_not_dict = self._test_epoch(epoch)
+ 
++        self.recipe.epoch_end()  # RECIPE_V3 (unconditional; codex r3 F2)
+         if self.lr_scheduler is not None:
+             self.lr_scheduler.step()
+             
+@@ -643,6 +767,29 @@
+     
+     
+     
++    def _eval_epoch(self, epoch, loader, tracker, select):
++        # P0_DEV_LC: generic evaluation; select=True updates best_key_metrics (dev), select=False only records (test)
++        self.model.eval()
++        print("\n{} EPOCH {}".format(tracker.mode.upper(), epoch))
++        tracker.start_a_epoch(epoch)
++        with torch.no_grad():
++            for batch_idx, (data_batch, target_1_batch, target_list_batch, atomic_id_batch) in enumerate(loader):
++                bath_pred, loss = self.model(data_batch, extra=self.config["LM_loss_only"])
++                tracker.collect_a_batch(epoch, target_batch=target_list_batch, pred_batch=bath_pred,
++                                        atomic_id_batch=atomic_id_batch, loss_batch=loss.item())
++        metrics_result = tracker.end_a_epoch(epoch)
++        print('|||{} result:{}'.format(tracker.mode, metrics_result))
++        print('|||{} epoch {} TIME: {}'.format(tracker.mode, epoch, get_time(self.start_time)))
++        save_dict = {}
++        if select:
++            for metric in self.best_key_metrics:
++                if metric in metrics_result:
++                    if metrics_result[metric] > self.best_key_metrics[metric]:
++                        save_dict[metric] = True; self.best_key_metrics[metric] = metrics_result[metric]
++                    else:
++                        save_dict[metric] = False
++        return save_dict
++
+     def _test_epoch(self, epoch):
+ 
+         self.model.eval()
+diff -ruN gear/utils/util.py elam_randneg/utils/util.py
+--- gear/utils/util.py	2026-10-09 04:00:45
++++ elam_randneg/utils/util.py	2026-10-09 04:00:45
+@@ -83,7 +83,7 @@
+     '''
+     def __init__(self, output_config, metric_ftns, data_provider, writer=None, mode='train', ex_id=''):
+         
+-        assert mode in ['train', 'test']
++        assert mode in ['train', 'test', 'dev']  # P0_DEV
+         assert ex_id != ''
+         
+         self.output_config = output_config
+@@ -147,7 +147,7 @@
+         
+         if self.mode == 'train':
+             real_target_lists = [ [atomic_id] + self.atomicId_labels_dict_metrics[atomic_id] for atomic_id in atomic_ids ]
+-        elif self.mode == 'test':
++        elif self.mode in ('test', 'dev'):  # P0_DEV
+             real_target_lists = [ self.atomicId_labels_dict_metrics[atomic_id] for atomic_id in atomic_ids ]
+         for ith,rtl in enumerate(real_target_lists):
+             real_target_lists[ith] = [self.atomicId_docid_dict[atomic_id] for atomic_id in rtl]
+@@ -185,7 +185,7 @@
+ 
+     def __init__(self, output_config, metric_ftns, data_provider, writer=None, mode='train', ex_id=''):
+         
+-        assert mode in ['train', 'test']
++        assert mode in ['train', 'test', 'dev']  # P0_DEV_LC
+         assert ex_id != ''
+         
+         self.output_config = output_config
+@@ -213,6 +213,7 @@
+         
+         
+     def start_a_epoch(self,epoch):
++        if self.mode == 'train': self.output_per_epoch = {}  # P0_DEV_LC (review M7): the train tracker keeps only the current epoch (16k rows/epoch at join_bs 2)
+         self.output_per_epoch[epoch] = defaultdict(list)
+         self.batch_num_per_epoch = 0
+     

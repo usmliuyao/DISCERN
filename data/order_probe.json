@@ -1,0 +1,691 @@
+{
+  "source": "baseline checkpoints, archived test predictions; the decoded list order is the decoder's own log-likelihood order; exposure = number of training queries (evaluated test and, on ELAM, dev held out) for which a case is labelled relevant; 0.5 is chance; 95 per cent query bootstrap, B=2000",
+  "arms": [
+    {
+      "dataset": "ELAM",
+      "arm": "base s42",
+      "epoch": 5,
+      "queries": 147,
+      "exposure": 0.7379,
+      "exposure_ci": [
+        0.7227,
+        0.7508
+      ],
+      "exposure_pairs": 54681,
+      "relevance": 0.6637,
+      "relevance_ci": [
+        0.6201,
+        0.7064
+      ],
+      "relevance_pairs": 5918,
+      "exposure_equal_relevance": 0.7327,
+      "exposure_equal_relevance_ci": [
+        0.7176,
+        0.7465
+      ],
+      "exposure_equal_relevance_pairs": 49284,
+      "relevance_equal_exposure": 0.4837,
+      "relevance_equal_exposure_ci": [
+        0.4135,
+        0.5554
+      ],
+      "relevance_equal_exposure_pairs": 521,
+      "exposure_equal_relevance_same_judgment": 0.7472,
+      "exposure_equal_relevance_same_judgment_ci": [
+        0.7377,
+        0.7568
+      ],
+      "exposure_equal_relevance_same_judgment_pairs": 47375,
+      "relevance_equal_exposure_same_judgment": 0.4797,
+      "relevance_equal_exposure_same_judgment_ci": [
+        0.4118,
+        0.55
+      ],
+      "relevance_equal_exposure_same_judgment_pairs": 517,
+      "conflict_exposure_first": 0.6863,
+      "conflict_exposure_first_ci": [
+        0.623,
+        0.7431
+      ],
+      "conflict_exposure_first_pairs": 1511,
+      "conflict_exposure_first_same_judgment": 0.7253,
+      "conflict_exposure_first_same_judgment_ci": [
+        0.671,
+        0.7751
+      ],
+      "conflict_exposure_first_same_judgment_pairs": 1405
+    },
+    {
+      "dataset": "ELAM",
+      "arm": "base s44",
+      "epoch": 5,
+      "queries": 147,
+      "exposure": 0.7336,
+      "exposure_ci": [
+        0.7203,
+        0.745
+      ],
+      "exposure_pairs": 55032,
+      "relevance": 0.664,
+      "relevance_ci": [
+        0.6224,
+        0.7066
+      ],
+      "relevance_pairs": 6024,
+      "exposure_equal_relevance": 0.7266,
+      "exposure_equal_relevance_ci": [
+        0.7129,
+        0.739
+      ],
+      "exposure_equal_relevance_pairs": 49515,
+      "relevance_equal_exposure": 0.5049,
+      "relevance_equal_exposure_ci": [
+        0.4419,
+        0.5712
+      ],
+      "relevance_equal_exposure_pairs": 507,
+      "exposure_equal_relevance_same_judgment": 0.7398,
+      "exposure_equal_relevance_same_judgment_ci": [
+        0.7307,
+        0.7484
+      ],
+      "exposure_equal_relevance_same_judgment_pairs": 47450,
+      "relevance_equal_exposure_same_judgment": 0.504,
+      "relevance_equal_exposure_same_judgment_ci": [
+        0.4378,
+        0.5706
+      ],
+      "relevance_equal_exposure_same_judgment_pairs": 504,
+      "conflict_exposure_first": 0.7024,
+      "conflict_exposure_first_ci": [
+        0.6494,
+        0.7539
+      ],
+      "conflict_exposure_first_pairs": 1613,
+      "conflict_exposure_first_same_judgment": 0.7353,
+      "conflict_exposure_first_same_judgment_ci": [
+        0.6891,
+        0.778
+      ],
+      "conflict_exposure_first_same_judgment_pairs": 1515
+    },
+    {
+      "dataset": "ELAM",
+      "arm": "base s45",
+      "epoch": 8,
+      "queries": 147,
+      "exposure": 0.7249,
+      "exposure_ci": [
+        0.7131,
+        0.7365
+      ],
+      "exposure_pairs": 54518,
+      "relevance": 0.6526,
+      "relevance_ci": [
+        0.613,
+        0.6912
+      ],
+      "relevance_pairs": 6079,
+      "exposure_equal_relevance": 0.7173,
+      "exposure_equal_relevance_ci": [
+        0.7062,
+        0.7289
+      ],
+      "exposure_equal_relevance_pairs": 49013,
+      "relevance_equal_exposure": 0.4878,
+      "relevance_equal_exposure_ci": [
+        0.4146,
+        0.5584
+      ],
+      "relevance_equal_exposure_pairs": 574,
+      "exposure_equal_relevance_same_judgment": 0.7268,
+      "exposure_equal_relevance_same_judgment_ci": [
+        0.717,
+        0.7366
+      ],
+      "exposure_equal_relevance_same_judgment_pairs": 47435,
+      "relevance_equal_exposure_same_judgment": 0.4903,
+      "relevance_equal_exposure_same_judgment_ci": [
+        0.4188,
+        0.5655
+      ],
+      "relevance_equal_exposure_same_judgment_pairs": 565,
+      "conflict_exposure_first": 0.7102,
+      "conflict_exposure_first_ci": [
+        0.6548,
+        0.762
+      ],
+      "conflict_exposure_first_pairs": 1608,
+      "conflict_exposure_first_same_judgment": 0.7336,
+      "conflict_exposure_first_same_judgment_ci": [
+        0.6839,
+        0.7799
+      ],
+      "conflict_exposure_first_same_judgment_pairs": 1539
+    },
+    {
+      "dataset": "ELAM",
+      "arm": "DISCERN s42",
+      "epoch": 3,
+      "queries": 147,
+      "exposure": 0.6159,
+      "exposure_ci": [
+        0.6012,
+        0.6305
+      ],
+      "exposure_pairs": 54693,
+      "relevance": 0.6539,
+      "relevance_ci": [
+        0.6144,
+        0.6925
+      ],
+      "relevance_pairs": 5958,
+      "exposure_equal_relevance": 0.6064,
+      "exposure_equal_relevance_ci": [
+        0.5912,
+        0.6201
+      ],
+      "exposure_equal_relevance_pairs": 49291,
+      "relevance_equal_exposure": 0.5414,
+      "relevance_equal_exposure_ci": [
+        0.4796,
+        0.6036
+      ],
+      "relevance_equal_exposure_pairs": 556,
+      "exposure_equal_relevance_same_judgment": 0.614,
+      "exposure_equal_relevance_same_judgment_ci": [
+        0.6014,
+        0.627
+      ],
+      "exposure_equal_relevance_same_judgment_pairs": 48308,
+      "relevance_equal_exposure_same_judgment": 0.5389,
+      "relevance_equal_exposure_same_judgment_ci": [
+        0.4769,
+        0.602
+      ],
+      "relevance_equal_exposure_same_judgment_pairs": 553,
+      "conflict_exposure_first": 0.5659,
+      "conflict_exposure_first_ci": [
+        0.5158,
+        0.6172
+      ],
+      "conflict_exposure_first_pairs": 1541,
+      "conflict_exposure_first_same_judgment": 0.5832,
+      "conflict_exposure_first_same_judgment_ci": [
+        0.5287,
+        0.6355
+      ],
+      "conflict_exposure_first_same_judgment_pairs": 1490
+    },
+    {
+      "dataset": "ELAM",
+      "arm": "DISCERN s44",
+      "epoch": 10,
+      "queries": 147,
+      "exposure": 0.7086,
+      "exposure_ci": [
+        0.6912,
+        0.7254
+      ],
+      "exposure_pairs": 54640,
+      "relevance": 0.6506,
+      "relevance_ci": [
+        0.6056,
+        0.6949
+      ],
+      "relevance_pairs": 6134,
+      "exposure_equal_relevance": 0.7003,
+      "exposure_equal_relevance_ci": [
+        0.6835,
+        0.7172
+      ],
+      "exposure_equal_relevance_pairs": 49030,
+      "relevance_equal_exposure": 0.5267,
+      "relevance_equal_exposure_ci": [
+        0.4642,
+        0.5944
+      ],
+      "relevance_equal_exposure_pairs": 524,
+      "exposure_equal_relevance_same_judgment": 0.706,
+      "exposure_equal_relevance_same_judgment_ci": [
+        0.6901,
+        0.7211
+      ],
+      "exposure_equal_relevance_same_judgment_pairs": 48051,
+      "relevance_equal_exposure_same_judgment": 0.5212,
+      "relevance_equal_exposure_same_judgment_ci": [
+        0.4536,
+        0.5885
+      ],
+      "relevance_equal_exposure_same_judgment_pairs": 518,
+      "conflict_exposure_first": 0.7087,
+      "conflict_exposure_first_ci": [
+        0.6598,
+        0.758
+      ],
+      "conflict_exposure_first_pairs": 1603,
+      "conflict_exposure_first_same_judgment": 0.7294,
+      "conflict_exposure_first_same_judgment_ci": [
+        0.6852,
+        0.7725
+      ],
+      "conflict_exposure_first_same_judgment_pairs": 1541
+    },
+    {
+      "dataset": "ELAM",
+      "arm": "DISCERN s45",
+      "epoch": 6,
+      "queries": 147,
+      "exposure": 0.6379,
+      "exposure_ci": [
+        0.6237,
+        0.6521
+      ],
+      "exposure_pairs": 54498,
+      "relevance": 0.6683,
+      "relevance_ci": [
+        0.6272,
+        0.7097
+      ],
+      "relevance_pairs": 5945,
+      "exposure_equal_relevance": 0.63,
+      "exposure_equal_relevance_ci": [
+        0.6153,
+        0.6455
+      ],
+      "exposure_equal_relevance_pairs": 49139,
+      "relevance_equal_exposure": 0.6177,
+      "relevance_equal_exposure_ci": [
+        0.5513,
+        0.6822
+      ],
+      "relevance_equal_exposure_pairs": 586,
+      "exposure_equal_relevance_same_judgment": 0.6348,
+      "exposure_equal_relevance_same_judgment_ci": [
+        0.62,
+        0.6495
+      ],
+      "exposure_equal_relevance_same_judgment_pairs": 48419,
+      "relevance_equal_exposure_same_judgment": 0.6176,
+      "relevance_equal_exposure_same_judgment_ci": [
+        0.5516,
+        0.682
+      ],
+      "relevance_equal_exposure_same_judgment_pairs": 578,
+      "conflict_exposure_first": 0.5646,
+      "conflict_exposure_first_ci": [
+        0.5111,
+        0.6174
+      ],
+      "conflict_exposure_first_pairs": 1509,
+      "conflict_exposure_first_same_judgment": 0.5748,
+      "conflict_exposure_first_same_judgment_ci": [
+        0.5232,
+        0.6267
+      ],
+      "conflict_exposure_first_same_judgment_pairs": 1477
+    },
+    {
+      "dataset": "ELAM",
+      "arm": "ID-only s42",
+      "epoch": 7,
+      "queries": 147,
+      "exposure": 0.7792,
+      "exposure_ci": [
+        0.7675,
+        0.7914
+      ],
+      "exposure_pairs": 54499,
+      "relevance": 0.6531,
+      "relevance_ci": [
+        0.612,
+        0.6954
+      ],
+      "relevance_pairs": 6252,
+      "exposure_equal_relevance": 0.771,
+      "exposure_equal_relevance_ci": [
+        0.759,
+        0.7827
+      ],
+      "exposure_equal_relevance_pairs": 48814,
+      "relevance_equal_exposure": 0.4832,
+      "relevance_equal_exposure_ci": [
+        0.4239,
+        0.5521
+      ],
+      "relevance_equal_exposure_pairs": 567,
+      "exposure_equal_relevance_same_judgment": 0.7749,
+      "exposure_equal_relevance_same_judgment_ci": [
+        0.763,
+        0.7867
+      ],
+      "exposure_equal_relevance_same_judgment_pairs": 47983,
+      "relevance_equal_exposure_same_judgment": 0.4814,
+      "relevance_equal_exposure_same_judgment_ci": [
+        0.4223,
+        0.5477
+      ],
+      "relevance_equal_exposure_same_judgment_pairs": 565,
+      "conflict_exposure_first": 0.8133,
+      "conflict_exposure_first_ci": [
+        0.7756,
+        0.8514
+      ],
+      "conflict_exposure_first_pairs": 1623,
+      "conflict_exposure_first_same_judgment": 0.818,
+      "conflict_exposure_first_same_judgment_ci": [
+        0.7824,
+        0.8533
+      ],
+      "conflict_exposure_first_same_judgment_pairs": 1610
+    },
+    {
+      "dataset": "ELAM",
+      "arm": "ID-only s44",
+      "epoch": 6,
+      "queries": 147,
+      "exposure": 0.7666,
+      "exposure_ci": [
+        0.7548,
+        0.7781
+      ],
+      "exposure_pairs": 54475,
+      "relevance": 0.6692,
+      "relevance_ci": [
+        0.6339,
+        0.7088
+      ],
+      "relevance_pairs": 5982,
+      "exposure_equal_relevance": 0.7594,
+      "exposure_equal_relevance_ci": [
+        0.7475,
+        0.7708
+      ],
+      "exposure_equal_relevance_pairs": 49041,
+      "relevance_equal_exposure": 0.4982,
+      "relevance_equal_exposure_ci": [
+        0.4325,
+        0.5648
+      ],
+      "relevance_equal_exposure_pairs": 548,
+      "exposure_equal_relevance_same_judgment": 0.7646,
+      "exposure_equal_relevance_same_judgment_ci": [
+        0.7537,
+        0.7751
+      ],
+      "exposure_equal_relevance_same_judgment_pairs": 48429,
+      "relevance_equal_exposure_same_judgment": 0.4973,
+      "relevance_equal_exposure_same_judgment_ci": [
+        0.4314,
+        0.5618
+      ],
+      "relevance_equal_exposure_same_judgment_pairs": 547,
+      "conflict_exposure_first": 0.7713,
+      "conflict_exposure_first_ci": [
+        0.7274,
+        0.8145
+      ],
+      "conflict_exposure_first_pairs": 1456,
+      "conflict_exposure_first_same_judgment": 0.7796,
+      "conflict_exposure_first_same_judgment_ci": [
+        0.7344,
+        0.8246
+      ],
+      "conflict_exposure_first_same_judgment_pairs": 1438
+    },
+    {
+      "dataset": "ELAM",
+      "arm": "ID-only s45",
+      "epoch": 10,
+      "queries": 147,
+      "exposure": 0.7394,
+      "exposure_ci": [
+        0.726,
+        0.7524
+      ],
+      "exposure_pairs": 54735,
+      "relevance": 0.6625,
+      "relevance_ci": [
+        0.6226,
+        0.7021
+      ],
+      "relevance_pairs": 6115,
+      "exposure_equal_relevance": 0.7318,
+      "exposure_equal_relevance_ci": [
+        0.7177,
+        0.7447
+      ],
+      "exposure_equal_relevance_pairs": 49192,
+      "relevance_equal_exposure": 0.514,
+      "relevance_equal_exposure_ci": [
+        0.448,
+        0.5818
+      ],
+      "relevance_equal_exposure_pairs": 572,
+      "exposure_equal_relevance_same_judgment": 0.7387,
+      "exposure_equal_relevance_same_judgment_ci": [
+        0.7274,
+        0.7504
+      ],
+      "exposure_equal_relevance_same_judgment_pairs": 47902,
+      "relevance_equal_exposure_same_judgment": 0.5107,
+      "relevance_equal_exposure_same_judgment_ci": [
+        0.444,
+        0.5812
+      ],
+      "relevance_equal_exposure_same_judgment_pairs": 562,
+      "conflict_exposure_first": 0.7342,
+      "conflict_exposure_first_ci": [
+        0.6887,
+        0.7808
+      ],
+      "conflict_exposure_first_pairs": 1531,
+      "conflict_exposure_first_same_judgment": 0.7435,
+      "conflict_exposure_first_same_judgment_ci": [
+        0.7004,
+        0.7853
+      ],
+      "conflict_exposure_first_same_judgment_pairs": 1489
+    },
+    {
+      "dataset": "LeCaRDv2",
+      "arm": "base e17",
+      "epoch": 17,
+      "queries": 54,
+      "exposure": 0.6708,
+      "exposure_ci": [
+        0.6338,
+        0.7083
+      ],
+      "exposure_pairs": 9666,
+      "relevance": 0.5668,
+      "relevance_ci": [
+        0.5141,
+        0.6224
+      ],
+      "relevance_pairs": 4294,
+      "exposure_equal_relevance": 0.6414,
+      "exposure_equal_relevance_ci": [
+        0.6019,
+        0.6829
+      ],
+      "exposure_equal_relevance_pairs": 6413,
+      "relevance_equal_exposure": 0.6225,
+      "relevance_equal_exposure_ci": [
+        0.5515,
+        0.6831
+      ],
+      "relevance_equal_exposure_pairs": 1041,
+      "exposure_equal_relevance_same_judgment": 0.7004,
+      "exposure_equal_relevance_same_judgment_ci": [
+        0.6577,
+        0.7434
+      ],
+      "exposure_equal_relevance_same_judgment_pairs": 3988,
+      "relevance_equal_exposure_same_judgment": 0.5907,
+      "relevance_equal_exposure_same_judgment_ci": [
+        0.5081,
+        0.6654
+      ],
+      "relevance_equal_exposure_same_judgment_pairs": 816,
+      "conflict_exposure_first": 0.657,
+      "conflict_exposure_first_ci": [
+        0.592,
+        0.722
+      ],
+      "conflict_exposure_first_pairs": 1863,
+      "conflict_exposure_first_same_judgment": 0.6938,
+      "conflict_exposure_first_same_judgment_ci": [
+        0.6319,
+        0.7512
+      ],
+      "conflict_exposure_first_same_judgment_pairs": 1525
+    },
+    {
+      "dataset": "LeCaRDv2",
+      "arm": "DISCERN e19",
+      "epoch": 19,
+      "queries": 54,
+      "exposure": 0.5926,
+      "exposure_ci": [
+        0.5562,
+        0.6281
+      ],
+      "exposure_pairs": 9160,
+      "relevance": 0.6602,
+      "relevance_ci": [
+        0.6198,
+        0.7018
+      ],
+      "relevance_pairs": 4308,
+      "exposure_equal_relevance": 0.5876,
+      "exposure_equal_relevance_ci": [
+        0.5438,
+        0.6281
+      ],
+      "exposure_equal_relevance_pairs": 5868,
+      "relevance_equal_exposure": 0.69,
+      "relevance_equal_exposure_ci": [
+        0.6233,
+        0.7494
+      ],
+      "relevance_equal_exposure_pairs": 1016,
+      "exposure_equal_relevance_same_judgment": 0.619,
+      "exposure_equal_relevance_same_judgment_ci": [
+        0.5742,
+        0.6589
+      ],
+      "exposure_equal_relevance_same_judgment_pairs": 3654,
+      "relevance_equal_exposure_same_judgment": 0.6452,
+      "relevance_equal_exposure_same_judgment_ci": [
+        0.5659,
+        0.718
+      ],
+      "relevance_equal_exposure_same_judgment_pairs": 744,
+      "conflict_exposure_first": 0.4571,
+      "conflict_exposure_first_ci": [
+        0.3935,
+        0.5191
+      ],
+      "conflict_exposure_first_pairs": 1899,
+      "conflict_exposure_first_same_judgment": 0.4954,
+      "conflict_exposure_first_same_judgment_ci": [
+        0.4217,
+        0.5674
+      ],
+      "conflict_exposure_first_same_judgment_pairs": 1522
+    },
+    {
+      "dataset": "LeCaRDv2",
+      "arm": "ID-only e20",
+      "epoch": 20,
+      "queries": 54,
+      "exposure": 0.6478,
+      "exposure_ci": [
+        0.6088,
+        0.6865
+      ],
+      "exposure_pairs": 9522,
+      "relevance": 0.5422,
+      "relevance_ci": [
+        0.4911,
+        0.5964
+      ],
+      "relevance_pairs": 4185,
+      "exposure_equal_relevance": 0.6308,
+      "exposure_equal_relevance_ci": [
+        0.5905,
+        0.6695
+      ],
+      "exposure_equal_relevance_pairs": 6401,
+      "relevance_equal_exposure": 0.5564,
+      "relevance_equal_exposure_ci": [
+        0.4783,
+        0.6267
+      ],
+      "relevance_equal_exposure_pairs": 1064,
+      "exposure_equal_relevance_same_judgment": 0.6581,
+      "exposure_equal_relevance_same_judgment_ci": [
+        0.6128,
+        0.7011
+      ],
+      "exposure_equal_relevance_same_judgment_pairs": 4182,
+      "relevance_equal_exposure_same_judgment": 0.5231,
+      "relevance_equal_exposure_same_judgment_ci": [
+        0.4471,
+        0.5954
+      ],
+      "relevance_equal_exposure_same_judgment_pairs": 822,
+      "conflict_exposure_first": 0.6266,
+      "conflict_exposure_first_ci": [
+        0.5443,
+        0.708
+      ],
+      "conflict_exposure_first_pairs": 1789,
+      "conflict_exposure_first_same_judgment": 0.678,
+      "conflict_exposure_first_same_judgment_ci": [
+        0.5938,
+        0.761
+      ],
+      "conflict_exposure_first_same_judgment_pairs": 1472
+    }
+  ],
+  "ELAM_mean_3_seeds_base": {
+    "exposure": 0.7321,
+    "relevance": 0.6601,
+    "exposure_equal_relevance": 0.7255,
+    "relevance_equal_exposure": 0.4921,
+    "exposure_equal_relevance_same_judgment": 0.7379,
+    "relevance_equal_exposure_same_judgment": 0.4913,
+    "conflict_exposure_first": 0.6996,
+    "conflict_exposure_first_same_judgment": 0.7314
+  },
+  "ELAM_mean_3_seeds_DISCERN": {
+    "exposure": 0.6541,
+    "relevance": 0.6576,
+    "exposure_equal_relevance": 0.6456,
+    "relevance_equal_exposure": 0.5619,
+    "exposure_equal_relevance_same_judgment": 0.6516,
+    "relevance_equal_exposure_same_judgment": 0.5592,
+    "conflict_exposure_first": 0.6131,
+    "conflict_exposure_first_same_judgment": 0.6291
+  },
+  "ELAM_mean_3_seeds_ID-only": {
+    "exposure": 0.7617,
+    "relevance": 0.6616,
+    "exposure_equal_relevance": 0.7541,
+    "relevance_equal_exposure": 0.4985,
+    "exposure_equal_relevance_same_judgment": 0.7594,
+    "relevance_equal_exposure_same_judgment": 0.4965,
+    "conflict_exposure_first": 0.7729,
+    "conflict_exposure_first_same_judgment": 0.7804
+  },
+  "ELAM_mean_3_seeds": {
+    "exposure": 0.7321,
+    "relevance": 0.6601,
+    "exposure_equal_relevance": 0.7255,
+    "relevance_equal_exposure": 0.4921,
+    "exposure_equal_relevance_same_judgment": 0.7379,
+    "relevance_equal_exposure_same_judgment": 0.4913
+  }
+}

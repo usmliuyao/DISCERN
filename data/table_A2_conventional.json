@@ -1,0 +1,128 @@
+{
+ "source": "paper1_jcm/review/secondary_metrics_elam.out and secondary_metrics_lecard.out (stored predictions at GEAR-rule epochs; LeCaRDv2 PID-level via 2New.json); ELAM values re-read 09-07 at 6 decimals with PYTHONHASHSEED=0 (secondary6.out), rounded half-up at render",
+ "columns": [
+  "MRR_mls",
+  "R@20",
+  "first-hit MRR",
+  "MAP@30",
+  "nDCG@20"
+ ],
+ "ELAM_3seed_means": {
+  "GEAR (official code, ours)": [
+   0.218925,
+   0.500139,
+   0.302427,
+   0.177724,
+   0.289481
+  ],
+  "DISCERN (ID-only)": [
+   0.245914,
+   0.507836,
+   0.340767,
+   0.192529,
+   0.305441
+  ],
+  "DISCERN": [
+   0.247691,
+   0.511313,
+   0.331648,
+   0.18519,
+   0.298674
+  ]
+ },
+ "ELAM_pooled_delta_vs_baseline": {
+  "DISCERN (ID-only)": {
+   "first_hit_MRR": [
+    0.03834,
+    [
+     0.002209,
+     0.074687
+    ]
+   ],
+   "MAP30": [
+    0.014805,
+    [
+     -0.005008,
+     0.035021
+    ]
+   ],
+   "nDCG20": [
+    0.01596,
+    [
+     -0.005863,
+     0.03785
+    ]
+   ]
+  },
+  "DISCERN": {
+   "first_hit_MRR": [
+    0.029221,
+    [
+     -0.006225,
+     0.063435
+    ]
+   ],
+   "MAP30": [
+    0.007465,
+    [
+     -0.013769,
+     0.027793
+    ]
+   ],
+   "nDCG20": [
+    0.009193,
+    [
+     -0.014705,
+     0.03254
+    ]
+   ]
+  }
+ },
+ "LeCaRDv2_one_run": {
+  "columns": [
+   "R@1",
+   "R@5",
+   "R@10",
+   "R@20",
+   "R@30",
+   "MRR_mls",
+   "first-hit MRR",
+   "MAP@30",
+   "nDCG@20"
+  ],
+  "GEAR (official code, ours) e17": [
+   0.0403,
+   0.1522,
+   0.2492,
+   0.4041,
+   0.4881,
+   0.1844,
+   0.3849,
+   0.1824,
+   0.305
+  ],
+  "DISCERN (ID-only) e20": [
+   0.0376,
+   0.1408,
+   0.2043,
+   0.3874,
+   0.4746,
+   0.1871,
+   0.4191,
+   0.1675,
+   0.2909
+  ],
+  "DISCERN e19": [
+   0.0609,
+   0.2009,
+   0.3004,
+   0.4352,
+   0.4873,
+   0.2345,
+   0.52,
+   0.2265,
+   0.3681
+  ]
+ },
+ "note": "MRR_mls point values are shown for reference; MRR_mls intervals are reported only from gear_rule_read.py (Tables 2 and A1) so that one calculation is used everywhere"
+}

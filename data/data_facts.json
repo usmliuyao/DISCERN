@@ -1,0 +1,83 @@
+{
+ "window_chars": 512,
+ "reasoning_marker": "本院认为",
+ "ELAM": {
+  "corpus": {
+   "n": 2363,
+   "reaches_reasoning": 0.4016081252644943,
+   "full_text_has_marker": 0.9978840457046128
+  },
+  "test_queries": {
+   "n": 147,
+   "reaches_reasoning": 0.3333333333333333,
+   "full_text_has_marker": 1.0
+  },
+  "test_queries_in_corpus": 1.0,
+  "distinct_texts": 2351,
+  "cases": 2363,
+  "charges_per_case": {
+   "min": 1,
+   "max": 1,
+   "median": 1,
+   "hist": {
+    "1": 2363
+   }
+  }
+ },
+ "LeCaRDv2": {
+  "corpus": {
+   "n": 1390,
+   "reaches_reasoning": 0.002158273381294964,
+   "full_text_has_marker": 0.06762589928057554
+  },
+  "charges_per_case": {
+   "min": 1,
+   "max": 13,
+   "median": 1.0,
+   "hist": {
+    "1": 922,
+    "2": 319,
+    "3": 107,
+    "4": 27,
+    "5": 7,
+    "6": 2,
+    "7": 2,
+    "8": 2,
+    "11": 1,
+    "13": 1
+   }
+  },
+  "test_queries": {
+   "n": 54,
+   "reaches_reasoning": 0.0,
+   "full_text_has_marker": 0.0
+  },
+  "baseline_R20_by_exposure": {
+   "epoch": "17",
+   "train_queries": 599,
+   "test_queries": 54,
+   "bins": {
+    "0": {
+     "hit": 0,
+     "n": 12,
+     "rate": 0.0
+    },
+    "1-2": {
+     "hit": 97,
+     "n": 327,
+     "rate": 0.2966360856269113
+    },
+    "3-5": {
+     "hit": 66,
+     "n": 79,
+     "rate": 0.8354430379746836
+    },
+    ">=6": {
+     "hit": 7,
+     "n": 7,
+     "rate": 1.0
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "device": "cpu",
+ "machine": "macOS-26.5.2-arm64-arm-64bit",
+ "torch": "2.11.0",
+ "transformers": "5.8.0",
+ "threads": 8,
+ "num_beams": 30,
+ "max_input_len_chars": 512,
+ "identifier_len": 4,
+ "max_length_used": 4,
+ "padding": "longest",
+ "batch_size": 1,
+ "tau": 0.1,
+ "table_rows": 2363,
+ "table_rows_are_random": true,
+ "queries": 147,
+ "reps_per_query": 3,
+ "query_tokens": {
+  "median": 366,
+  "min": 240,
+  "max": 445
+ },
+ "stage_A_baseline_decode": {
+  "n": 147,
+  "median_ms": 454.4911668635905,
+  "mean_ms": 452.80939656417485,
+  "min_ms": 360.2699167095125,
+  "max_ms": 535.986625123769,
+  "p2.5_ms": 405.23885164875537,
+  "p97.5_ms": 497.0811795676127
+ },
+ "stage_B_discern_added": {
+  "n": 147,
+  "median_ms": 263.48029216751456,
+  "mean_ms": 262.2058250352132,
+  "min_ms": 204.2475831694901,
+  "max_ms": 314.691917039454,
+  "p2.5_ms": 227.90936699602753,
+  "p97.5_ms": 301.8587666330859
+ },
+ "stage_B_reusing_encoder_states": {
+  "n": 147,
+  "median_ms": 206.56083337962627,
+  "mean_ms": 194.32631039003633,
+  "min_ms": 100.48800008371472,
+  "max_ms": 257.0274998433888,
+  "p2.5_ms": 114.19679764658213,
+  "p97.5_ms": 233.0369498115033
+ },
+ "per_query_total": {
+  "n": 147,
+  "median_ms": 719.3864998407662,
+  "mean_ms": 715.015221599388,
+  "min_ms": 576.2546248733997,
+  "max_ms": 802.8212920762599,
+  "p2.5_ms": 639.8686533793807,
+  "p97.5_ms": 772.6018149871379
+ },
+ "overhead_ratio_B_over_A": 0.5797258811117768,
+ "overhead_ratio_B_reuse_over_A": 0.4544881142687263,
+ "table_refresh": {
+  "documents": 1463,
+  "chunk": 64,
+  "chunks": 23,
+  "total_ms": 53194.0283770673,
+  "per_document_ms": 36.35955459813212,
+  "per_test_query_ms": 361.8641386195054,
+  "note": "one refresh; content_patch.py runs one per evaluation pass"
+ },
+ "interval_meaning": "p2.5/p97.5 are across queries; each query is the median of 3 timed repeats, so the spread mixes query length with run-to-run noise",
+ "overhead_ratio_with_one_refresh_over_A": 1.375922078095544
+}

@@ -1,0 +1,88 @@
+{
+ "source": "archived predictions paper1_jcm/results_G_elam_jcmc_20260905/ex_results_ELAM, GEAR-rule epochs; in-degree over training queries (test+dev held out, dev list = paper1_jcm/results_G_elam_jcmc_20260905/dev_set_work4.json); bins by max in-degree of the query's golds; 3 seeds pooled; bootstrap over queries x seeds B=3000",
+ "computed": "2026-09-06 23:50",
+ "bins": {
+  "content-aware DISCERN - base": {
+   "2-4": {
+    "n_per_seed": 39,
+    "dMRR": 0.0055,
+    "dMRR_CI": [
+     -0.0154,
+     0.025
+    ],
+    "dR20": 0.1652,
+    "dR20_CI": [
+     0.0755,
+     0.2564
+    ]
+   },
+   "5-9": {
+    "n_per_seed": 49,
+    "dMRR": 0.0201,
+    "dMRR_CI": [
+     -0.023,
+     0.0651
+    ],
+    "dR20": -0.0161,
+    "dR20_CI": [
+     -0.0794,
+     0.0454
+    ]
+   },
+   ">=10": {
+    "n_per_seed": 59,
+    "dMRR": 0.0513,
+    "dMRR_CI": [
+     0.0029,
+     0.0986
+    ],
+    "dR20": -0.068,
+    "dR20_CI": [
+     -0.1053,
+     -0.0337
+    ]
+   }
+  },
+  "ID-only - base": {
+   "2-4": {
+    "n_per_seed": 39,
+    "dMRR": -0.006,
+    "dMRR_CI": [
+     -0.0234,
+     0.0097
+    ],
+    "dR20": 0.0684,
+    "dR20_CI": [
+     -0.0185,
+     0.1525
+    ]
+   },
+   "5-9": {
+    "n_per_seed": 49,
+    "dMRR": -0.0279,
+    "dMRR_CI": [
+     -0.0575,
+     -0.0021
+    ],
+    "dR20": -0.0043,
+    "dR20_CI": [
+     -0.0621,
+     0.0533
+    ]
+   },
+   ">=10": {
+    "n_per_seed": 59,
+    "dMRR": 0.0944,
+    "dMRR_CI": [
+     0.0482,
+     0.1377
+    ],
+    "dR20": -0.0224,
+    "dR20_CI": [
+     -0.0526,
+     0.0066
+    ]
+   }
+  }
+ }
+}
