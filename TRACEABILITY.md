@@ -10,6 +10,7 @@ The prediction files are in `results/ELAM/` and `results/LeCaRDv2/` and the trai
 | Table 4 (overall performance) | `scripts/read_results.py` (ELAM), `analysis/lc_three_runs.py` (LeCaRDv2) | `data/table1_main.json` (ELAM, published rows), `data/lc_three_runs.json` (LeCaRDv2) |
 | Table 4 significance; Section 5.5, p = 0.046 (ELAM) and p = 0.015 (LeCaRDv2) | `analysis/sig_test.py` (ELAM), `analysis/lc_three_runs.py` (LeCaRDv2) | `data/sig_test.json`, `data/lc_three_runs.json` |
 | Section 5.5, gains of 13% (ELAM), 25% and 20% (LeCaRDv2); MRR_mls above the published GEAR values (0.248 and 0.252 against 0.237 and 0.216) | ratios of Table 4 values | `data/table1_main.json`, `data/lc_three_runs.json` |
+| Section 5.2, MRR_mls 0.210 (GEAR) and 0.238 (DISCERN) with the checkpoint chosen on the ELAM development split | `scripts/read_results.py` (secondary dev-rule column: each run at its epoch with the best development R@20, test MRR_mls there, mean of three runs) | `results/ELAM/V2_base_s*_dev_results.json`, `results/ELAM/V2_jcmc_s*_dev_results.json` |
 | Table 5 (conventional ranking metrics); Section 5.5, 0.437 → 0.529 | `scripts/read_results.py` (ELAM), `analysis/lc_three_runs.py` (LeCaRDv2) | `data/table_conventional.json` (ELAM), `data/lc_three_runs.json` (LeCaRDv2) |
 | Table 6 (ablation on ELAM) | `scripts/read_results.py` | `data/table2_ablation.json` |
 | Table 7 (ablation of the two-level score on LeCaRDv2) | `scripts/lc_controls.py` | `data/table3_lecard_controls.json` |
