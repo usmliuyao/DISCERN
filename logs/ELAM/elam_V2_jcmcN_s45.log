@@ -1,0 +1,1068 @@
+The following values were not passed to `accelerate launch` and had defaults used instead:
+	`--num_machines` was set to a value of `1`
+	`--dynamo_backend` was set to a value of `'no'`
+To avoid this warning pass in values for each of the problematic parameters or run `accelerate config`.
+/hy-tmp/gear/work4/trainer/trainer.py:20: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = GradScaler()
+You are using the default legacy behaviour of the <class 'transformers.models.t5.tokenization_t5.T5Tokenizer'>. This is expected, and simply means that the `legacy` (previous) behavior will be used so nothing changes for you. If you want to use the new behaviour, set `legacy=False`. This should only be set if you understand what it means, and thoroughly read the reason why this was added as explained in https://github.com/huggingface/transformers/pull/24565
+|||SEED_KNOB: seed = 45
+  0%|          | 0/2363 [00:00<?, ?it/s]100%|██████████| 2363/2363 [00:00<00:00, 117483.47it/s]
+------TIME-------> 1.062805414199829
+getting decode tree from Seq_ids/ELAM/decode_tree/tree.pickle
+|||P0_DEV_V2: sanitizing training label lists; held-out IDs = 297
+RankinglossModel_v6(
+  (model): T5ForConditionalGeneration(
+    (shared): Embedding(32596, 512)
+    (encoder): T5Stack(
+      (embed_tokens): Embedding(32596, 512)
+      (block): ModuleList(
+        (0): T5Block(
+          (layer): ModuleList(
+            (0): T5LayerSelfAttention(
+              (SelfAttention): T5Attention(
+                (q): Linear(in_features=512, out_features=384, bias=False)
+                (k): Linear(in_features=512, out_features=384, bias=False)
+                (v): Linear(in_features=512, out_features=384, bias=False)
+                (o): Linear(in_features=384, out_features=512, bias=False)
+                (relative_attention_bias): Embedding(32, 6)
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+            (1): T5LayerFF(
+              (DenseReluDense): T5DenseGatedActDense(
+                (wi_0): Linear(in_features=512, out_features=1024, bias=False)
+                (wi_1): Linear(in_features=512, out_features=1024, bias=False)
+                (wo): Linear(in_features=1024, out_features=512, bias=False)
+                (dropout): Dropout(p=0.1, inplace=False)
+                (act): NewGELUActivation()
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+          )
+        )
+        (1-7): 7 x T5Block(
+          (layer): ModuleList(
+            (0): T5LayerSelfAttention(
+              (SelfAttention): T5Attention(
+                (q): Linear(in_features=512, out_features=384, bias=False)
+                (k): Linear(in_features=512, out_features=384, bias=False)
+                (v): Linear(in_features=512, out_features=384, bias=False)
+                (o): Linear(in_features=384, out_features=512, bias=False)
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+            (1): T5LayerFF(
+              (DenseReluDense): T5DenseGatedActDense(
+                (wi_0): Linear(in_features=512, out_features=1024, bias=False)
+                (wi_1): Linear(in_features=512, out_features=1024, bias=False)
+                (wo): Linear(in_features=1024, out_features=512, bias=False)
+                (dropout): Dropout(p=0.1, inplace=False)
+                (act): NewGELUActivation()
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+          )
+        )
+      )
+      (final_layer_norm): T5LayerNorm()
+      (dropout): Dropout(p=0.1, inplace=False)
+    )
+    (decoder): T5Stack(
+      (embed_tokens): Embedding(32596, 512)
+      (block): ModuleList(
+        (0): T5Block(
+          (layer): ModuleList(
+            (0): T5LayerSelfAttention(
+              (SelfAttention): T5Attention(
+                (q): Linear(in_features=512, out_features=384, bias=False)
+                (k): Linear(in_features=512, out_features=384, bias=False)
+                (v): Linear(in_features=512, out_features=384, bias=False)
+                (o): Linear(in_features=384, out_features=512, bias=False)
+                (relative_attention_bias): Embedding(32, 6)
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+            (1): T5LayerCrossAttention(
+              (EncDecAttention): T5Attention(
+                (q): Linear(in_features=512, out_features=384, bias=False)
+                (k): Linear(in_features=512, out_features=384, bias=False)
+                (v): Linear(in_features=512, out_features=384, bias=False)
+                (o): Linear(in_features=384, out_features=512, bias=False)
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+            (2): T5LayerFF(
+              (DenseReluDense): T5DenseGatedActDense(
+                (wi_0): Linear(in_features=512, out_features=1024, bias=False)
+                (wi_1): Linear(in_features=512, out_features=1024, bias=False)
+                (wo): Linear(in_features=1024, out_features=512, bias=False)
+                (dropout): Dropout(p=0.1, inplace=False)
+                (act): NewGELUActivation()
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+          )
+        )
+        (1-7): 7 x T5Block(
+          (layer): ModuleList(
+            (0): T5LayerSelfAttention(
+              (SelfAttention): T5Attention(
+                (q): Linear(in_features=512, out_features=384, bias=False)
+                (k): Linear(in_features=512, out_features=384, bias=False)
+                (v): Linear(in_features=512, out_features=384, bias=False)
+                (o): Linear(in_features=384, out_features=512, bias=False)
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+            (1): T5LayerCrossAttention(
+              (EncDecAttention): T5Attention(
+                (q): Linear(in_features=512, out_features=384, bias=False)
+                (k): Linear(in_features=512, out_features=384, bias=False)
+                (v): Linear(in_features=512, out_features=384, bias=False)
+                (o): Linear(in_features=384, out_features=512, bias=False)
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+            (2): T5LayerFF(
+              (DenseReluDense): T5DenseGatedActDense(
+                (wi_0): Linear(in_features=512, out_features=1024, bias=False)
+                (wi_1): Linear(in_features=512, out_features=1024, bias=False)
+                (wo): Linear(in_features=1024, out_features=512, bias=False)
+                (dropout): Dropout(p=0.1, inplace=False)
+                (act): NewGELUActivation()
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+          )
+        )
+      )
+      (final_layer_norm): T5LayerNorm()
+      (dropout): Dropout(p=0.1, inplace=False)
+    )
+    (lm_head): Linear(in_features=512, out_features=32596, bias=False)
+  )
+)
+Trainable parameters: 77440385.0
+|||I9_CONTENT: docs registered = 1465 ids over 1463 distinct texts, tau = 0.1, refresh every 500 training steps (+ once per evaluation pass), w_init = 1.000, aux content_lambda = 1.0
+Warning: visualization (Tensorboard) is configured to use, but currently not installed on this machine. Please install TensorboardX with 'pip install tensorboardx', upgrade PyTorch to version >= 1.1 to use 'torch.utils.tensorboard' or turn off the option in the 'config.json' file.
+The following generation flags are not valid and may be ignored: ['top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+|||P0_DEV: checkpoint selection on: dev
+
+TRAIN EPOCH 1
+train:
+|||I6_SIB: resolved sib_lambda = 0.1
+|||I9_CONTENT: key layout = drop0 (L = 3), row coverage on the first batch = 1.000, distinct keys = 1465
+|||I9_NEG_INBATCH: margin_negatives = random, K = 30 (realised 30), pool = 1465 registered ids (own golds excluded), pairs A/B disabled, negatives scored by the labels-pass decoder on the shared encoder states, aux on the same pairs
+|||I9_MARGIN: resolved margin_lambda = 1.0, margin_m = 1.0, margin_pairs = AB, margin_negatives = random, num_beams = 30, labels_size = 10, L = 3
+Train Epoch: 1 [0/907 (0%)] Loss: 19.763329 | TIME: 4.58 s
+Train Epoch: 1 [20/907 (2%)] Loss: 11.678717 | TIME: 22.28 s
+Train Epoch: 1 [40/907 (4%)] Loss: 10.490934 | TIME: 39.99 s
+Train Epoch: 1 [60/907 (7%)] Loss: 10.392191 | TIME: 57.65 s
+Train Epoch: 1 [80/907 (9%)] Loss: 10.627705 | TIME: 1.26 min
+|||I9_NEG_INBATCH stats@100: pairsN/batch=1712.4 violatedN=0.639 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@100: aux_loss=0.9168 content(gold beams)=4.418 content(non-gold)=7.629 content(missed golds)=7.731 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.788 golds_with_content=1.000 std(w*c)/std(s_ID)=0.162 w=1.009 refreshes=1
+|||I9_MARGIN stats@100: pairsA/batch=0.0 pairsB/batch=1712.4 violated=0.639 mean_loss=1.8045 gold_in_beam=0.017
+Train Epoch: 1 [100/907 (11%)] Loss: 9.499321 | TIME: 1.55 min
+Train Epoch: 1 [120/907 (13%)] Loss: 9.214121 | TIME: 1.85 min
+Train Epoch: 1 [140/907 (15%)] Loss: 9.660405 | TIME: 2.14 min
+Train Epoch: 1 [160/907 (18%)] Loss: 14.656578 | TIME: 2.44 min
+Train Epoch: 1 [180/907 (20%)] Loss: 9.089630 | TIME: 2.73 min
+|||I9_NEG_INBATCH stats@200: pairsN/batch=1764.9 violatedN=0.665 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@200: aux_loss=0.9219 content(gold beams)=5.308 content(non-gold)=7.393 content(missed golds)=7.502 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.836 golds_with_content=1.000 std(w*c)/std(s_ID)=0.195 w=1.017 refreshes=1
+|||I9_MARGIN stats@200: pairsA/batch=0.0 pairsB/batch=1764.9 violated=0.665 mean_loss=1.4346 gold_in_beam=0.020
+Train Epoch: 1 [200/907 (22%)] Loss: 8.878197 | TIME: 3.03 min
+Train Epoch: 1 [220/907 (24%)] Loss: 8.741864 | TIME: 3.33 min
+Train Epoch: 1 [240/907 (26%)] Loss: 8.195304 | TIME: 3.62 min
+Train Epoch: 1 [260/907 (29%)] Loss: 8.140387 | TIME: 3.92 min
+Train Epoch: 1 [280/907 (31%)] Loss: 8.285034 | TIME: 4.21 min
+|||I9_NEG_INBATCH stats@300: pairsN/batch=1734.6 violatedN=0.648 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@300: aux_loss=0.9223 content(gold beams)=5.601 content(non-gold)=7.386 content(missed golds)=7.491 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.872 golds_with_content=1.000 std(w*c)/std(s_ID)=0.207 w=1.026 refreshes=1
+|||I9_MARGIN stats@300: pairsA/batch=0.0 pairsB/batch=1734.6 violated=0.648 mean_loss=1.1938 gold_in_beam=0.027
+Train Epoch: 1 [300/907 (33%)] Loss: 8.221509 | TIME: 4.51 min
+Train Epoch: 1 [320/907 (35%)] Loss: 7.351659 | TIME: 4.80 min
+Train Epoch: 1 [340/907 (37%)] Loss: 7.324452 | TIME: 5.10 min
+Train Epoch: 1 [360/907 (40%)] Loss: 7.030874 | TIME: 5.39 min
+Train Epoch: 1 [380/907 (42%)] Loss: 6.932200 | TIME: 5.69 min
+|||I9_NEG_INBATCH stats@400: pairsN/batch=1732.5 violatedN=0.647 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@400: aux_loss=0.9187 content(gold beams)=6.327 content(non-gold)=7.203 content(missed golds)=7.285 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.936 golds_with_content=1.000 std(w*c)/std(s_ID)=0.203 w=1.035 refreshes=1
+|||I9_MARGIN stats@400: pairsA/batch=0.0 pairsB/batch=1732.5 violated=0.647 mean_loss=1.1216 gold_in_beam=0.035
+Train Epoch: 1 [400/907 (44%)] Loss: 7.278783 | TIME: 5.98 min
+Train Epoch: 1 [420/907 (46%)] Loss: 6.581409 | TIME: 6.28 min
+Train Epoch: 1 [440/907 (49%)] Loss: 6.546136 | TIME: 6.57 min
+Train Epoch: 1 [460/907 (51%)] Loss: 6.325734 | TIME: 6.87 min
+Train Epoch: 1 [480/907 (53%)] Loss: 6.687406 | TIME: 7.17 min
+|||I9_NEG_INBATCH stats@500: pairsN/batch=1733.4 violatedN=0.657 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@500: aux_loss=0.9127 content(gold beams)=6.069 content(non-gold)=7.190 content(missed golds)=7.258 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.964 golds_with_content=1.000 std(w*c)/std(s_ID)=0.261 w=1.045 refreshes=1
+|||I9_MARGIN stats@500: pairsA/batch=0.0 pairsB/batch=1733.4 violated=0.657 mean_loss=1.0003 gold_in_beam=0.041
+Train Epoch: 1 [500/907 (55%)] Loss: 6.495206 | TIME: 7.50 min
+Train Epoch: 1 [520/907 (57%)] Loss: 6.887493 | TIME: 7.79 min
+Train Epoch: 1 [540/907 (60%)] Loss: 6.631027 | TIME: 8.09 min
+Train Epoch: 1 [560/907 (62%)] Loss: 6.701845 | TIME: 8.39 min
+Train Epoch: 1 [580/907 (64%)] Loss: 6.136525 | TIME: 8.68 min
+|||I9_NEG_INBATCH stats@600: pairsN/batch=1752.3 violatedN=0.622 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@600: aux_loss=0.8834 content(gold beams)=8.926 content(non-gold)=9.228 content(missed golds)=9.355 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.966 golds_with_content=1.000 std(w*c)/std(s_ID)=0.296 w=1.055 refreshes=2
+|||I9_MARGIN stats@600: pairsA/batch=0.0 pairsB/batch=1752.3 violated=0.622 mean_loss=0.8696 gold_in_beam=0.068
+Train Epoch: 1 [600/907 (66%)] Loss: 6.293931 | TIME: 8.99 min
+Train Epoch: 1 [620/907 (68%)] Loss: 6.106619 | TIME: 9.28 min
+Train Epoch: 1 [640/907 (71%)] Loss: 5.812207 | TIME: 9.58 min
+Train Epoch: 1 [660/907 (73%)] Loss: 6.150545 | TIME: 9.88 min
+Train Epoch: 1 [680/907 (75%)] Loss: 5.757343 | TIME: 10.17 min
+|||I9_NEG_INBATCH stats@700: pairsN/batch=1767.6 violatedN=0.547 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@700: aux_loss=0.8724 content(gold beams)=9.171 content(non-gold)=9.101 content(missed golds)=9.227 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.967 golds_with_content=1.000 std(w*c)/std(s_ID)=0.282 w=1.065 refreshes=2
+|||I9_MARGIN stats@700: pairsA/batch=0.0 pairsB/batch=1767.6 violated=0.547 mean_loss=0.7370 gold_in_beam=0.125
+Train Epoch: 1 [700/907 (77%)] Loss: 5.926210 | TIME: 10.47 min
+Train Epoch: 1 [720/907 (79%)] Loss: 5.587382 | TIME: 10.76 min
+Train Epoch: 1 [740/907 (82%)] Loss: 6.213269 | TIME: 11.06 min
+Train Epoch: 1 [760/907 (84%)] Loss: 5.526250 | TIME: 11.36 min
+Train Epoch: 1 [780/907 (86%)] Loss: 5.589798 | TIME: 11.66 min
+|||I9_NEG_INBATCH stats@800: pairsN/batch=1691.4 violatedN=0.436 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@800: aux_loss=0.8475 content(gold beams)=8.959 content(non-gold)=8.871 content(missed golds)=9.002 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.970 golds_with_content=1.000 std(w*c)/std(s_ID)=0.307 w=1.074 refreshes=2
+|||I9_MARGIN stats@800: pairsA/batch=0.0 pairsB/batch=1691.4 violated=0.436 mean_loss=0.5599 gold_in_beam=0.214
+Train Epoch: 1 [800/907 (88%)] Loss: 5.476645 | TIME: 11.98 min
+Train Epoch: 1 [820/907 (90%)] Loss: 5.121759 | TIME: 12.30 min
+Train Epoch: 1 [840/907 (93%)] Loss: 5.590034 | TIME: 12.60 min
+Train Epoch: 1 [860/907 (95%)] Loss: 5.244865 | TIME: 12.92 min
+Train Epoch: 1 [880/907 (97%)] Loss: 5.099397 | TIME: 13.23 min
+|||I9_NEG_INBATCH stats@900: pairsN/batch=1770.0 violatedN=0.265 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@900: aux_loss=0.8335 content(gold beams)=8.724 content(non-gold)=8.657 content(missed golds)=8.735 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.979 golds_with_content=1.000 std(w*c)/std(s_ID)=0.263 w=1.079 refreshes=2
+|||I9_MARGIN stats@900: pairsA/batch=0.0 pairsB/batch=1770.0 violated=0.265 mean_loss=0.3371 gold_in_beam=0.378
+Train Epoch: 1 [900/907 (99%)] Loss: 4.826768 | TIME: 13.53 min
+|||train result:{'recall_at_1': 0.0034616196326169484, 'recall_at_5': 0.020399971675042303, 'recall_at_10': 0.03666298283087838, 'recall_at_20': 0.06308393247879077, 'recall_at_30': 0.0857039000622294, 'MRR_mls': np.float64(0.039466109826692845)}
+|||train epoch 1 TIME: 13.63 min
+|||MEM: 9.1%
+
+DEV EPOCH 1
+|||I9_CONTENT eval: reorder active (w = 1.079, refreshes = 3); first batch: positions moved = 0.89, candidates with content = 0.975, std(w*c)/std(s_ID) = 0.688, distinct content levels/query = 30.0
+|||dev result:{'recall_at_1': 0.0009523809523809524, 'recall_at_5': 0.04439682539682539, 'recall_at_10': 0.07584126984126986, 'recall_at_20': 0.1618412698412698, 'recall_at_30': 0.2106190476190476, 'MRR_mls': np.float64(0.06217199827829892)}
+|||dev epoch 1 TIME: 13.79 min
+
+TEST EPOCH 1
+|||test result:{'recall_at_1': 0.043083900226757364, 'recall_at_5': 0.13953136810279668, 'recall_at_10': 0.22781557067271346, 'recall_at_20': 0.34943310657596377, 'recall_at_30': 0.44618291761148904, 'MRR_mls': np.float64(0.1558764896470527)}
+|||test epoch 1 TIME: 13.89 min
+Saving best checkpoint: best_models/ELAM/V2_jcmcN_s45/recall_at_20_best_epoch.pth ...
+    epoch          : 1
+Warning: Metric 'val_loss' is not found. Model performance monitoring is disabled.
+
+TRAIN EPOCH 2
+train:
+|||I9_CONTENT eval summary: batches = 20, positions moved = 0.891, candidates with content = 0.981, std(w*c)/std(s_ID) = 0.703, distinct content levels/query = 30.0
+Train Epoch: 2 [0/907 (0%)] Loss: 4.435521 | TIME: 13.94 min
+Train Epoch: 2 [20/907 (2%)] Loss: 4.753997 | TIME: 14.26 min
+Train Epoch: 2 [40/907 (4%)] Loss: 4.451735 | TIME: 14.58 min
+Train Epoch: 2 [60/907 (7%)] Loss: 4.285489 | TIME: 14.90 min
+Train Epoch: 2 [80/907 (9%)] Loss: 4.265213 | TIME: 15.23 min
+|||I9_NEG_INBATCH stats@1000: pairsN/batch=1736.4 violatedN=0.126 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@1000: aux_loss=0.6621 content(gold beams)=9.040 content(non-gold)=8.986 content(missed golds)=9.048 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.989 golds_with_content=1.000 std(w*c)/std(s_ID)=0.323 w=1.081 refreshes=3
+|||I9_MARGIN stats@1000: pairsA/batch=0.0 pairsB/batch=1736.4 violated=0.126 mean_loss=0.1659 gold_in_beam=0.534
+Train Epoch: 2 [100/907 (11%)] Loss: 4.359480 | TIME: 15.58 min
+Train Epoch: 2 [120/907 (13%)] Loss: 4.177067 | TIME: 15.89 min
+Train Epoch: 2 [140/907 (15%)] Loss: 4.105450 | TIME: 16.20 min
+Train Epoch: 2 [160/907 (18%)] Loss: 3.809381 | TIME: 16.50 min
+Train Epoch: 2 [180/907 (20%)] Loss: 3.807933 | TIME: 16.79 min
+|||I9_NEG_INBATCH stats@1100: pairsN/batch=1714.8 violatedN=0.074 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@1100: aux_loss=0.4538 content(gold beams)=8.981 content(non-gold)=8.919 content(missed golds)=8.977 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.994 golds_with_content=1.000 std(w*c)/std(s_ID)=0.361 w=1.083 refreshes=4
+|||I9_MARGIN stats@1100: pairsA/batch=0.0 pairsB/batch=1714.8 violated=0.074 mean_loss=0.1051 gold_in_beam=0.560
+Train Epoch: 2 [200/907 (22%)] Loss: 3.955261 | TIME: 17.09 min
+Train Epoch: 2 [220/907 (24%)] Loss: 3.941109 | TIME: 17.39 min
+Train Epoch: 2 [240/907 (26%)] Loss: 3.908542 | TIME: 17.69 min
+Train Epoch: 2 [260/907 (29%)] Loss: 3.838622 | TIME: 17.99 min
+Train Epoch: 2 [280/907 (31%)] Loss: 3.573427 | TIME: 18.29 min
+|||I9_NEG_INBATCH stats@1200: pairsN/batch=1770.3 violatedN=0.056 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@1200: aux_loss=0.3835 content(gold beams)=8.857 content(non-gold)=8.813 content(missed golds)=8.867 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.997 golds_with_content=1.000 std(w*c)/std(s_ID)=0.360 w=1.084 refreshes=4
+|||I9_MARGIN stats@1200: pairsA/batch=0.0 pairsB/batch=1770.3 violated=0.056 mean_loss=0.0831 gold_in_beam=0.587
+Train Epoch: 2 [300/907 (33%)] Loss: 3.579405 | TIME: 18.59 min
+Train Epoch: 2 [320/907 (35%)] Loss: 3.471079 | TIME: 18.88 min
+Train Epoch: 2 [340/907 (37%)] Loss: 3.329135 | TIME: 19.18 min
+Train Epoch: 2 [360/907 (40%)] Loss: 3.486482 | TIME: 19.48 min
+Train Epoch: 2 [380/907 (42%)] Loss: 3.565799 | TIME: 19.77 min
+|||I9_NEG_INBATCH stats@1300: pairsN/batch=1727.4 violatedN=0.047 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@1300: aux_loss=0.3490 content(gold beams)=8.750 content(non-gold)=8.711 content(missed golds)=8.733 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.998 golds_with_content=1.000 std(w*c)/std(s_ID)=0.372 w=1.085 refreshes=4
+|||I9_MARGIN stats@1300: pairsA/batch=0.0 pairsB/batch=1727.4 violated=0.047 mean_loss=0.0702 gold_in_beam=0.616
+Train Epoch: 2 [400/907 (44%)] Loss: 3.879972 | TIME: 20.06 min
+Train Epoch: 2 [420/907 (46%)] Loss: 3.818987 | TIME: 20.36 min
+Train Epoch: 2 [440/907 (49%)] Loss: 3.602088 | TIME: 20.66 min
+Train Epoch: 2 [460/907 (51%)] Loss: 3.277424 | TIME: 20.95 min
+Train Epoch: 2 [480/907 (53%)] Loss: 3.590682 | TIME: 21.25 min
+|||I9_NEG_INBATCH stats@1400: pairsN/batch=1731.0 violatedN=0.041 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@1400: aux_loss=0.3295 content(gold beams)=8.598 content(non-gold)=8.564 content(missed golds)=8.591 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.999 golds_with_content=1.000 std(w*c)/std(s_ID)=0.366 w=1.085 refreshes=4
+|||I9_MARGIN stats@1400: pairsA/batch=0.0 pairsB/batch=1731.0 violated=0.041 mean_loss=0.0619 gold_in_beam=0.621
+Train Epoch: 2 [500/907 (55%)] Loss: 3.699754 | TIME: 21.54 min
+Train Epoch: 2 [520/907 (57%)] Loss: 3.655686 | TIME: 21.84 min
+Train Epoch: 2 [540/907 (60%)] Loss: 3.500343 | TIME: 22.13 min
+Train Epoch: 2 [560/907 (62%)] Loss: 3.191841 | TIME: 22.43 min
+Train Epoch: 2 [580/907 (64%)] Loss: 3.442434 | TIME: 22.73 min
+|||I9_NEG_INBATCH stats@1500: pairsN/batch=1766.4 violatedN=0.039 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@1500: aux_loss=0.3031 content(gold beams)=8.475 content(non-gold)=8.441 content(missed golds)=8.465 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.999 golds_with_content=1.000 std(w*c)/std(s_ID)=0.385 w=1.085 refreshes=4
+|||I9_MARGIN stats@1500: pairsA/batch=0.0 pairsB/batch=1766.4 violated=0.039 mean_loss=0.0606 gold_in_beam=0.627
+Train Epoch: 2 [600/907 (66%)] Loss: 3.135342 | TIME: 23.06 min
+Train Epoch: 2 [620/907 (68%)] Loss: 3.416468 | TIME: 23.36 min
+Train Epoch: 2 [640/907 (71%)] Loss: 3.262788 | TIME: 23.66 min
+Train Epoch: 2 [660/907 (73%)] Loss: 3.320463 | TIME: 23.95 min
+Train Epoch: 2 [680/907 (75%)] Loss: 3.171768 | TIME: 24.25 min
+|||I9_NEG_INBATCH stats@1600: pairsN/batch=1720.2 violatedN=0.034 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@1600: aux_loss=0.1621 content(gold beams)=8.803 content(non-gold)=8.758 content(missed golds)=8.809 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.999 golds_with_content=1.000 std(w*c)/std(s_ID)=0.442 w=1.084 refreshes=5
+|||I9_MARGIN stats@1600: pairsA/batch=0.0 pairsB/batch=1720.2 violated=0.034 mean_loss=0.0540 gold_in_beam=0.622
+Train Epoch: 2 [700/907 (77%)] Loss: 3.346962 | TIME: 24.54 min
+Train Epoch: 2 [720/907 (79%)] Loss: 3.109166 | TIME: 24.84 min
+Train Epoch: 2 [740/907 (82%)] Loss: 3.244022 | TIME: 25.13 min
+Train Epoch: 2 [760/907 (84%)] Loss: 3.488754 | TIME: 25.43 min
+Train Epoch: 2 [780/907 (86%)] Loss: 3.276214 | TIME: 25.72 min
+|||I9_NEG_INBATCH stats@1700: pairsN/batch=1785.9 violatedN=0.033 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@1700: aux_loss=0.1538 content(gold beams)=8.809 content(non-gold)=8.755 content(missed golds)=8.825 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=1.000 golds_with_content=1.000 std(w*c)/std(s_ID)=0.438 w=1.084 refreshes=5
+|||I9_MARGIN stats@1700: pairsA/batch=0.0 pairsB/batch=1785.9 violated=0.033 mean_loss=0.0527 gold_in_beam=0.636
+Train Epoch: 2 [800/907 (88%)] Loss: 3.140060 | TIME: 26.02 min
+Train Epoch: 2 [820/907 (90%)] Loss: 3.015475 | TIME: 26.31 min
+Train Epoch: 2 [840/907 (93%)] Loss: 3.156152 | TIME: 26.61 min
+Train Epoch: 2 [860/907 (95%)] Loss: 3.055499 | TIME: 26.90 min
+Train Epoch: 2 [880/907 (97%)] Loss: 2.969261 | TIME: 27.19 min
+|||I9_NEG_INBATCH stats@1800: pairsN/batch=1731.3 violatedN=0.031 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@1800: aux_loss=0.1537 content(gold beams)=8.774 content(non-gold)=8.730 content(missed golds)=8.780 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=1.000 golds_with_content=1.000 std(w*c)/std(s_ID)=0.461 w=1.083 refreshes=5
+|||I9_MARGIN stats@1800: pairsA/batch=0.0 pairsB/batch=1731.3 violated=0.031 mean_loss=0.0491 gold_in_beam=0.646
+Train Epoch: 2 [900/907 (99%)] Loss: 3.375202 | TIME: 27.49 min
+|||train result:{'recall_at_1': 0.043920392945136146, 'recall_at_5': 0.15440456572857084, 'recall_at_10': 0.2565255113087501, 'recall_at_20': 0.4131075681044641, 'recall_at_30': 0.5388913852247026, 'MRR_mls': np.float64(0.19062232328328302)}
+|||train epoch 2 TIME: 27.60 min
+|||MEM: 7.5%
+
+DEV EPOCH 2
+|||I9_CONTENT eval: reorder active (w = 1.083, refreshes = 6); first batch: positions moved = 0.88, candidates with content = 1.000, std(w*c)/std(s_ID) = 0.637, distinct content levels/query = 30.0
+|||dev result:{'recall_at_1': 0.041, 'recall_at_5': 0.11739682539682539, 'recall_at_10': 0.17939682539682533, 'recall_at_20': 0.29990476190476195, 'recall_at_30': 0.3819047619047619, 'MRR_mls': np.float64(0.13724713543143496)}
+|||dev epoch 2 TIME: 27.73 min
+
+TEST EPOCH 2
+|||test result:{'recall_at_1': 0.07562358276643992, 'recall_at_5': 0.22120181405895686, 'recall_at_10': 0.30173847316704455, 'recall_at_20': 0.4452758881330309, 'recall_at_30': 0.5479213907785336, 'MRR_mls': np.float64(0.22762250856231847)}
+|||test epoch 2 TIME: 27.83 min
+Saving best checkpoint: best_models/ELAM/V2_jcmcN_s45/recall_at_20_best_epoch.pth ...
+    epoch          : 2
+
+TRAIN EPOCH 3
+train:
+|||I9_CONTENT eval summary: batches = 20, positions moved = 0.826, candidates with content = 1.000, std(w*c)/std(s_ID) = 0.508, distinct content levels/query = 30.0
+Train Epoch: 3 [0/907 (0%)] Loss: 2.842314 | TIME: 27.88 min
+Train Epoch: 3 [20/907 (2%)] Loss: 3.080577 | TIME: 28.18 min
+Train Epoch: 3 [40/907 (4%)] Loss: 2.943547 | TIME: 28.47 min
+Train Epoch: 3 [60/907 (7%)] Loss: 3.147402 | TIME: 28.77 min
+Train Epoch: 3 [80/907 (9%)] Loss: 3.082305 | TIME: 29.07 min
+|||I9_NEG_INBATCH stats@1900: pairsN/batch=1730.4 violatedN=0.029 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@1900: aux_loss=0.1359 content(gold beams)=8.815 content(non-gold)=8.780 content(missed golds)=8.814 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=1.000 golds_with_content=1.000 std(w*c)/std(s_ID)=0.433 w=1.083 refreshes=6
+|||I9_MARGIN stats@1900: pairsA/batch=0.0 pairsB/batch=1730.4 violated=0.029 mean_loss=0.0461 gold_in_beam=0.652
+Train Epoch: 3 [100/907 (11%)] Loss: 3.187134 | TIME: 29.36 min
+Train Epoch: 3 [120/907 (13%)] Loss: 3.297791 | TIME: 29.66 min
+Train Epoch: 3 [140/907 (15%)] Loss: 3.012932 | TIME: 29.96 min
+Train Epoch: 3 [160/907 (18%)] Loss: 3.180020 | TIME: 30.25 min
+Train Epoch: 3 [180/907 (20%)] Loss: 3.283710 | TIME: 30.55 min
+|||I9_NEG_INBATCH stats@2000: pairsN/batch=1746.3 violatedN=0.030 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@2000: aux_loss=0.1312 content(gold beams)=8.802 content(non-gold)=8.757 content(missed golds)=8.803 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=1.000 golds_with_content=1.000 std(w*c)/std(s_ID)=0.440 w=1.083 refreshes=6
+|||I9_MARGIN stats@2000: pairsA/batch=0.0 pairsB/batch=1746.3 violated=0.030 mean_loss=0.0478 gold_in_beam=0.645
+Train Epoch: 3 [200/907 (22%)] Loss: 3.321680 | TIME: 30.88 min
+Train Epoch: 3 [220/907 (24%)] Loss: 3.041935 | TIME: 31.17 min
+Train Epoch: 3 [240/907 (26%)] Loss: 2.947894 | TIME: 31.47 min
+Train Epoch: 3 [260/907 (29%)] Loss: 2.666983 | TIME: 31.76 min
+Train Epoch: 3 [280/907 (31%)] Loss: 2.916918 | TIME: 32.06 min
+|||I9_NEG_INBATCH stats@2100: pairsN/batch=1719.9 violatedN=0.029 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@2100: aux_loss=0.1197 content(gold beams)=8.804 content(non-gold)=8.741 content(missed golds)=8.821 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.999 golds_with_content=1.000 std(w*c)/std(s_ID)=0.437 w=1.082 refreshes=7
+|||I9_MARGIN stats@2100: pairsA/batch=0.0 pairsB/batch=1719.9 violated=0.029 mean_loss=0.0483 gold_in_beam=0.653
+Train Epoch: 3 [300/907 (33%)] Loss: 3.420145 | TIME: 32.35 min
+Train Epoch: 3 [320/907 (35%)] Loss: 3.256655 | TIME: 32.65 min
+Train Epoch: 3 [340/907 (37%)] Loss: 3.048307 | TIME: 32.94 min
+Train Epoch: 3 [360/907 (40%)] Loss: 3.152842 | TIME: 33.24 min
+Train Epoch: 3 [380/907 (42%)] Loss: 2.907140 | TIME: 33.54 min
+|||I9_NEG_INBATCH stats@2200: pairsN/batch=1735.2 violatedN=0.028 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@2200: aux_loss=0.1175 content(gold beams)=8.833 content(non-gold)=8.776 content(missed golds)=8.849 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.999 golds_with_content=1.000 std(w*c)/std(s_ID)=0.411 w=1.082 refreshes=7
+|||I9_MARGIN stats@2200: pairsA/batch=0.0 pairsB/batch=1735.2 violated=0.028 mean_loss=0.0465 gold_in_beam=0.655
+Train Epoch: 3 [400/907 (44%)] Loss: 2.947825 | TIME: 33.84 min
+Train Epoch: 3 [420/907 (46%)] Loss: 3.155308 | TIME: 34.14 min
+Train Epoch: 3 [440/907 (49%)] Loss: 3.067395 | TIME: 34.43 min
+Train Epoch: 3 [460/907 (51%)] Loss: 3.077880 | TIME: 34.73 min
+Train Epoch: 3 [480/907 (53%)] Loss: 2.956235 | TIME: 35.02 min
+|||I9_NEG_INBATCH stats@2300: pairsN/batch=1685.1 violatedN=0.027 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@2300: aux_loss=0.1138 content(gold beams)=8.846 content(non-gold)=8.782 content(missed golds)=8.845 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.999 golds_with_content=1.000 std(w*c)/std(s_ID)=0.398 w=1.081 refreshes=7
+|||I9_MARGIN stats@2300: pairsA/batch=0.0 pairsB/batch=1685.1 violated=0.027 mean_loss=0.0439 gold_in_beam=0.651
+Train Epoch: 3 [500/907 (55%)] Loss: 3.067672 | TIME: 35.32 min
+Train Epoch: 3 [520/907 (57%)] Loss: 2.881428 | TIME: 35.61 min
+Train Epoch: 3 [540/907 (60%)] Loss: 2.867968 | TIME: 35.91 min
+Train Epoch: 3 [560/907 (62%)] Loss: 3.053201 | TIME: 36.20 min
+Train Epoch: 3 [580/907 (64%)] Loss: 3.068961 | TIME: 36.49 min
+|||I9_NEG_INBATCH stats@2400: pairsN/batch=1759.8 violatedN=0.027 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@2400: aux_loss=0.1115 content(gold beams)=8.798 content(non-gold)=8.776 content(missed golds)=8.818 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=1.000 golds_with_content=1.000 std(w*c)/std(s_ID)=0.412 w=1.081 refreshes=7
+|||I9_MARGIN stats@2400: pairsA/batch=0.0 pairsB/batch=1759.8 violated=0.027 mean_loss=0.0455 gold_in_beam=0.652
+Train Epoch: 3 [600/907 (66%)] Loss: 2.815551 | TIME: 36.79 min
+Train Epoch: 3 [620/907 (68%)] Loss: 2.958362 | TIME: 37.09 min
+Train Epoch: 3 [640/907 (71%)] Loss: 3.153397 | TIME: 37.38 min
+Train Epoch: 3 [660/907 (73%)] Loss: 2.924133 | TIME: 37.68 min
+Train Epoch: 3 [680/907 (75%)] Loss: 3.062733 | TIME: 37.97 min
+|||I9_NEG_INBATCH stats@2500: pairsN/batch=1767.3 violatedN=0.026 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@2500: aux_loss=0.1149 content(gold beams)=8.833 content(non-gold)=8.776 content(missed golds)=8.837 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.998 golds_with_content=1.000 std(w*c)/std(s_ID)=0.411 w=1.081 refreshes=7
+|||I9_MARGIN stats@2500: pairsA/batch=0.0 pairsB/batch=1767.3 violated=0.026 mean_loss=0.0463 gold_in_beam=0.654
+Train Epoch: 3 [700/907 (77%)] Loss: 2.914496 | TIME: 38.30 min
+Train Epoch: 3 [720/907 (79%)] Loss: 3.053719 | TIME: 38.60 min
+Train Epoch: 3 [740/907 (82%)] Loss: 2.728867 | TIME: 38.89 min
+Train Epoch: 3 [760/907 (84%)] Loss: 2.683726 | TIME: 39.19 min
+Train Epoch: 3 [780/907 (86%)] Loss: 3.088311 | TIME: 39.48 min
+|||I9_NEG_INBATCH stats@2600: pairsN/batch=1749.0 violatedN=0.026 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@2600: aux_loss=0.1057 content(gold beams)=8.795 content(non-gold)=8.746 content(missed golds)=8.801 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.999 golds_with_content=1.000 std(w*c)/std(s_ID)=0.406 w=1.080 refreshes=8
+|||I9_MARGIN stats@2600: pairsA/batch=0.0 pairsB/batch=1749.0 violated=0.026 mean_loss=0.0462 gold_in_beam=0.658
+Train Epoch: 3 [800/907 (88%)] Loss: 2.909832 | TIME: 39.78 min
+Train Epoch: 3 [820/907 (90%)] Loss: 2.623963 | TIME: 40.07 min
+Train Epoch: 3 [840/907 (93%)] Loss: 2.909784 | TIME: 40.37 min
+Train Epoch: 3 [860/907 (95%)] Loss: 2.996116 | TIME: 40.66 min
+Train Epoch: 3 [880/907 (97%)] Loss: 2.834467 | TIME: 40.95 min
+|||I9_NEG_INBATCH stats@2700: pairsN/batch=1749.9 violatedN=0.026 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@2700: aux_loss=0.1051 content(gold beams)=8.762 content(non-gold)=8.723 content(missed golds)=8.802 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.999 golds_with_content=1.000 std(w*c)/std(s_ID)=0.418 w=1.080 refreshes=8
+|||I9_MARGIN stats@2700: pairsA/batch=0.0 pairsB/batch=1749.9 violated=0.026 mean_loss=0.0478 gold_in_beam=0.657
+Train Epoch: 3 [900/907 (99%)] Loss: 2.864891 | TIME: 41.25 min
+|||train result:{'recall_at_1': 0.05131358483071251, 'recall_at_5': 0.18060063629710008, 'recall_at_10': 0.29752707107107695, 'recall_at_20': 0.4628318870995769, 'recall_at_30': 0.5903451030096637, 'MRR_mls': np.float64(0.20808992942336088)}
+|||train epoch 3 TIME: 41.36 min
+|||MEM: 7.5%
+
+DEV EPOCH 3
+|||I9_CONTENT eval: reorder active (w = 1.080, refreshes = 9); first batch: positions moved = 0.81, candidates with content = 0.996, std(w*c)/std(s_ID) = 0.692, distinct content levels/query = 29.9
+|||dev result:{'recall_at_1': 0.04544444444444444, 'recall_at_5': 0.11817460317460317, 'recall_at_10': 0.18506349206349204, 'recall_at_20': 0.30217460317460326, 'recall_at_30': 0.41490476190476194, 'MRR_mls': np.float64(0.14459140706862209)}
+|||dev epoch 3 TIME: 41.49 min
+
+TEST EPOCH 3
+|||test result:{'recall_at_1': 0.0756235827664399, 'recall_at_5': 0.22365835222978062, 'recall_at_10': 0.3236205593348452, 'recall_at_20': 0.44349962207105065, 'recall_at_30': 0.5633408919123206, 'MRR_mls': np.float64(0.23094215561260328)}
+|||test epoch 3 TIME: 41.59 min
+Saving best checkpoint: best_models/ELAM/V2_jcmcN_s45/recall_at_20_best_epoch.pth ...
+    epoch          : 3
+
+TRAIN EPOCH 4
+train:
+|||I9_CONTENT eval summary: batches = 20, positions moved = 0.802, candidates with content = 0.998, std(w*c)/std(s_ID) = 0.465, distinct content levels/query = 30.0
+Train Epoch: 4 [0/907 (0%)] Loss: 2.624418 | TIME: 41.65 min
+Train Epoch: 4 [20/907 (2%)] Loss: 2.892171 | TIME: 41.94 min
+Train Epoch: 4 [40/907 (4%)] Loss: 2.853844 | TIME: 42.23 min
+Train Epoch: 4 [60/907 (7%)] Loss: 2.733608 | TIME: 42.53 min
+|||I9_NEG_INBATCH stats@2800: pairsN/batch=1722.0 violatedN=0.027 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@2800: aux_loss=0.1002 content(gold beams)=8.800 content(non-gold)=8.748 content(missed golds)=8.823 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.999 golds_with_content=1.000 std(w*c)/std(s_ID)=0.393 w=1.079 refreshes=9
+|||I9_MARGIN stats@2800: pairsA/batch=0.0 pairsB/batch=1722.0 violated=0.027 mean_loss=0.0477 gold_in_beam=0.662
+Train Epoch: 4 [80/907 (9%)] Loss: 2.771320 | TIME: 42.83 min
+Train Epoch: 4 [100/907 (11%)] Loss: 2.879469 | TIME: 43.13 min
+Train Epoch: 4 [120/907 (13%)] Loss: 2.755350 | TIME: 43.42 min
+Train Epoch: 4 [140/907 (15%)] Loss: 2.551538 | TIME: 43.72 min
+Train Epoch: 4 [160/907 (18%)] Loss: 2.645971 | TIME: 44.01 min
+|||I9_NEG_INBATCH stats@2900: pairsN/batch=1764.0 violatedN=0.023 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@2900: aux_loss=0.0986 content(gold beams)=8.779 content(non-gold)=8.736 content(missed golds)=8.792 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.999 golds_with_content=1.000 std(w*c)/std(s_ID)=0.388 w=1.079 refreshes=9
+|||I9_MARGIN stats@2900: pairsA/batch=0.0 pairsB/batch=1764.0 violated=0.023 mean_loss=0.0409 gold_in_beam=0.674
+Train Epoch: 4 [180/907 (20%)] Loss: 2.826884 | TIME: 44.31 min
+Train Epoch: 4 [200/907 (22%)] Loss: 2.642224 | TIME: 44.60 min
+Train Epoch: 4 [220/907 (24%)] Loss: 2.861435 | TIME: 44.90 min
+Train Epoch: 4 [240/907 (26%)] Loss: 2.875765 | TIME: 45.20 min
+Train Epoch: 4 [260/907 (29%)] Loss: 2.687282 | TIME: 45.49 min
+|||I9_NEG_INBATCH stats@3000: pairsN/batch=1702.5 violatedN=0.025 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@3000: aux_loss=0.0989 content(gold beams)=8.797 content(non-gold)=8.757 content(missed golds)=8.835 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.998 golds_with_content=1.000 std(w*c)/std(s_ID)=0.395 w=1.079 refreshes=9
+|||I9_MARGIN stats@3000: pairsA/batch=0.0 pairsB/batch=1702.5 violated=0.025 mean_loss=0.0473 gold_in_beam=0.675
+Train Epoch: 4 [280/907 (31%)] Loss: 2.876937 | TIME: 45.82 min
+Train Epoch: 4 [300/907 (33%)] Loss: 2.676366 | TIME: 46.11 min
+Train Epoch: 4 [320/907 (35%)] Loss: 2.754686 | TIME: 46.41 min
+Train Epoch: 4 [340/907 (37%)] Loss: 2.664472 | TIME: 46.70 min
+Train Epoch: 4 [360/907 (40%)] Loss: 2.856966 | TIME: 47.00 min
+|||I9_NEG_INBATCH stats@3100: pairsN/batch=1738.5 violatedN=0.025 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@3100: aux_loss=0.0967 content(gold beams)=8.782 content(non-gold)=8.732 content(missed golds)=8.830 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.997 golds_with_content=1.000 std(w*c)/std(s_ID)=0.386 w=1.078 refreshes=10
+|||I9_MARGIN stats@3100: pairsA/batch=0.0 pairsB/batch=1738.5 violated=0.025 mean_loss=0.0436 gold_in_beam=0.662
+Train Epoch: 4 [380/907 (42%)] Loss: 2.895952 | TIME: 47.29 min
+Train Epoch: 4 [400/907 (44%)] Loss: 2.920697 | TIME: 47.59 min
+Train Epoch: 4 [420/907 (46%)] Loss: 2.595598 | TIME: 47.88 min
+Train Epoch: 4 [440/907 (49%)] Loss: 2.937922 | TIME: 48.17 min
+Train Epoch: 4 [460/907 (51%)] Loss: 2.835943 | TIME: 48.47 min
+|||I9_NEG_INBATCH stats@3200: pairsN/batch=1699.8 violatedN=0.024 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@3200: aux_loss=0.0957 content(gold beams)=8.806 content(non-gold)=8.752 content(missed golds)=8.841 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.996 golds_with_content=1.000 std(w*c)/std(s_ID)=0.372 w=1.078 refreshes=10
+|||I9_MARGIN stats@3200: pairsA/batch=0.0 pairsB/batch=1699.8 violated=0.024 mean_loss=0.0452 gold_in_beam=0.681
+Train Epoch: 4 [480/907 (53%)] Loss: 2.205136 | TIME: 48.76 min
+Train Epoch: 4 [500/907 (55%)] Loss: 3.081874 | TIME: 49.06 min
+Train Epoch: 4 [520/907 (57%)] Loss: 2.604895 | TIME: 49.36 min
+Train Epoch: 4 [540/907 (60%)] Loss: 2.620521 | TIME: 49.65 min
+Train Epoch: 4 [560/907 (62%)] Loss: 3.041431 | TIME: 49.95 min
+|||I9_NEG_INBATCH stats@3300: pairsN/batch=1733.1 violatedN=0.024 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@3300: aux_loss=0.0974 content(gold beams)=8.788 content(non-gold)=8.750 content(missed golds)=8.802 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.997 golds_with_content=1.000 std(w*c)/std(s_ID)=0.371 w=1.078 refreshes=10
+|||I9_MARGIN stats@3300: pairsA/batch=0.0 pairsB/batch=1733.1 violated=0.024 mean_loss=0.0456 gold_in_beam=0.668
+Train Epoch: 4 [580/907 (64%)] Loss: 2.851474 | TIME: 50.24 min
+Train Epoch: 4 [600/907 (66%)] Loss: 2.555638 | TIME: 50.53 min
+Train Epoch: 4 [620/907 (68%)] Loss: 2.967555 | TIME: 50.83 min
+Train Epoch: 4 [640/907 (71%)] Loss: 2.746272 | TIME: 51.12 min
+Train Epoch: 4 [660/907 (73%)] Loss: 2.734862 | TIME: 51.42 min
+|||I9_NEG_INBATCH stats@3400: pairsN/batch=1716.9 violatedN=0.023 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@3400: aux_loss=0.0946 content(gold beams)=8.770 content(non-gold)=8.730 content(missed golds)=8.812 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.998 golds_with_content=1.000 std(w*c)/std(s_ID)=0.376 w=1.077 refreshes=10
+|||I9_MARGIN stats@3400: pairsA/batch=0.0 pairsB/batch=1716.9 violated=0.023 mean_loss=0.0425 gold_in_beam=0.687
+Train Epoch: 4 [680/907 (75%)] Loss: 2.946757 | TIME: 51.71 min
+Train Epoch: 4 [700/907 (77%)] Loss: 3.032605 | TIME: 52.01 min
+Train Epoch: 4 [720/907 (79%)] Loss: 2.421478 | TIME: 52.31 min
+Train Epoch: 4 [740/907 (82%)] Loss: 2.494971 | TIME: 52.60 min
+Train Epoch: 4 [760/907 (84%)] Loss: 2.697545 | TIME: 52.90 min
+|||I9_NEG_INBATCH stats@3500: pairsN/batch=1751.4 violatedN=0.024 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@3500: aux_loss=0.0973 content(gold beams)=8.795 content(non-gold)=8.751 content(missed golds)=8.819 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.998 golds_with_content=1.000 std(w*c)/std(s_ID)=0.353 w=1.077 refreshes=10
+|||I9_MARGIN stats@3500: pairsA/batch=0.0 pairsB/batch=1751.4 violated=0.024 mean_loss=0.0457 gold_in_beam=0.675
+Train Epoch: 4 [780/907 (86%)] Loss: 2.820137 | TIME: 53.23 min
+Train Epoch: 4 [800/907 (88%)] Loss: 2.894732 | TIME: 53.52 min
+Train Epoch: 4 [820/907 (90%)] Loss: 2.686309 | TIME: 53.82 min
+Train Epoch: 4 [840/907 (93%)] Loss: 2.694129 | TIME: 54.11 min
+Train Epoch: 4 [860/907 (95%)] Loss: 2.843451 | TIME: 54.41 min
+|||I9_NEG_INBATCH stats@3600: pairsN/batch=1809.9 violatedN=0.025 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@3600: aux_loss=0.0949 content(gold beams)=8.755 content(non-gold)=8.709 content(missed golds)=8.808 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.997 golds_with_content=1.000 std(w*c)/std(s_ID)=0.369 w=1.076 refreshes=11
+|||I9_MARGIN stats@3600: pairsA/batch=0.0 pairsB/batch=1809.9 violated=0.025 mean_loss=0.0486 gold_in_beam=0.671
+Train Epoch: 4 [880/907 (97%)] Loss: 2.375986 | TIME: 54.70 min
+Train Epoch: 4 [900/907 (99%)] Loss: 2.482175 | TIME: 55.00 min
+|||train result:{'recall_at_1': 0.05897306413882392, 'recall_at_5': 0.19967687121005628, 'recall_at_10': 0.316591510548706, 'recall_at_20': 0.48108056431510343, 'recall_at_30': 0.6099852835534219, 'MRR_mls': np.float64(0.2241547157946947)}
+|||train epoch 4 TIME: 55.12 min
+|||MEM: 7.5%
+
+DEV EPOCH 4
+|||I9_CONTENT eval: reorder active (w = 1.076, refreshes = 12); first batch: positions moved = 0.85, candidates with content = 0.996, std(w*c)/std(s_ID) = 0.698, distinct content levels/query = 29.9
+|||dev result:{'recall_at_1': 0.03673015873015873, 'recall_at_5': 0.11495238095238093, 'recall_at_10': 0.1858412698412698, 'recall_at_20': 0.3258412698412699, 'recall_at_30': 0.4320634920634921, 'MRR_mls': np.float64(0.14708349988877464)}
+|||dev epoch 4 TIME: 55.25 min
+
+TEST EPOCH 4
+|||test result:{'recall_at_1': 0.08544973544973547, 'recall_at_5': 0.23023431594860155, 'recall_at_10': 0.34145880574452014, 'recall_at_20': 0.47683295540438403, 'recall_at_30': 0.5770219198790628, 'MRR_mls': np.float64(0.23157321759416735)}
+|||test epoch 4 TIME: 55.35 min
+Saving best checkpoint: best_models/ELAM/V2_jcmcN_s45/recall_at_20_best_epoch.pth ...
+    epoch          : 4
+
+TRAIN EPOCH 5
+train:
+|||I9_CONTENT eval summary: batches = 20, positions moved = 0.796, candidates with content = 0.994, std(w*c)/std(s_ID) = 0.421, distinct content levels/query = 29.9
+Train Epoch: 5 [0/907 (0%)] Loss: 2.763945 | TIME: 55.40 min
+Train Epoch: 5 [20/907 (2%)] Loss: 2.451342 | TIME: 55.69 min
+Train Epoch: 5 [40/907 (4%)] Loss: 2.679256 | TIME: 55.99 min
+Train Epoch: 5 [60/907 (7%)] Loss: 2.486831 | TIME: 56.28 min
+|||I9_NEG_INBATCH stats@3700: pairsN/batch=1793.1 violatedN=0.023 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@3700: aux_loss=0.0907 content(gold beams)=8.752 content(non-gold)=8.723 content(missed golds)=8.795 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.997 golds_with_content=1.000 std(w*c)/std(s_ID)=0.380 w=1.076 refreshes=12
+|||I9_MARGIN stats@3700: pairsA/batch=0.0 pairsB/batch=1793.1 violated=0.023 mean_loss=0.0428 gold_in_beam=0.685
+Train Epoch: 5 [80/907 (9%)] Loss: 2.356292 | TIME: 56.58 min
+Train Epoch: 5 [100/907 (11%)] Loss: 2.672489 | TIME: 56.87 min
+Train Epoch: 5 [120/907 (13%)] Loss: 2.615751 | TIME: 57.17 min
+Train Epoch: 5 [140/907 (15%)] Loss: 2.630462 | TIME: 57.46 min
+Train Epoch: 5 [160/907 (18%)] Loss: 2.350958 | TIME: 57.76 min
+|||I9_NEG_INBATCH stats@3800: pairsN/batch=1739.4 violatedN=0.023 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@3800: aux_loss=0.0914 content(gold beams)=8.800 content(non-gold)=8.759 content(missed golds)=8.835 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.997 golds_with_content=1.000 std(w*c)/std(s_ID)=0.357 w=1.075 refreshes=12
+|||I9_MARGIN stats@3800: pairsA/batch=0.0 pairsB/batch=1739.4 violated=0.023 mean_loss=0.0447 gold_in_beam=0.698
+Train Epoch: 5 [180/907 (20%)] Loss: 2.441180 | TIME: 58.06 min
+Train Epoch: 5 [200/907 (22%)] Loss: 2.339031 | TIME: 58.35 min
+Train Epoch: 5 [220/907 (24%)] Loss: 2.724927 | TIME: 58.65 min
+Train Epoch: 5 [240/907 (26%)] Loss: 2.635795 | TIME: 58.94 min
+Train Epoch: 5 [260/907 (29%)] Loss: 2.878062 | TIME: 59.24 min
+|||I9_NEG_INBATCH stats@3900: pairsN/batch=1740.9 violatedN=0.023 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@3900: aux_loss=0.0910 content(gold beams)=8.790 content(non-gold)=8.729 content(missed golds)=8.795 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.997 golds_with_content=1.000 std(w*c)/std(s_ID)=0.375 w=1.075 refreshes=12
+|||I9_MARGIN stats@3900: pairsA/batch=0.0 pairsB/batch=1740.9 violated=0.023 mean_loss=0.0449 gold_in_beam=0.697
+Train Epoch: 5 [280/907 (31%)] Loss: 2.478693 | TIME: 59.54 min
+Train Epoch: 5 [300/907 (33%)] Loss: 2.418140 | TIME: 59.83 min
+Train Epoch: 5 [320/907 (35%)] Loss: 2.527274 | TIME: 1.00 h
+Train Epoch: 5 [340/907 (37%)] Loss: 2.653635 | TIME: 1.01 h
+Train Epoch: 5 [360/907 (40%)] Loss: 2.380520 | TIME: 1.01 h
+|||I9_NEG_INBATCH stats@4000: pairsN/batch=1747.2 violatedN=0.023 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@4000: aux_loss=0.0911 content(gold beams)=8.758 content(non-gold)=8.721 content(missed golds)=8.766 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.997 golds_with_content=1.000 std(w*c)/std(s_ID)=0.357 w=1.075 refreshes=12
+|||I9_MARGIN stats@4000: pairsA/batch=0.0 pairsB/batch=1747.2 violated=0.023 mean_loss=0.0443 gold_in_beam=0.691
+Train Epoch: 5 [380/907 (42%)] Loss: 2.442271 | TIME: 1.02 h
+Train Epoch: 5 [400/907 (44%)] Loss: 2.557809 | TIME: 1.02 h
+Train Epoch: 5 [420/907 (46%)] Loss: 2.308722 | TIME: 1.03 h
+Train Epoch: 5 [440/907 (49%)] Loss: 2.583859 | TIME: 1.03 h
+Train Epoch: 5 [460/907 (51%)] Loss: 2.246920 | TIME: 1.04 h
+|||I9_NEG_INBATCH stats@4100: pairsN/batch=1707.9 violatedN=0.022 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@4100: aux_loss=0.0871 content(gold beams)=8.753 content(non-gold)=8.704 content(missed golds)=8.815 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.998 golds_with_content=1.000 std(w*c)/std(s_ID)=0.358 w=1.074 refreshes=13
+|||I9_MARGIN stats@4100: pairsA/batch=0.0 pairsB/batch=1707.9 violated=0.022 mean_loss=0.0420 gold_in_beam=0.696
+Train Epoch: 5 [480/907 (53%)] Loss: 2.590105 | TIME: 1.04 h
+Train Epoch: 5 [500/907 (55%)] Loss: 2.350906 | TIME: 1.05 h
+Train Epoch: 5 [520/907 (57%)] Loss: 2.373574 | TIME: 1.05 h
+Train Epoch: 5 [540/907 (60%)] Loss: 2.342555 | TIME: 1.06 h
+Train Epoch: 5 [560/907 (62%)] Loss: 2.748536 | TIME: 1.06 h
+|||I9_NEG_INBATCH stats@4200: pairsN/batch=1732.2 violatedN=0.024 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@4200: aux_loss=0.0878 content(gold beams)=8.686 content(non-gold)=8.631 content(missed golds)=8.773 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.997 golds_with_content=1.000 std(w*c)/std(s_ID)=0.385 w=1.074 refreshes=13
+|||I9_MARGIN stats@4200: pairsA/batch=0.0 pairsB/batch=1732.2 violated=0.024 mean_loss=0.0456 gold_in_beam=0.687
+Train Epoch: 5 [580/907 (64%)] Loss: 2.705765 | TIME: 1.07 h
+Train Epoch: 5 [600/907 (66%)] Loss: 2.453656 | TIME: 1.07 h
+Train Epoch: 5 [620/907 (68%)] Loss: 2.479883 | TIME: 1.08 h
+Train Epoch: 5 [640/907 (71%)] Loss: 2.806082 | TIME: 1.08 h
+Train Epoch: 5 [660/907 (73%)] Loss: 2.571868 | TIME: 1.09 h
+|||I9_NEG_INBATCH stats@4300: pairsN/batch=1727.4 violatedN=0.020 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@4300: aux_loss=0.0848 content(gold beams)=8.698 content(non-gold)=8.630 content(missed golds)=8.750 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.997 golds_with_content=1.000 std(w*c)/std(s_ID)=0.366 w=1.074 refreshes=13
+|||I9_MARGIN stats@4300: pairsA/batch=0.0 pairsB/batch=1727.4 violated=0.020 mean_loss=0.0392 gold_in_beam=0.700
+Train Epoch: 5 [680/907 (75%)] Loss: 2.596330 | TIME: 1.09 h
+Train Epoch: 5 [700/907 (77%)] Loss: 2.322540 | TIME: 1.10 h
+Train Epoch: 5 [720/907 (79%)] Loss: 2.330146 | TIME: 1.10 h
+Train Epoch: 5 [740/907 (82%)] Loss: 2.506365 | TIME: 1.11 h
+Train Epoch: 5 [760/907 (84%)] Loss: 2.242051 | TIME: 1.11 h
+|||I9_NEG_INBATCH stats@4400: pairsN/batch=1766.7 violatedN=0.023 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@4400: aux_loss=0.0871 content(gold beams)=8.652 content(non-gold)=8.608 content(missed golds)=8.698 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.996 golds_with_content=1.000 std(w*c)/std(s_ID)=0.362 w=1.073 refreshes=13
+|||I9_MARGIN stats@4400: pairsA/batch=0.0 pairsB/batch=1766.7 violated=0.023 mean_loss=0.0444 gold_in_beam=0.700
+Train Epoch: 5 [780/907 (86%)] Loss: 2.310835 | TIME: 1.12 h
+Train Epoch: 5 [800/907 (88%)] Loss: 2.502952 | TIME: 1.12 h
+Train Epoch: 5 [820/907 (90%)] Loss: 2.372408 | TIME: 1.13 h
+Train Epoch: 5 [840/907 (93%)] Loss: 2.450898 | TIME: 1.13 h
+Train Epoch: 5 [860/907 (95%)] Loss: 2.188780 | TIME: 1.14 h
+|||I9_NEG_INBATCH stats@4500: pairsN/batch=1749.9 violatedN=0.023 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@4500: aux_loss=0.0856 content(gold beams)=8.700 content(non-gold)=8.640 content(missed golds)=8.737 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.996 golds_with_content=1.000 std(w*c)/std(s_ID)=0.379 w=1.073 refreshes=13
+|||I9_MARGIN stats@4500: pairsA/batch=0.0 pairsB/batch=1749.9 violated=0.023 mean_loss=0.0438 gold_in_beam=0.711
+Train Epoch: 5 [880/907 (97%)] Loss: 2.305005 | TIME: 1.14 h
+Train Epoch: 5 [900/907 (99%)] Loss: 2.632656 | TIME: 1.15 h
+|||train result:{'recall_at_1': 0.07131481658844047, 'recall_at_5': 0.2242982710537319, 'recall_at_10': 0.34205591603240937, 'recall_at_20': 0.5047532645557987, 'recall_at_30': 0.6318112099799374, 'MRR_mls': np.float64(0.2459951177709728)}
+|||train epoch 5 TIME: 1.15 h
+|||MEM: 7.6%
+
+DEV EPOCH 5
+|||I9_CONTENT eval: reorder active (w = 1.073, refreshes = 15); first batch: positions moved = 0.85, candidates with content = 0.994, std(w*c)/std(s_ID) = 0.641, distinct content levels/query = 29.9
+|||dev result:{'recall_at_1': 0.02484126984126984, 'recall_at_5': 0.11184126984126984, 'recall_at_10': 0.19061904761904758, 'recall_at_20': 0.297904761904762, 'recall_at_30': 0.42890476190476184, 'MRR_mls': np.float64(0.12582811026970128)}
+|||dev epoch 5 TIME: 1.15 h
+
+TEST EPOCH 5
+|||test result:{'recall_at_1': 0.05895691609977323, 'recall_at_5': 0.20774754346182905, 'recall_at_10': 0.3289493575207862, 'recall_at_20': 0.4992819349962207, 'recall_at_30': 0.5989417989417986, 'MRR_mls': np.float64(0.20937101762483962)}
+|||test epoch 5 TIME: 1.15 h
+    epoch          : 5
+
+TRAIN EPOCH 6
+train:
+|||I9_CONTENT eval summary: batches = 20, positions moved = 0.813, candidates with content = 0.995, std(w*c)/std(s_ID) = 0.435, distinct content levels/query = 29.9
+Train Epoch: 6 [0/907 (0%)] Loss: 2.270962 | TIME: 1.15 h
+Train Epoch: 6 [20/907 (2%)] Loss: 2.512408 | TIME: 1.16 h
+Train Epoch: 6 [40/907 (4%)] Loss: 2.402533 | TIME: 1.16 h
+Train Epoch: 6 [60/907 (7%)] Loss: 2.401180 | TIME: 1.17 h
+|||I9_NEG_INBATCH stats@4600: pairsN/batch=1718.1 violatedN=0.021 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@4600: aux_loss=0.0811 content(gold beams)=8.747 content(non-gold)=8.691 content(missed golds)=8.797 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.997 golds_with_content=1.000 std(w*c)/std(s_ID)=0.390 w=1.073 refreshes=15
+|||I9_MARGIN stats@4600: pairsA/batch=0.0 pairsB/batch=1718.1 violated=0.021 mean_loss=0.0408 gold_in_beam=0.715
+Train Epoch: 6 [80/907 (9%)] Loss: 2.247862 | TIME: 1.17 h
+Train Epoch: 6 [100/907 (11%)] Loss: 2.161903 | TIME: 1.18 h
+Train Epoch: 6 [120/907 (13%)] Loss: 2.268642 | TIME: 1.18 h
+Train Epoch: 6 [140/907 (15%)] Loss: 2.685532 | TIME: 1.19 h
+Train Epoch: 6 [160/907 (18%)] Loss: 2.341943 | TIME: 1.19 h
+|||I9_NEG_INBATCH stats@4700: pairsN/batch=1731.0 violatedN=0.021 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@4700: aux_loss=0.0794 content(gold beams)=8.747 content(non-gold)=8.690 content(missed golds)=8.758 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.997 golds_with_content=1.000 std(w*c)/std(s_ID)=0.356 w=1.072 refreshes=15
+|||I9_MARGIN stats@4700: pairsA/batch=0.0 pairsB/batch=1731.0 violated=0.021 mean_loss=0.0414 gold_in_beam=0.719
+Train Epoch: 6 [180/907 (20%)] Loss: 2.448357 | TIME: 1.20 h
+Train Epoch: 6 [200/907 (22%)] Loss: 2.478133 | TIME: 1.20 h
+Train Epoch: 6 [220/907 (24%)] Loss: 2.384795 | TIME: 1.21 h
+Train Epoch: 6 [240/907 (26%)] Loss: 2.441854 | TIME: 1.21 h
+Train Epoch: 6 [260/907 (29%)] Loss: 2.275228 | TIME: 1.22 h
+|||I9_NEG_INBATCH stats@4800: pairsN/batch=1736.4 violatedN=0.021 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@4800: aux_loss=0.0835 content(gold beams)=8.733 content(non-gold)=8.676 content(missed golds)=8.773 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.997 golds_with_content=1.000 std(w*c)/std(s_ID)=0.367 w=1.072 refreshes=15
+|||I9_MARGIN stats@4800: pairsA/batch=0.0 pairsB/batch=1736.4 violated=0.021 mean_loss=0.0392 gold_in_beam=0.714
+Train Epoch: 6 [280/907 (31%)] Loss: 2.506228 | TIME: 1.22 h
+Train Epoch: 6 [300/907 (33%)] Loss: 2.227092 | TIME: 1.23 h
+Train Epoch: 6 [320/907 (35%)] Loss: 2.522546 | TIME: 1.23 h
+Train Epoch: 6 [340/907 (37%)] Loss: 2.402546 | TIME: 1.24 h
+Train Epoch: 6 [360/907 (40%)] Loss: 2.176265 | TIME: 1.24 h
+|||I9_NEG_INBATCH stats@4900: pairsN/batch=1717.8 violatedN=0.021 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@4900: aux_loss=0.0808 content(gold beams)=8.699 content(non-gold)=8.653 content(missed golds)=8.787 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.997 golds_with_content=1.000 std(w*c)/std(s_ID)=0.368 w=1.072 refreshes=15
+|||I9_MARGIN stats@4900: pairsA/batch=0.0 pairsB/batch=1717.8 violated=0.021 mean_loss=0.0409 gold_in_beam=0.728
+Train Epoch: 6 [380/907 (42%)] Loss: 2.360862 | TIME: 1.25 h
+Train Epoch: 6 [400/907 (44%)] Loss: 2.273504 | TIME: 1.25 h
+Train Epoch: 6 [420/907 (46%)] Loss: 2.265188 | TIME: 1.26 h
+Train Epoch: 6 [440/907 (49%)] Loss: 2.724084 | TIME: 1.26 h
+Train Epoch: 6 [460/907 (51%)] Loss: 2.245666 | TIME: 1.27 h
+|||I9_NEG_INBATCH stats@5000: pairsN/batch=1739.7 violatedN=0.022 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@5000: aux_loss=0.0816 content(gold beams)=8.697 content(non-gold)=8.635 content(missed golds)=8.736 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.997 golds_with_content=1.000 std(w*c)/std(s_ID)=0.361 w=1.071 refreshes=15
+|||I9_MARGIN stats@5000: pairsA/batch=0.0 pairsB/batch=1739.7 violated=0.022 mean_loss=0.0410 gold_in_beam=0.727
+Train Epoch: 6 [480/907 (53%)] Loss: 2.124419 | TIME: 1.27 h
+Train Epoch: 6 [500/907 (55%)] Loss: 2.179395 | TIME: 1.28 h
+Train Epoch: 6 [520/907 (57%)] Loss: 2.276546 | TIME: 1.28 h
+Train Epoch: 6 [540/907 (60%)] Loss: 2.259024 | TIME: 1.29 h
+Train Epoch: 6 [560/907 (62%)] Loss: 2.334101 | TIME: 1.29 h
+|||I9_NEG_INBATCH stats@5100: pairsN/batch=1769.1 violatedN=0.021 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@5100: aux_loss=0.0752 content(gold beams)=8.751 content(non-gold)=8.707 content(missed golds)=8.805 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.996 golds_with_content=1.000 std(w*c)/std(s_ID)=0.380 w=1.071 refreshes=16
+|||I9_MARGIN stats@5100: pairsA/batch=0.0 pairsB/batch=1769.1 violated=0.021 mean_loss=0.0396 gold_in_beam=0.708
+Train Epoch: 6 [580/907 (64%)] Loss: 2.538167 | TIME: 1.30 h
+Train Epoch: 6 [600/907 (66%)] Loss: 2.423818 | TIME: 1.30 h
+Train Epoch: 6 [620/907 (68%)] Loss: 2.286370 | TIME: 1.31 h
+Train Epoch: 6 [640/907 (71%)] Loss: 2.032925 | TIME: 1.31 h
+Train Epoch: 6 [660/907 (73%)] Loss: 2.424507 | TIME: 1.32 h
+|||I9_NEG_INBATCH stats@5200: pairsN/batch=1692.3 violatedN=0.021 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@5200: aux_loss=0.0754 content(gold beams)=8.680 content(non-gold)=8.609 content(missed golds)=8.712 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.996 golds_with_content=1.000 std(w*c)/std(s_ID)=0.377 w=1.071 refreshes=16
+|||I9_MARGIN stats@5200: pairsA/batch=0.0 pairsB/batch=1692.3 violated=0.021 mean_loss=0.0404 gold_in_beam=0.729
+Train Epoch: 6 [680/907 (75%)] Loss: 2.151136 | TIME: 1.32 h
+Train Epoch: 6 [700/907 (77%)] Loss: 2.554523 | TIME: 1.33 h
+Train Epoch: 6 [720/907 (79%)] Loss: 2.410996 | TIME: 1.33 h
+Train Epoch: 6 [740/907 (82%)] Loss: 2.186020 | TIME: 1.34 h
+Train Epoch: 6 [760/907 (84%)] Loss: 2.318327 | TIME: 1.34 h
+|||I9_NEG_INBATCH stats@5300: pairsN/batch=1788.6 violatedN=0.022 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@5300: aux_loss=0.0759 content(gold beams)=8.645 content(non-gold)=8.591 content(missed golds)=8.690 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.997 golds_with_content=1.000 std(w*c)/std(s_ID)=0.371 w=1.070 refreshes=16
+|||I9_MARGIN stats@5300: pairsA/batch=0.0 pairsB/batch=1788.6 violated=0.022 mean_loss=0.0410 gold_in_beam=0.732
+Train Epoch: 6 [780/907 (86%)] Loss: 2.343322 | TIME: 1.35 h
+Train Epoch: 6 [800/907 (88%)] Loss: 2.268368 | TIME: 1.35 h
+Train Epoch: 6 [820/907 (90%)] Loss: 2.274580 | TIME: 1.36 h
+Train Epoch: 6 [840/907 (93%)] Loss: 2.192549 | TIME: 1.36 h
+Train Epoch: 6 [860/907 (95%)] Loss: 2.139031 | TIME: 1.36 h
+|||I9_NEG_INBATCH stats@5400: pairsN/batch=1737.6 violatedN=0.021 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@5400: aux_loss=0.0755 content(gold beams)=8.663 content(non-gold)=8.610 content(missed golds)=8.724 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.994 golds_with_content=1.000 std(w*c)/std(s_ID)=0.361 w=1.070 refreshes=16
+|||I9_MARGIN stats@5400: pairsA/batch=0.0 pairsB/batch=1737.6 violated=0.021 mean_loss=0.0411 gold_in_beam=0.732
+Train Epoch: 6 [880/907 (97%)] Loss: 2.424570 | TIME: 1.37 h
+Train Epoch: 6 [900/907 (99%)] Loss: 2.397744 | TIME: 1.37 h
+|||train result:{'recall_at_1': 0.08771471347286398, 'recall_at_5': 0.25282447218659143, 'recall_at_10': 0.37144673699569974, 'recall_at_20': 0.5383434469742998, 'recall_at_30': 0.6542559740747103, 'MRR_mls': np.float64(0.27457602118023194)}
+|||train epoch 6 TIME: 1.38 h
+|||MEM: 7.6%
+
+DEV EPOCH 6
+|||I9_CONTENT eval: reorder active (w = 1.070, refreshes = 17); first batch: positions moved = 0.86, candidates with content = 0.996, std(w*c)/std(s_ID) = 0.694, distinct content levels/query = 29.9
+|||dev result:{'recall_at_1': 0.04173015873015873, 'recall_at_5': 0.1273968253968254, 'recall_at_10': 0.19723809523809518, 'recall_at_20': 0.3179047619047619, 'recall_at_30': 0.43223809523809525, 'MRR_mls': np.float64(0.15288907002490257)}
+|||dev epoch 6 TIME: 1.38 h
+
+TEST EPOCH 6
+|||test result:{'recall_at_1': 0.0629251700680272, 'recall_at_5': 0.21118669690098257, 'recall_at_10': 0.33896447467876045, 'recall_at_20': 0.4807634164777024, 'recall_at_30': 0.5890778533635678, 'MRR_mls': np.float64(0.22070174077524315)}
+|||test epoch 6 TIME: 1.38 h
+    epoch          : 6
+
+TRAIN EPOCH 7
+train:
+|||I9_CONTENT eval summary: batches = 20, positions moved = 0.814, candidates with content = 0.993, std(w*c)/std(s_ID) = 0.495, distinct content levels/query = 29.8
+Train Epoch: 7 [0/907 (0%)] Loss: 2.397647 | TIME: 1.38 h
+Train Epoch: 7 [20/907 (2%)] Loss: 2.265962 | TIME: 1.39 h
+Train Epoch: 7 [40/907 (4%)] Loss: 2.637572 | TIME: 1.39 h
+|||I9_NEG_INBATCH stats@5500: pairsN/batch=1727.7 violatedN=0.020 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@5500: aux_loss=0.0716 content(gold beams)=8.690 content(non-gold)=8.636 content(missed golds)=8.757 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.995 golds_with_content=1.000 std(w*c)/std(s_ID)=0.365 w=1.069 refreshes=17
+|||I9_MARGIN stats@5500: pairsA/batch=0.0 pairsB/batch=1727.7 violated=0.020 mean_loss=0.0373 gold_in_beam=0.749
+Train Epoch: 7 [60/907 (7%)] Loss: 2.265794 | TIME: 1.40 h
+Train Epoch: 7 [80/907 (9%)] Loss: 2.395875 | TIME: 1.40 h
+Train Epoch: 7 [100/907 (11%)] Loss: 2.028445 | TIME: 1.41 h
+Train Epoch: 7 [120/907 (13%)] Loss: 2.119573 | TIME: 1.41 h
+Train Epoch: 7 [140/907 (15%)] Loss: 2.377740 | TIME: 1.42 h
+|||I9_NEG_INBATCH stats@5600: pairsN/batch=1740.0 violatedN=0.021 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@5600: aux_loss=0.0720 content(gold beams)=8.679 content(non-gold)=8.622 content(missed golds)=8.729 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.995 golds_with_content=1.000 std(w*c)/std(s_ID)=0.378 w=1.069 refreshes=18
+|||I9_MARGIN stats@5600: pairsA/batch=0.0 pairsB/batch=1740.0 violated=0.021 mean_loss=0.0411 gold_in_beam=0.740
+Train Epoch: 7 [160/907 (18%)] Loss: 2.224302 | TIME: 1.42 h
+Train Epoch: 7 [180/907 (20%)] Loss: 2.208262 | TIME: 1.43 h
+Train Epoch: 7 [200/907 (22%)] Loss: 2.004262 | TIME: 1.43 h
+Train Epoch: 7 [220/907 (24%)] Loss: 2.184681 | TIME: 1.44 h
+Train Epoch: 7 [240/907 (26%)] Loss: 2.289075 | TIME: 1.44 h
+|||I9_NEG_INBATCH stats@5700: pairsN/batch=1753.5 violatedN=0.020 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@5700: aux_loss=0.0746 content(gold beams)=8.627 content(non-gold)=8.574 content(missed golds)=8.686 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.994 golds_with_content=1.000 std(w*c)/std(s_ID)=0.383 w=1.069 refreshes=18
+|||I9_MARGIN stats@5700: pairsA/batch=0.0 pairsB/batch=1753.5 violated=0.020 mean_loss=0.0368 gold_in_beam=0.741
+Train Epoch: 7 [260/907 (29%)] Loss: 1.959961 | TIME: 1.45 h
+Train Epoch: 7 [280/907 (31%)] Loss: 2.487494 | TIME: 1.45 h
+Train Epoch: 7 [300/907 (33%)] Loss: 2.105316 | TIME: 1.46 h
+Train Epoch: 7 [320/907 (35%)] Loss: 2.216778 | TIME: 1.46 h
+Train Epoch: 7 [340/907 (37%)] Loss: 1.945320 | TIME: 1.47 h
+|||I9_NEG_INBATCH stats@5800: pairsN/batch=1708.2 violatedN=0.019 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@5800: aux_loss=0.0733 content(gold beams)=8.639 content(non-gold)=8.565 content(missed golds)=8.707 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.996 golds_with_content=1.000 std(w*c)/std(s_ID)=0.394 w=1.068 refreshes=18
+|||I9_MARGIN stats@5800: pairsA/batch=0.0 pairsB/batch=1708.2 violated=0.019 mean_loss=0.0360 gold_in_beam=0.765
+Train Epoch: 7 [360/907 (40%)] Loss: 2.196991 | TIME: 1.47 h
+Train Epoch: 7 [380/907 (42%)] Loss: 2.672578 | TIME: 1.48 h
+Train Epoch: 7 [400/907 (44%)] Loss: 2.503077 | TIME: 1.48 h
+Train Epoch: 7 [420/907 (46%)] Loss: 1.914299 | TIME: 1.49 h
+Train Epoch: 7 [440/907 (49%)] Loss: 2.367342 | TIME: 1.49 h
+|||I9_NEG_INBATCH stats@5900: pairsN/batch=1746.3 violatedN=0.021 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@5900: aux_loss=0.0762 content(gold beams)=8.566 content(non-gold)=8.504 content(missed golds)=8.626 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.996 golds_with_content=1.000 std(w*c)/std(s_ID)=0.370 w=1.068 refreshes=18
+|||I9_MARGIN stats@5900: pairsA/batch=0.0 pairsB/batch=1746.3 violated=0.021 mean_loss=0.0382 gold_in_beam=0.751
+Train Epoch: 7 [460/907 (51%)] Loss: 2.172040 | TIME: 1.50 h
+Train Epoch: 7 [480/907 (53%)] Loss: 2.395302 | TIME: 1.50 h
+Train Epoch: 7 [500/907 (55%)] Loss: 3.692970 | TIME: 1.50 h
+Train Epoch: 7 [520/907 (57%)] Loss: 2.491435 | TIME: 1.51 h
+Train Epoch: 7 [540/907 (60%)] Loss: 2.365766 | TIME: 1.51 h
+|||I9_NEG_INBATCH stats@6000: pairsN/batch=1758.9 violatedN=0.025 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@6000: aux_loss=0.1005 content(gold beams)=7.676 content(non-gold)=7.611 content(missed golds)=7.696 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.997 golds_with_content=1.000 std(w*c)/std(s_ID)=0.462 w=1.070 refreshes=18
+|||I9_MARGIN stats@6000: pairsA/batch=0.0 pairsB/batch=1758.9 violated=0.025 mean_loss=0.0935 gold_in_beam=0.738
+Train Epoch: 7 [560/907 (62%)] Loss: 2.319419 | TIME: 1.52 h
+Train Epoch: 7 [580/907 (64%)] Loss: 2.401376 | TIME: 1.53 h
+Train Epoch: 7 [600/907 (66%)] Loss: 2.576998 | TIME: 1.53 h
+Train Epoch: 7 [620/907 (68%)] Loss: 2.328051 | TIME: 1.54 h
+Train Epoch: 7 [640/907 (71%)] Loss: 2.122533 | TIME: 1.54 h
+|||I9_NEG_INBATCH stats@6100: pairsN/batch=1726.8 violatedN=0.022 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@6100: aux_loss=0.0803 content(gold beams)=8.685 content(non-gold)=8.620 content(missed golds)=8.703 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.997 golds_with_content=1.000 std(w*c)/std(s_ID)=0.322 w=1.070 refreshes=19
+|||I9_MARGIN stats@6100: pairsA/batch=0.0 pairsB/batch=1726.8 violated=0.022 mean_loss=0.0453 gold_in_beam=0.732
+Train Epoch: 7 [660/907 (73%)] Loss: 2.353721 | TIME: 1.54 h
+Train Epoch: 7 [680/907 (75%)] Loss: 2.647588 | TIME: 1.55 h
+Train Epoch: 7 [700/907 (77%)] Loss: 2.056285 | TIME: 1.55 h
+Train Epoch: 7 [720/907 (79%)] Loss: 2.139389 | TIME: 1.56 h
+Train Epoch: 7 [740/907 (82%)] Loss: 2.149573 | TIME: 1.56 h
+|||I9_NEG_INBATCH stats@6200: pairsN/batch=1757.4 violatedN=0.020 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@6200: aux_loss=0.0766 content(gold beams)=8.593 content(non-gold)=8.531 content(missed golds)=8.648 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.997 golds_with_content=1.000 std(w*c)/std(s_ID)=0.339 w=1.069 refreshes=19
+|||I9_MARGIN stats@6200: pairsA/batch=0.0 pairsB/batch=1757.4 violated=0.020 mean_loss=0.0379 gold_in_beam=0.744
+Train Epoch: 7 [760/907 (84%)] Loss: 2.095364 | TIME: 1.57 h
+Train Epoch: 7 [780/907 (86%)] Loss: 1.979182 | TIME: 1.57 h
+Train Epoch: 7 [800/907 (88%)] Loss: 2.608264 | TIME: 1.58 h
+Train Epoch: 7 [820/907 (90%)] Loss: 2.301132 | TIME: 1.58 h
+Train Epoch: 7 [840/907 (93%)] Loss: 2.072395 | TIME: 1.59 h
+|||I9_NEG_INBATCH stats@6300: pairsN/batch=1758.3 violatedN=0.021 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@6300: aux_loss=0.0780 content(gold beams)=8.510 content(non-gold)=8.461 content(missed golds)=8.546 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.997 golds_with_content=1.000 std(w*c)/std(s_ID)=0.316 w=1.069 refreshes=19
+|||I9_MARGIN stats@6300: pairsA/batch=0.0 pairsB/batch=1758.3 violated=0.021 mean_loss=0.0391 gold_in_beam=0.755
+Train Epoch: 7 [860/907 (95%)] Loss: 2.499491 | TIME: 1.59 h
+Train Epoch: 7 [880/907 (97%)] Loss: 2.386135 | TIME: 1.60 h
+Train Epoch: 7 [900/907 (99%)] Loss: 2.322197 | TIME: 1.60 h
+|||train result:{'recall_at_1': 0.10404242796206413, 'recall_at_5': 0.2838553012376146, 'recall_at_10': 0.406579025886003, 'recall_at_20': 0.561521641490976, 'recall_at_30': 0.6745299330057082, 'MRR_mls': np.float64(0.29973739058361853)}
+|||train epoch 7 TIME: 1.61 h
+|||MEM: 7.6%
+
+DEV EPOCH 7
+|||I9_CONTENT eval: reorder active (w = 1.069, refreshes = 20); first batch: positions moved = 0.86, candidates with content = 0.990, std(w*c)/std(s_ID) = 0.548, distinct content levels/query = 29.8
+|||dev result:{'recall_at_1': 0.025063492063492062, 'recall_at_5': 0.11150793650793651, 'recall_at_10': 0.1911269841269841, 'recall_at_20': 0.2869047619047619, 'recall_at_30': 0.41901587301587295, 'MRR_mls': np.float64(0.13284063489639675)}
+|||dev epoch 7 TIME: 1.61 h
+
+TEST EPOCH 7
+|||test result:{'recall_at_1': 0.05215419501133786, 'recall_at_5': 0.19474678760393038, 'recall_at_10': 0.3552532123960697, 'recall_at_20': 0.5112244897959183, 'recall_at_30': 0.6134542705971279, 'MRR_mls': np.float64(0.21437520574471539)}
+|||test epoch 7 TIME: 1.61 h
+    epoch          : 7
+
+TRAIN EPOCH 8
+train:
+|||I9_CONTENT eval summary: batches = 20, positions moved = 0.812, candidates with content = 0.992, std(w*c)/std(s_ID) = 0.448, distinct content levels/query = 29.8
+Train Epoch: 8 [0/907 (0%)] Loss: 2.073524 | TIME: 1.61 h
+Train Epoch: 8 [20/907 (2%)] Loss: 2.094285 | TIME: 1.62 h
+Train Epoch: 8 [40/907 (4%)] Loss: 2.383692 | TIME: 1.62 h
+|||I9_NEG_INBATCH stats@6400: pairsN/batch=1732.5 violatedN=0.020 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@6400: aux_loss=0.0739 content(gold beams)=8.597 content(non-gold)=8.532 content(missed golds)=8.623 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.996 golds_with_content=1.000 std(w*c)/std(s_ID)=0.333 w=1.069 refreshes=20
+|||I9_MARGIN stats@6400: pairsA/batch=0.0 pairsB/batch=1732.5 violated=0.020 mean_loss=0.0421 gold_in_beam=0.754
+Train Epoch: 8 [60/907 (7%)] Loss: 2.636872 | TIME: 1.63 h
+Train Epoch: 8 [80/907 (9%)] Loss: 2.103587 | TIME: 1.63 h
+Train Epoch: 8 [100/907 (11%)] Loss: 2.514130 | TIME: 1.64 h
+Train Epoch: 8 [120/907 (13%)] Loss: 2.321784 | TIME: 1.64 h
+Train Epoch: 8 [140/907 (15%)] Loss: 2.167979 | TIME: 1.65 h
+|||I9_NEG_INBATCH stats@6500: pairsN/batch=1730.4 violatedN=0.021 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@6500: aux_loss=0.0747 content(gold beams)=8.663 content(non-gold)=8.601 content(missed golds)=8.763 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.995 golds_with_content=1.000 std(w*c)/std(s_ID)=0.339 w=1.068 refreshes=20
+|||I9_MARGIN stats@6500: pairsA/batch=0.0 pairsB/batch=1730.4 violated=0.021 mean_loss=0.0395 gold_in_beam=0.758
+Train Epoch: 8 [160/907 (18%)] Loss: 2.013437 | TIME: 1.65 h
+Train Epoch: 8 [180/907 (20%)] Loss: 1.920028 | TIME: 1.66 h
+Train Epoch: 8 [200/907 (22%)] Loss: 2.400172 | TIME: 1.66 h
+Train Epoch: 8 [220/907 (24%)] Loss: 2.182997 | TIME: 1.67 h
+Train Epoch: 8 [240/907 (26%)] Loss: 2.199116 | TIME: 1.67 h
+|||I9_NEG_INBATCH stats@6600: pairsN/batch=1725.9 violatedN=0.021 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@6600: aux_loss=0.0706 content(gold beams)=8.723 content(non-gold)=8.653 content(missed golds)=8.760 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.994 golds_with_content=1.000 std(w*c)/std(s_ID)=0.334 w=1.068 refreshes=21
+|||I9_MARGIN stats@6600: pairsA/batch=0.0 pairsB/batch=1725.9 violated=0.021 mean_loss=0.0376 gold_in_beam=0.774
+Train Epoch: 8 [260/907 (29%)] Loss: 1.888857 | TIME: 1.68 h
+Train Epoch: 8 [280/907 (31%)] Loss: 1.689459 | TIME: 1.68 h
+Train Epoch: 8 [300/907 (33%)] Loss: 1.765558 | TIME: 1.69 h
+Train Epoch: 8 [320/907 (35%)] Loss: 1.915698 | TIME: 1.69 h
+Train Epoch: 8 [340/907 (37%)] Loss: 1.984829 | TIME: 1.70 h
+|||I9_NEG_INBATCH stats@6700: pairsN/batch=1735.2 violatedN=0.020 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@6700: aux_loss=0.0703 content(gold beams)=8.659 content(non-gold)=8.600 content(missed golds)=8.740 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.993 golds_with_content=1.000 std(w*c)/std(s_ID)=0.342 w=1.067 refreshes=21
+|||I9_MARGIN stats@6700: pairsA/batch=0.0 pairsB/batch=1735.2 violated=0.020 mean_loss=0.0375 gold_in_beam=0.772
+Train Epoch: 8 [360/907 (40%)] Loss: 1.952776 | TIME: 1.70 h
+Train Epoch: 8 [380/907 (42%)] Loss: 1.887362 | TIME: 1.71 h
+Train Epoch: 8 [400/907 (44%)] Loss: 1.953224 | TIME: 1.71 h
+Train Epoch: 8 [420/907 (46%)] Loss: 2.449905 | TIME: 1.71 h
+Train Epoch: 8 [440/907 (49%)] Loss: 1.977938 | TIME: 1.72 h
+|||I9_NEG_INBATCH stats@6800: pairsN/batch=1784.1 violatedN=0.020 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@6800: aux_loss=0.0724 content(gold beams)=8.666 content(non-gold)=8.609 content(missed golds)=8.699 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.994 golds_with_content=1.000 std(w*c)/std(s_ID)=0.349 w=1.067 refreshes=21
+|||I9_MARGIN stats@6800: pairsA/batch=0.0 pairsB/batch=1784.1 violated=0.020 mean_loss=0.0383 gold_in_beam=0.760
+Train Epoch: 8 [460/907 (51%)] Loss: 1.719216 | TIME: 1.72 h
+Train Epoch: 8 [480/907 (53%)] Loss: 1.950373 | TIME: 1.73 h
+Train Epoch: 8 [500/907 (55%)] Loss: 1.947399 | TIME: 1.73 h
+Train Epoch: 8 [520/907 (57%)] Loss: 1.883031 | TIME: 1.74 h
+Train Epoch: 8 [540/907 (60%)] Loss: 1.979595 | TIME: 1.74 h
+|||I9_NEG_INBATCH stats@6900: pairsN/batch=1719.6 violatedN=0.019 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@6900: aux_loss=0.0696 content(gold beams)=8.607 content(non-gold)=8.531 content(missed golds)=8.651 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.994 golds_with_content=1.000 std(w*c)/std(s_ID)=0.373 w=1.066 refreshes=21
+|||I9_MARGIN stats@6900: pairsA/batch=0.0 pairsB/batch=1719.6 violated=0.019 mean_loss=0.0345 gold_in_beam=0.783
+Train Epoch: 8 [560/907 (62%)] Loss: 2.546157 | TIME: 1.75 h
+Train Epoch: 8 [580/907 (64%)] Loss: 1.982290 | TIME: 1.75 h
+Train Epoch: 8 [600/907 (66%)] Loss: 2.033493 | TIME: 1.76 h
+Train Epoch: 8 [620/907 (68%)] Loss: 1.869389 | TIME: 1.76 h
+Train Epoch: 8 [640/907 (71%)] Loss: 1.807671 | TIME: 1.77 h
+|||I9_NEG_INBATCH stats@7000: pairsN/batch=1721.7 violatedN=0.020 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@7000: aux_loss=0.0723 content(gold beams)=8.613 content(non-gold)=8.545 content(missed golds)=8.696 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.995 golds_with_content=1.000 std(w*c)/std(s_ID)=0.358 w=1.066 refreshes=21
+|||I9_MARGIN stats@7000: pairsA/batch=0.0 pairsB/batch=1721.7 violated=0.020 mean_loss=0.0356 gold_in_beam=0.779
+Train Epoch: 8 [660/907 (73%)] Loss: 2.089811 | TIME: 1.77 h
+Train Epoch: 8 [680/907 (75%)] Loss: 2.135933 | TIME: 1.78 h
+Train Epoch: 8 [700/907 (77%)] Loss: 1.858084 | TIME: 1.78 h
+Train Epoch: 8 [720/907 (79%)] Loss: 2.087015 | TIME: 1.79 h
+Train Epoch: 8 [740/907 (82%)] Loss: 1.720356 | TIME: 1.79 h
+|||I9_NEG_INBATCH stats@7100: pairsN/batch=1736.4 violatedN=0.020 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@7100: aux_loss=0.0712 content(gold beams)=8.647 content(non-gold)=8.578 content(missed golds)=8.706 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.996 golds_with_content=1.000 std(w*c)/std(s_ID)=0.376 w=1.066 refreshes=22
+|||I9_MARGIN stats@7100: pairsA/batch=0.0 pairsB/batch=1736.4 violated=0.020 mean_loss=0.0386 gold_in_beam=0.793
+Train Epoch: 8 [760/907 (84%)] Loss: 1.697863 | TIME: 1.80 h
+Train Epoch: 8 [780/907 (86%)] Loss: 2.257053 | TIME: 1.80 h
+Train Epoch: 8 [800/907 (88%)] Loss: 2.060220 | TIME: 1.81 h
+Train Epoch: 8 [820/907 (90%)] Loss: 1.985504 | TIME: 1.81 h
+Train Epoch: 8 [840/907 (93%)] Loss: 2.084012 | TIME: 1.82 h
+|||I9_NEG_INBATCH stats@7200: pairsN/batch=1734.9 violatedN=0.019 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@7200: aux_loss=0.0714 content(gold beams)=8.648 content(non-gold)=8.588 content(missed golds)=8.718 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.996 golds_with_content=1.000 std(w*c)/std(s_ID)=0.375 w=1.065 refreshes=22
+|||I9_MARGIN stats@7200: pairsA/batch=0.0 pairsB/batch=1734.9 violated=0.019 mean_loss=0.0353 gold_in_beam=0.790
+Train Epoch: 8 [860/907 (95%)] Loss: 2.114095 | TIME: 1.82 h
+Train Epoch: 8 [880/907 (97%)] Loss: 2.017054 | TIME: 1.83 h
+Train Epoch: 8 [900/907 (99%)] Loss: 2.624466 | TIME: 1.83 h
+|||train result:{'recall_at_1': 0.13073254675880563, 'recall_at_5': 0.3247593199106009, 'recall_at_10': 0.44622981187871597, 'recall_at_20': 0.5973743992508281, 'recall_at_30': 0.7005332635751695, 'MRR_mls': np.float64(0.3364149516061592)}
+|||train epoch 8 TIME: 1.84 h
+|||MEM: 7.6%
+
+DEV EPOCH 8
+|||I9_CONTENT eval: reorder active (w = 1.065, refreshes = 23); first batch: positions moved = 0.87, candidates with content = 0.992, std(w*c)/std(s_ID) = 0.566, distinct content levels/query = 29.8
+|||dev result:{'recall_at_1': 0.035, 'recall_at_5': 0.10406349206349207, 'recall_at_10': 0.18084126984126983, 'recall_at_20': 0.3032857142857143, 'recall_at_30': 0.3991269841269841, 'MRR_mls': np.float64(0.1280189450198172)}
+|||dev epoch 8 TIME: 1.84 h
+
+TEST EPOCH 8
+|||test result:{'recall_at_1': 0.04444444444444444, 'recall_at_5': 0.21606198034769458, 'recall_at_10': 0.33461829176114877, 'recall_at_20': 0.47849584278155716, 'recall_at_30': 0.5877551020408165, 'MRR_mls': np.float64(0.19646723183155265)}
+|||test epoch 8 TIME: 1.84 h
+    epoch          : 8
+
+TRAIN EPOCH 9
+train:
+|||I9_CONTENT eval summary: batches = 20, positions moved = 0.821, candidates with content = 0.991, std(w*c)/std(s_ID) = 0.482, distinct content levels/query = 29.8
+Train Epoch: 9 [0/907 (0%)] Loss: 2.472868 | TIME: 1.84 h
+Train Epoch: 9 [20/907 (2%)] Loss: 2.089855 | TIME: 1.85 h
+Train Epoch: 9 [40/907 (4%)] Loss: 1.855012 | TIME: 1.85 h
+|||I9_NEG_INBATCH stats@7300: pairsN/batch=1802.7 violatedN=0.019 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@7300: aux_loss=0.0677 content(gold beams)=8.640 content(non-gold)=8.583 content(missed golds)=8.704 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.994 golds_with_content=1.000 std(w*c)/std(s_ID)=0.348 w=1.065 refreshes=23
+|||I9_MARGIN stats@7300: pairsA/batch=0.0 pairsB/batch=1802.7 violated=0.019 mean_loss=0.0343 gold_in_beam=0.781
+Train Epoch: 9 [60/907 (7%)] Loss: 2.460322 | TIME: 1.86 h
+Train Epoch: 9 [80/907 (9%)] Loss: 1.966615 | TIME: 1.86 h
+Train Epoch: 9 [100/907 (11%)] Loss: 1.749009 | TIME: 1.86 h
+Train Epoch: 9 [120/907 (13%)] Loss: 1.947043 | TIME: 1.87 h
+Train Epoch: 9 [140/907 (15%)] Loss: 2.315632 | TIME: 1.87 h
+|||I9_NEG_INBATCH stats@7400: pairsN/batch=1722.3 violatedN=0.019 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@7400: aux_loss=0.0705 content(gold beams)=8.594 content(non-gold)=8.525 content(missed golds)=8.641 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.995 golds_with_content=1.000 std(w*c)/std(s_ID)=0.367 w=1.065 refreshes=23
+|||I9_MARGIN stats@7400: pairsA/batch=0.0 pairsB/batch=1722.3 violated=0.019 mean_loss=0.0340 gold_in_beam=0.807
+Train Epoch: 9 [160/907 (18%)] Loss: 2.254762 | TIME: 1.88 h
+Train Epoch: 9 [180/907 (20%)] Loss: 2.130852 | TIME: 1.88 h
+Train Epoch: 9 [200/907 (22%)] Loss: 2.038839 | TIME: 1.89 h
+Train Epoch: 9 [220/907 (24%)] Loss: 1.718679 | TIME: 1.89 h
+Train Epoch: 9 [240/907 (26%)] Loss: 2.186951 | TIME: 1.90 h
+|||I9_NEG_INBATCH stats@7500: pairsN/batch=1729.5 violatedN=0.018 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@7500: aux_loss=0.0703 content(gold beams)=8.575 content(non-gold)=8.501 content(missed golds)=8.648 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.996 golds_with_content=1.000 std(w*c)/std(s_ID)=0.349 w=1.064 refreshes=23
+|||I9_MARGIN stats@7500: pairsA/batch=0.0 pairsB/batch=1729.5 violated=0.018 mean_loss=0.0321 gold_in_beam=0.797
+Train Epoch: 9 [260/907 (29%)] Loss: 1.740361 | TIME: 1.91 h
+Train Epoch: 9 [280/907 (31%)] Loss: 1.663718 | TIME: 1.91 h
+Train Epoch: 9 [300/907 (33%)] Loss: 1.914852 | TIME: 1.92 h
+Train Epoch: 9 [320/907 (35%)] Loss: 2.035879 | TIME: 1.92 h
+Train Epoch: 9 [340/907 (37%)] Loss: 1.824996 | TIME: 1.92 h
+|||I9_NEG_INBATCH stats@7600: pairsN/batch=1709.4 violatedN=0.018 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@7600: aux_loss=0.0651 content(gold beams)=8.576 content(non-gold)=8.511 content(missed golds)=8.652 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.995 golds_with_content=1.000 std(w*c)/std(s_ID)=0.367 w=1.064 refreshes=24
+|||I9_MARGIN stats@7600: pairsA/batch=0.0 pairsB/batch=1709.4 violated=0.018 mean_loss=0.0314 gold_in_beam=0.810
+Train Epoch: 9 [360/907 (40%)] Loss: 1.639279 | TIME: 1.93 h
+Train Epoch: 9 [380/907 (42%)] Loss: 2.155971 | TIME: 1.93 h
+Train Epoch: 9 [400/907 (44%)] Loss: 1.993708 | TIME: 1.94 h
+Train Epoch: 9 [420/907 (46%)] Loss: 1.507845 | TIME: 1.94 h
+Train Epoch: 9 [440/907 (49%)] Loss: 1.946951 | TIME: 1.95 h
+|||I9_NEG_INBATCH stats@7700: pairsN/batch=1735.2 violatedN=0.018 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@7700: aux_loss=0.0707 content(gold beams)=8.549 content(non-gold)=8.486 content(missed golds)=8.528 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.995 golds_with_content=1.000 std(w*c)/std(s_ID)=0.374 w=1.063 refreshes=24
+|||I9_MARGIN stats@7700: pairsA/batch=0.0 pairsB/batch=1735.2 violated=0.018 mean_loss=0.0333 gold_in_beam=0.812
+Train Epoch: 9 [460/907 (51%)] Loss: 1.981529 | TIME: 1.95 h
+Train Epoch: 9 [480/907 (53%)] Loss: 2.052663 | TIME: 1.96 h
+Train Epoch: 9 [500/907 (55%)] Loss: 1.490709 | TIME: 1.96 h
+Train Epoch: 9 [520/907 (57%)] Loss: 2.051728 | TIME: 1.97 h
+Train Epoch: 9 [540/907 (60%)] Loss: 1.647297 | TIME: 1.97 h
+|||I9_NEG_INBATCH stats@7800: pairsN/batch=1744.2 violatedN=0.018 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@7800: aux_loss=0.0655 content(gold beams)=8.589 content(non-gold)=8.518 content(missed golds)=8.657 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.996 golds_with_content=1.000 std(w*c)/std(s_ID)=0.370 w=1.063 refreshes=24
+|||I9_MARGIN stats@7800: pairsA/batch=0.0 pairsB/batch=1744.2 violated=0.018 mean_loss=0.0327 gold_in_beam=0.804
+Train Epoch: 9 [560/907 (62%)] Loss: 2.291789 | TIME: 1.98 h
+Train Epoch: 9 [580/907 (64%)] Loss: 1.832501 | TIME: 1.98 h
+Train Epoch: 9 [600/907 (66%)] Loss: 1.941670 | TIME: 1.99 h
+Train Epoch: 9 [620/907 (68%)] Loss: 1.956762 | TIME: 1.99 h
+Train Epoch: 9 [640/907 (71%)] Loss: 1.865533 | TIME: 2.00 h
+|||I9_NEG_INBATCH stats@7900: pairsN/batch=1790.1 violatedN=0.019 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@7900: aux_loss=0.0652 content(gold beams)=8.573 content(non-gold)=8.486 content(missed golds)=8.593 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.995 golds_with_content=1.000 std(w*c)/std(s_ID)=0.376 w=1.062 refreshes=24
+|||I9_MARGIN stats@7900: pairsA/batch=0.0 pairsB/batch=1790.1 violated=0.019 mean_loss=0.0335 gold_in_beam=0.807
+Train Epoch: 9 [660/907 (73%)] Loss: 1.965830 | TIME: 2.00 h
+Train Epoch: 9 [680/907 (75%)] Loss: 1.719387 | TIME: 2.01 h
+Train Epoch: 9 [700/907 (77%)] Loss: 1.789995 | TIME: 2.01 h
+Train Epoch: 9 [720/907 (79%)] Loss: 1.664252 | TIME: 2.02 h
+Train Epoch: 9 [740/907 (82%)] Loss: 1.723970 | TIME: 2.02 h
+|||I9_NEG_INBATCH stats@8000: pairsN/batch=1709.4 violatedN=0.017 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@8000: aux_loss=0.0661 content(gold beams)=8.602 content(non-gold)=8.516 content(missed golds)=8.626 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.993 golds_with_content=1.000 std(w*c)/std(s_ID)=0.356 w=1.062 refreshes=24
+|||I9_MARGIN stats@8000: pairsA/batch=0.0 pairsB/batch=1709.4 violated=0.017 mean_loss=0.0306 gold_in_beam=0.817
+Train Epoch: 9 [760/907 (84%)] Loss: 1.706911 | TIME: 2.03 h
+Train Epoch: 9 [780/907 (86%)] Loss: 2.032157 | TIME: 2.03 h
+Train Epoch: 9 [800/907 (88%)] Loss: 2.236713 | TIME: 2.04 h
+Train Epoch: 9 [820/907 (90%)] Loss: 2.069229 | TIME: 2.04 h
+Train Epoch: 9 [840/907 (93%)] Loss: 2.103048 | TIME: 2.05 h
+|||I9_NEG_INBATCH stats@8100: pairsN/batch=1770.9 violatedN=0.019 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@8100: aux_loss=0.0670 content(gold beams)=8.583 content(non-gold)=8.495 content(missed golds)=8.660 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.997 golds_with_content=1.000 std(w*c)/std(s_ID)=0.387 w=1.061 refreshes=25
+|||I9_MARGIN stats@8100: pairsA/batch=0.0 pairsB/batch=1770.9 violated=0.019 mean_loss=0.0343 gold_in_beam=0.813
+Train Epoch: 9 [860/907 (95%)] Loss: 1.695271 | TIME: 2.05 h
+Train Epoch: 9 [880/907 (97%)] Loss: 1.922092 | TIME: 2.06 h
+Train Epoch: 9 [900/907 (99%)] Loss: 1.991901 | TIME: 2.06 h
+|||train result:{'recall_at_1': 0.1530067942105287, 'recall_at_5': 0.36660609074110295, 'recall_at_10': 0.4881017449785112, 'recall_at_20': 0.6292425948087997, 'recall_at_30': 0.7300097978694018, 'MRR_mls': np.float64(0.3655965558811771)}
+|||train epoch 9 TIME: 2.07 h
+|||MEM: 7.6%
+
+DEV EPOCH 9
+|||I9_CONTENT eval: reorder active (w = 1.061, refreshes = 26); first batch: positions moved = 0.85, candidates with content = 0.990, std(w*c)/std(s_ID) = 0.579, distinct content levels/query = 29.8
+|||dev result:{'recall_at_1': 0.021111111111111112, 'recall_at_5': 0.09390476190476192, 'recall_at_10': 0.16668253968253965, 'recall_at_20': 0.295015873015873, 'recall_at_30': 0.3883492063492064, 'MRR_mls': np.float64(0.11845848341245765)}
+|||dev epoch 9 TIME: 2.07 h
+
+TEST EPOCH 9
+|||test result:{'recall_at_1': 0.03741496598639456, 'recall_at_5': 0.186583522297808, 'recall_at_10': 0.3128495842781557, 'recall_at_20': 0.4792894935752077, 'recall_at_30': 0.5798185941043085, 'MRR_mls': np.float64(0.18343456508826494)}
+|||test epoch 9 TIME: 2.07 h
+    epoch          : 9
+
+TRAIN EPOCH 10
+train:
+|||I9_CONTENT eval summary: batches = 20, positions moved = 0.840, candidates with content = 0.991, std(w*c)/std(s_ID) = 0.499, distinct content levels/query = 29.8
+Train Epoch: 10 [0/907 (0%)] Loss: 1.537934 | TIME: 2.07 h
+Train Epoch: 10 [20/907 (2%)] Loss: 1.704021 | TIME: 2.08 h
+|||I9_NEG_INBATCH stats@8200: pairsN/batch=1726.5 violatedN=0.018 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@8200: aux_loss=0.0671 content(gold beams)=8.548 content(non-gold)=8.472 content(missed golds)=8.593 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.996 golds_with_content=1.000 std(w*c)/std(s_ID)=0.399 w=1.060 refreshes=26
+|||I9_MARGIN stats@8200: pairsA/batch=0.0 pairsB/batch=1726.5 violated=0.018 mean_loss=0.0312 gold_in_beam=0.818
+Train Epoch: 10 [40/907 (4%)] Loss: 2.043996 | TIME: 2.08 h
+Train Epoch: 10 [60/907 (7%)] Loss: 1.666495 | TIME: 2.09 h
+Train Epoch: 10 [80/907 (9%)] Loss: 1.954042 | TIME: 2.09 h
+Train Epoch: 10 [100/907 (11%)] Loss: 1.982755 | TIME: 2.09 h
+Train Epoch: 10 [120/907 (13%)] Loss: 2.165348 | TIME: 2.10 h
+|||I9_NEG_INBATCH stats@8300: pairsN/batch=1745.4 violatedN=0.017 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@8300: aux_loss=0.0631 content(gold beams)=8.552 content(non-gold)=8.492 content(missed golds)=8.526 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.994 golds_with_content=1.000 std(w*c)/std(s_ID)=0.357 w=1.060 refreshes=26
+|||I9_MARGIN stats@8300: pairsA/batch=0.0 pairsB/batch=1745.4 violated=0.017 mean_loss=0.0285 gold_in_beam=0.843
+Train Epoch: 10 [140/907 (15%)] Loss: 1.726272 | TIME: 2.10 h
+Train Epoch: 10 [160/907 (18%)] Loss: 1.951850 | TIME: 2.11 h
+Train Epoch: 10 [180/907 (20%)] Loss: 1.538354 | TIME: 2.11 h
+Train Epoch: 10 [200/907 (22%)] Loss: 2.209588 | TIME: 2.12 h
+Train Epoch: 10 [220/907 (24%)] Loss: 1.941274 | TIME: 2.12 h
+|||I9_NEG_INBATCH stats@8400: pairsN/batch=1734.6 violatedN=0.018 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@8400: aux_loss=0.0679 content(gold beams)=8.515 content(non-gold)=8.447 content(missed golds)=8.512 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.996 golds_with_content=1.000 std(w*c)/std(s_ID)=0.381 w=1.059 refreshes=26
+|||I9_MARGIN stats@8400: pairsA/batch=0.0 pairsB/batch=1734.6 violated=0.018 mean_loss=0.0333 gold_in_beam=0.824
+Train Epoch: 10 [240/907 (26%)] Loss: 1.820934 | TIME: 2.13 h
+Train Epoch: 10 [260/907 (29%)] Loss: 1.684726 | TIME: 2.13 h
+Train Epoch: 10 [280/907 (31%)] Loss: 1.902900 | TIME: 2.14 h
+Train Epoch: 10 [300/907 (33%)] Loss: 1.979243 | TIME: 2.14 h
+Train Epoch: 10 [320/907 (35%)] Loss: 1.885573 | TIME: 2.15 h
+|||I9_NEG_INBATCH stats@8500: pairsN/batch=1705.5 violatedN=0.017 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@8500: aux_loss=0.0655 content(gold beams)=8.519 content(non-gold)=8.423 content(missed golds)=8.510 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.995 golds_with_content=1.000 std(w*c)/std(s_ID)=0.356 w=1.059 refreshes=26
+|||I9_MARGIN stats@8500: pairsA/batch=0.0 pairsB/batch=1705.5 violated=0.017 mean_loss=0.0291 gold_in_beam=0.837
+Train Epoch: 10 [340/907 (37%)] Loss: 2.077228 | TIME: 2.15 h
+Train Epoch: 10 [360/907 (40%)] Loss: 2.268228 | TIME: 2.16 h
+Train Epoch: 10 [380/907 (42%)] Loss: 1.604060 | TIME: 2.16 h
+Train Epoch: 10 [400/907 (44%)] Loss: 2.065096 | TIME: 2.17 h
+Train Epoch: 10 [420/907 (46%)] Loss: 1.374121 | TIME: 2.17 h
+|||I9_NEG_INBATCH stats@8600: pairsN/batch=1788.0 violatedN=0.017 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@8600: aux_loss=0.0642 content(gold beams)=8.525 content(non-gold)=8.453 content(missed golds)=8.622 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.995 golds_with_content=1.000 std(w*c)/std(s_ID)=0.369 w=1.058 refreshes=27
+|||I9_MARGIN stats@8600: pairsA/batch=0.0 pairsB/batch=1788.0 violated=0.017 mean_loss=0.0309 gold_in_beam=0.832
+Train Epoch: 10 [440/907 (49%)] Loss: 1.783370 | TIME: 2.18 h
+Train Epoch: 10 [460/907 (51%)] Loss: 1.897875 | TIME: 2.18 h
+Train Epoch: 10 [480/907 (53%)] Loss: 1.921289 | TIME: 2.19 h
+Train Epoch: 10 [500/907 (55%)] Loss: 1.725877 | TIME: 2.19 h
+Train Epoch: 10 [520/907 (57%)] Loss: 2.069411 | TIME: 2.20 h
+|||I9_NEG_INBATCH stats@8700: pairsN/batch=1715.1 violatedN=0.016 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@8700: aux_loss=0.0637 content(gold beams)=8.513 content(non-gold)=8.421 content(missed golds)=8.585 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.995 golds_with_content=1.000 std(w*c)/std(s_ID)=0.361 w=1.058 refreshes=27
+|||I9_MARGIN stats@8700: pairsA/batch=0.0 pairsB/batch=1715.1 violated=0.016 mean_loss=0.0279 gold_in_beam=0.841
+Train Epoch: 10 [540/907 (60%)] Loss: 1.432224 | TIME: 2.20 h
+Train Epoch: 10 [560/907 (62%)] Loss: 1.950583 | TIME: 2.21 h
+Train Epoch: 10 [580/907 (64%)] Loss: 1.949290 | TIME: 2.21 h
+Train Epoch: 10 [600/907 (66%)] Loss: 1.835199 | TIME: 2.22 h
+Train Epoch: 10 [620/907 (68%)] Loss: 1.823086 | TIME: 2.22 h
+|||I9_NEG_INBATCH stats@8800: pairsN/batch=1756.8 violatedN=0.016 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@8800: aux_loss=0.0623 content(gold beams)=8.544 content(non-gold)=8.463 content(missed golds)=8.587 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.995 golds_with_content=1.000 std(w*c)/std(s_ID)=0.366 w=1.058 refreshes=27
+|||I9_MARGIN stats@8800: pairsA/batch=0.0 pairsB/batch=1756.8 violated=0.016 mean_loss=0.0268 gold_in_beam=0.838
+Train Epoch: 10 [640/907 (71%)] Loss: 1.747186 | TIME: 2.23 h
+Train Epoch: 10 [660/907 (73%)] Loss: 1.637311 | TIME: 2.23 h
+Train Epoch: 10 [680/907 (75%)] Loss: 2.061961 | TIME: 2.24 h
+Train Epoch: 10 [700/907 (77%)] Loss: 1.954170 | TIME: 2.24 h
+Train Epoch: 10 [720/907 (79%)] Loss: 1.649304 | TIME: 2.25 h
+|||I9_NEG_INBATCH stats@8900: pairsN/batch=1737.0 violatedN=0.018 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@8900: aux_loss=0.0653 content(gold beams)=8.521 content(non-gold)=8.449 content(missed golds)=8.514 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.995 golds_with_content=1.000 std(w*c)/std(s_ID)=0.361 w=1.057 refreshes=27
+|||I9_MARGIN stats@8900: pairsA/batch=0.0 pairsB/batch=1737.0 violated=0.018 mean_loss=0.0312 gold_in_beam=0.848
+Train Epoch: 10 [740/907 (82%)] Loss: 1.784324 | TIME: 2.25 h
+Train Epoch: 10 [760/907 (84%)] Loss: 1.574084 | TIME: 2.26 h
+Train Epoch: 10 [780/907 (86%)] Loss: 1.785746 | TIME: 2.26 h
+Train Epoch: 10 [800/907 (88%)] Loss: 1.395297 | TIME: 2.27 h
+Train Epoch: 10 [820/907 (90%)] Loss: 1.789494 | TIME: 2.27 h
+|||I9_NEG_INBATCH stats@9000: pairsN/batch=1758.3 violatedN=0.016 negatives/query=30.0 zero-negative-queries/batch=0.000
+|||I9_CONTENT stats@9000: aux_loss=0.0620 content(gold beams)=8.506 content(non-gold)=8.418 content(missed golds)=8.479 auxA_violated=0.000 auxB_violated=0.000 beams_with_content=0.995 golds_with_content=1.000 std(w*c)/std(s_ID)=0.349 w=1.057 refreshes=27
+|||I9_MARGIN stats@9000: pairsA/batch=0.0 pairsB/batch=1758.3 violated=0.016 mean_loss=0.0288 gold_in_beam=0.832
+Train Epoch: 10 [840/907 (93%)] Loss: 1.963485 | TIME: 2.28 h
+Train Epoch: 10 [860/907 (95%)] Loss: 1.972263 | TIME: 2.28 h
+Train Epoch: 10 [880/907 (97%)] Loss: 1.474538 | TIME: 2.29 h
+Train Epoch: 10 [900/907 (99%)] Loss: 1.918860 | TIME: 2.29 h
+|||train result:{'recall_at_1': 0.17194022329972267, 'recall_at_5': 0.40736990186814087, 'recall_at_10': 0.5287446056520495, 'recall_at_20': 0.6652204602666401, 'recall_at_30': 0.7567318220257755, 'MRR_mls': np.float64(0.38943291541575675)}
+|||train epoch 10 TIME: 2.30 h
+|||MEM: 7.6%
+
+DEV EPOCH 10
+|||I9_CONTENT eval: reorder active (w = 1.056, refreshes = 29); first batch: positions moved = 0.86, candidates with content = 0.990, std(w*c)/std(s_ID) = 0.583, distinct content levels/query = 29.8
+|||dev result:{'recall_at_1': 0.030063492063492063, 'recall_at_5': 0.10168253968253971, 'recall_at_10': 0.16879365079365075, 'recall_at_20': 0.30923809523809526, 'recall_at_30': 0.41946031746031753, 'MRR_mls': np.float64(0.12599373292236477)}
+|||dev epoch 10 TIME: 2.30 h
+
+TEST EPOCH 10
+|||test result:{'recall_at_1': 0.044444444444444446, 'recall_at_5': 0.19452003023431585, 'recall_at_10': 0.3122826908541195, 'recall_at_20': 0.48643235071806495, 'recall_at_30': 0.596485260770975, 'MRR_mls': np.float64(0.19314258458511338)}
+|||test epoch 10 TIME: 2.30 h
+    epoch          : 10
+EXIT=0

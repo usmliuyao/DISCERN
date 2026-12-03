@@ -1,0 +1,778 @@
+The following values were not passed to `accelerate launch` and had defaults used instead:
+	`--num_machines` was set to a value of `1`
+	`--dynamo_backend` was set to a value of `'no'`
+To avoid this warning pass in values for each of the problematic parameters or run `accelerate config`.
+/hy-tmp/gear/work2/trainer/trainer.py:20: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = GradScaler()
+You are using the default legacy behaviour of the <class 'transformers.models.t5.tokenization_t5.T5Tokenizer'>. This is expected, and simply means that the `legacy` (previous) behavior will be used so nothing changes for you. If you want to use the new behaviour, set `legacy=False`. This should only be set if you understand what it means, and thoroughly read the reason why this was added as explained in https://github.com/huggingface/transformers/pull/24565
+|||SEED_KNOB: seed = 42
+  0%|          | 0/2363 [00:00<?, ?it/s]100%|██████████| 2363/2363 [00:00<00:00, 147876.70it/s]
+------TIME-------> 0.9268803596496582
+getting decode tree from Seq_ids/ELAM/decode_tree/tree.pickle
+|||P0_DEV_V2: sanitizing training label lists; held-out IDs = 297
+RankinglossModel_v6(
+  (model): T5ForConditionalGeneration(
+    (shared): Embedding(32596, 512)
+    (encoder): T5Stack(
+      (embed_tokens): Embedding(32596, 512)
+      (block): ModuleList(
+        (0): T5Block(
+          (layer): ModuleList(
+            (0): T5LayerSelfAttention(
+              (SelfAttention): T5Attention(
+                (q): Linear(in_features=512, out_features=384, bias=False)
+                (k): Linear(in_features=512, out_features=384, bias=False)
+                (v): Linear(in_features=512, out_features=384, bias=False)
+                (o): Linear(in_features=384, out_features=512, bias=False)
+                (relative_attention_bias): Embedding(32, 6)
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+            (1): T5LayerFF(
+              (DenseReluDense): T5DenseGatedActDense(
+                (wi_0): Linear(in_features=512, out_features=1024, bias=False)
+                (wi_1): Linear(in_features=512, out_features=1024, bias=False)
+                (wo): Linear(in_features=1024, out_features=512, bias=False)
+                (dropout): Dropout(p=0.1, inplace=False)
+                (act): NewGELUActivation()
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+          )
+        )
+        (1-7): 7 x T5Block(
+          (layer): ModuleList(
+            (0): T5LayerSelfAttention(
+              (SelfAttention): T5Attention(
+                (q): Linear(in_features=512, out_features=384, bias=False)
+                (k): Linear(in_features=512, out_features=384, bias=False)
+                (v): Linear(in_features=512, out_features=384, bias=False)
+                (o): Linear(in_features=384, out_features=512, bias=False)
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+            (1): T5LayerFF(
+              (DenseReluDense): T5DenseGatedActDense(
+                (wi_0): Linear(in_features=512, out_features=1024, bias=False)
+                (wi_1): Linear(in_features=512, out_features=1024, bias=False)
+                (wo): Linear(in_features=1024, out_features=512, bias=False)
+                (dropout): Dropout(p=0.1, inplace=False)
+                (act): NewGELUActivation()
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+          )
+        )
+      )
+      (final_layer_norm): T5LayerNorm()
+      (dropout): Dropout(p=0.1, inplace=False)
+    )
+    (decoder): T5Stack(
+      (embed_tokens): Embedding(32596, 512)
+      (block): ModuleList(
+        (0): T5Block(
+          (layer): ModuleList(
+            (0): T5LayerSelfAttention(
+              (SelfAttention): T5Attention(
+                (q): Linear(in_features=512, out_features=384, bias=False)
+                (k): Linear(in_features=512, out_features=384, bias=False)
+                (v): Linear(in_features=512, out_features=384, bias=False)
+                (o): Linear(in_features=384, out_features=512, bias=False)
+                (relative_attention_bias): Embedding(32, 6)
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+            (1): T5LayerCrossAttention(
+              (EncDecAttention): T5Attention(
+                (q): Linear(in_features=512, out_features=384, bias=False)
+                (k): Linear(in_features=512, out_features=384, bias=False)
+                (v): Linear(in_features=512, out_features=384, bias=False)
+                (o): Linear(in_features=384, out_features=512, bias=False)
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+            (2): T5LayerFF(
+              (DenseReluDense): T5DenseGatedActDense(
+                (wi_0): Linear(in_features=512, out_features=1024, bias=False)
+                (wi_1): Linear(in_features=512, out_features=1024, bias=False)
+                (wo): Linear(in_features=1024, out_features=512, bias=False)
+                (dropout): Dropout(p=0.1, inplace=False)
+                (act): NewGELUActivation()
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+          )
+        )
+        (1-7): 7 x T5Block(
+          (layer): ModuleList(
+            (0): T5LayerSelfAttention(
+              (SelfAttention): T5Attention(
+                (q): Linear(in_features=512, out_features=384, bias=False)
+                (k): Linear(in_features=512, out_features=384, bias=False)
+                (v): Linear(in_features=512, out_features=384, bias=False)
+                (o): Linear(in_features=384, out_features=512, bias=False)
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+            (1): T5LayerCrossAttention(
+              (EncDecAttention): T5Attention(
+                (q): Linear(in_features=512, out_features=384, bias=False)
+                (k): Linear(in_features=512, out_features=384, bias=False)
+                (v): Linear(in_features=512, out_features=384, bias=False)
+                (o): Linear(in_features=384, out_features=512, bias=False)
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+            (2): T5LayerFF(
+              (DenseReluDense): T5DenseGatedActDense(
+                (wi_0): Linear(in_features=512, out_features=1024, bias=False)
+                (wi_1): Linear(in_features=512, out_features=1024, bias=False)
+                (wo): Linear(in_features=1024, out_features=512, bias=False)
+                (dropout): Dropout(p=0.1, inplace=False)
+                (act): NewGELUActivation()
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+          )
+        )
+      )
+      (final_layer_norm): T5LayerNorm()
+      (dropout): Dropout(p=0.1, inplace=False)
+    )
+    (lm_head): Linear(in_features=512, out_features=32596, bias=False)
+  )
+)
+Trainable parameters: 77440384
+The following generation flags are not valid and may be ignored: ['top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+|||P0_DEV: checkpoint selection on: dev
+
+TRAIN EPOCH 1
+train:
+|||I6_SIB: resolved sib_lambda = 0.0
+Train Epoch: 1 [0/907 (0%)] Loss: 14.790419 | TIME: 1.55 s
+Train Epoch: 1 [20/907 (2%)] Loss: 8.438102 | TIME: 15.26 s
+Train Epoch: 1 [40/907 (4%)] Loss: 7.403691 | TIME: 29.35 s
+Train Epoch: 1 [60/907 (7%)] Loss: 7.293731 | TIME: 43.00 s
+Train Epoch: 1 [80/907 (9%)] Loss: 6.625286 | TIME: 56.83 s
+Train Epoch: 1 [100/907 (11%)] Loss: 6.571551 | TIME: 1.18 min
+Train Epoch: 1 [120/907 (13%)] Loss: 6.728790 | TIME: 1.41 min
+Train Epoch: 1 [140/907 (15%)] Loss: 6.333603 | TIME: 1.64 min
+Train Epoch: 1 [160/907 (18%)] Loss: 6.112112 | TIME: 1.87 min
+Train Epoch: 1 [180/907 (20%)] Loss: 5.782073 | TIME: 2.11 min
+Train Epoch: 1 [200/907 (22%)] Loss: 5.360767 | TIME: 2.34 min
+Train Epoch: 1 [220/907 (24%)] Loss: 4.943699 | TIME: 2.57 min
+Train Epoch: 1 [240/907 (26%)] Loss: 4.476261 | TIME: 2.80 min
+Train Epoch: 1 [260/907 (29%)] Loss: 4.472776 | TIME: 3.03 min
+Train Epoch: 1 [280/907 (31%)] Loss: 4.695477 | TIME: 3.26 min
+Train Epoch: 1 [300/907 (33%)] Loss: 4.382474 | TIME: 3.49 min
+Train Epoch: 1 [320/907 (35%)] Loss: 4.137847 | TIME: 3.73 min
+Train Epoch: 1 [340/907 (37%)] Loss: 4.257640 | TIME: 3.96 min
+Train Epoch: 1 [360/907 (40%)] Loss: 4.301269 | TIME: 4.19 min
+Train Epoch: 1 [380/907 (42%)] Loss: 4.352403 | TIME: 4.42 min
+Train Epoch: 1 [400/907 (44%)] Loss: 4.460987 | TIME: 4.65 min
+Train Epoch: 1 [420/907 (46%)] Loss: 4.621724 | TIME: 4.88 min
+Train Epoch: 1 [440/907 (49%)] Loss: 4.216350 | TIME: 5.12 min
+Train Epoch: 1 [460/907 (51%)] Loss: 4.426615 | TIME: 5.35 min
+Train Epoch: 1 [480/907 (53%)] Loss: 4.154967 | TIME: 5.58 min
+Train Epoch: 1 [500/907 (55%)] Loss: 4.233734 | TIME: 5.81 min
+Train Epoch: 1 [520/907 (57%)] Loss: 4.344461 | TIME: 6.04 min
+Train Epoch: 1 [540/907 (60%)] Loss: 4.245388 | TIME: 6.28 min
+Train Epoch: 1 [560/907 (62%)] Loss: 4.063071 | TIME: 6.51 min
+Train Epoch: 1 [580/907 (64%)] Loss: 4.045672 | TIME: 6.74 min
+Train Epoch: 1 [600/907 (66%)] Loss: 4.101175 | TIME: 6.97 min
+Train Epoch: 1 [620/907 (68%)] Loss: 3.898930 | TIME: 7.21 min
+Train Epoch: 1 [640/907 (71%)] Loss: 3.966231 | TIME: 7.44 min
+Train Epoch: 1 [660/907 (73%)] Loss: 4.023683 | TIME: 7.67 min
+Train Epoch: 1 [680/907 (75%)] Loss: 3.956297 | TIME: 7.91 min
+Train Epoch: 1 [700/907 (77%)] Loss: 4.073590 | TIME: 8.14 min
+Train Epoch: 1 [720/907 (79%)] Loss: 3.956009 | TIME: 8.37 min
+Train Epoch: 1 [740/907 (82%)] Loss: 4.005489 | TIME: 8.60 min
+Train Epoch: 1 [760/907 (84%)] Loss: 3.972171 | TIME: 8.83 min
+Train Epoch: 1 [780/907 (86%)] Loss: 3.933943 | TIME: 9.07 min
+Train Epoch: 1 [800/907 (88%)] Loss: 4.054212 | TIME: 9.31 min
+Train Epoch: 1 [820/907 (90%)] Loss: 3.774876 | TIME: 9.54 min
+Train Epoch: 1 [840/907 (93%)] Loss: 3.743110 | TIME: 9.77 min
+Train Epoch: 1 [860/907 (95%)] Loss: 3.700622 | TIME: 10.00 min
+Train Epoch: 1 [880/907 (97%)] Loss: 3.759811 | TIME: 10.24 min
+Train Epoch: 1 [900/907 (99%)] Loss: 3.417812 | TIME: 10.47 min
+|||train result:{'recall_at_1': 0.0021351403820905504, 'recall_at_5': 0.008928552780644623, 'recall_at_10': 0.016806757352280807, 'recall_at_20': 0.03280115133792139, 'recall_at_30': 0.047431700600423295, 'MRR_mls': np.float64(0.02359543131090056)}
+|||train epoch 1 TIME: 10.55 min
+|||MEM: 9.6%
+
+DEV EPOCH 1
+|||dev result:{'recall_at_1': 0.005, 'recall_at_5': 0.019, 'recall_at_10': 0.03144444444444445, 'recall_at_20': 0.07722222222222222, 'recall_at_30': 0.12806349206349205, 'MRR_mls': np.float64(0.030089046590196677)}
+|||dev epoch 1 TIME: 10.62 min
+
+TEST EPOCH 1
+|||test result:{'recall_at_1': 0.021201814058956915, 'recall_at_5': 0.07074829931972787, 'recall_at_10': 0.14089191232048376, 'recall_at_20': 0.24565381708238854, 'recall_at_30': 0.32585034013605446, 'MRR_mls': np.float64(0.10301785569994863)}
+|||test epoch 1 TIME: 10.69 min
+Saving best checkpoint: best_models/ELAM/V2_base_s42/recall_at_20_best_epoch.pth ...
+    epoch          : 1
+Warning: Metric 'val_loss' is not found. Model performance monitoring is disabled.
+
+TRAIN EPOCH 2
+train:
+Train Epoch: 2 [0/907 (0%)] Loss: 3.467506 | TIME: 10.74 min
+Train Epoch: 2 [20/907 (2%)] Loss: 3.273310 | TIME: 10.97 min
+Train Epoch: 2 [40/907 (4%)] Loss: 3.345687 | TIME: 11.20 min
+Train Epoch: 2 [60/907 (7%)] Loss: 3.202610 | TIME: 11.43 min
+Train Epoch: 2 [80/907 (9%)] Loss: 3.184843 | TIME: 11.66 min
+Train Epoch: 2 [100/907 (11%)] Loss: 2.949209 | TIME: 11.89 min
+Train Epoch: 2 [120/907 (13%)] Loss: 3.119185 | TIME: 12.12 min
+Train Epoch: 2 [140/907 (15%)] Loss: 3.049618 | TIME: 12.35 min
+Train Epoch: 2 [160/907 (18%)] Loss: 2.890663 | TIME: 12.59 min
+Train Epoch: 2 [180/907 (20%)] Loss: 3.005129 | TIME: 12.82 min
+Train Epoch: 2 [200/907 (22%)] Loss: 3.042501 | TIME: 13.05 min
+Train Epoch: 2 [220/907 (24%)] Loss: 3.037605 | TIME: 13.28 min
+Train Epoch: 2 [240/907 (26%)] Loss: 3.202345 | TIME: 13.51 min
+Train Epoch: 2 [260/907 (29%)] Loss: 2.826590 | TIME: 13.74 min
+Train Epoch: 2 [280/907 (31%)] Loss: 3.056837 | TIME: 13.97 min
+Train Epoch: 2 [300/907 (33%)] Loss: 2.922063 | TIME: 14.21 min
+Train Epoch: 2 [320/907 (35%)] Loss: 2.880188 | TIME: 14.44 min
+Train Epoch: 2 [340/907 (37%)] Loss: 3.034618 | TIME: 14.66 min
+Train Epoch: 2 [360/907 (40%)] Loss: 2.898862 | TIME: 14.90 min
+Train Epoch: 2 [380/907 (42%)] Loss: 2.883153 | TIME: 15.13 min
+Train Epoch: 2 [400/907 (44%)] Loss: 2.655497 | TIME: 15.36 min
+Train Epoch: 2 [420/907 (46%)] Loss: 2.903336 | TIME: 15.59 min
+Train Epoch: 2 [440/907 (49%)] Loss: 3.157489 | TIME: 15.83 min
+Train Epoch: 2 [460/907 (51%)] Loss: 2.592756 | TIME: 16.06 min
+Train Epoch: 2 [480/907 (53%)] Loss: 2.788888 | TIME: 16.29 min
+Train Epoch: 2 [500/907 (55%)] Loss: 2.936709 | TIME: 16.52 min
+Train Epoch: 2 [520/907 (57%)] Loss: 2.790181 | TIME: 16.76 min
+Train Epoch: 2 [540/907 (60%)] Loss: 2.535084 | TIME: 16.99 min
+Train Epoch: 2 [560/907 (62%)] Loss: 2.532234 | TIME: 17.22 min
+Train Epoch: 2 [580/907 (64%)] Loss: 2.733021 | TIME: 17.45 min
+Train Epoch: 2 [600/907 (66%)] Loss: 2.875040 | TIME: 17.69 min
+Train Epoch: 2 [620/907 (68%)] Loss: 2.681688 | TIME: 17.92 min
+Train Epoch: 2 [640/907 (71%)] Loss: 2.782916 | TIME: 18.15 min
+Train Epoch: 2 [660/907 (73%)] Loss: 2.596470 | TIME: 18.38 min
+Train Epoch: 2 [680/907 (75%)] Loss: 2.723696 | TIME: 18.62 min
+Train Epoch: 2 [700/907 (77%)] Loss: 2.739552 | TIME: 18.85 min
+Train Epoch: 2 [720/907 (79%)] Loss: 2.823348 | TIME: 19.09 min
+Train Epoch: 2 [740/907 (82%)] Loss: 2.868725 | TIME: 19.32 min
+Train Epoch: 2 [760/907 (84%)] Loss: 2.684967 | TIME: 19.56 min
+Train Epoch: 2 [780/907 (86%)] Loss: 2.522811 | TIME: 19.79 min
+Train Epoch: 2 [800/907 (88%)] Loss: 2.428304 | TIME: 20.02 min
+Train Epoch: 2 [820/907 (90%)] Loss: 2.565785 | TIME: 20.25 min
+Train Epoch: 2 [840/907 (93%)] Loss: 2.602263 | TIME: 20.48 min
+Train Epoch: 2 [860/907 (95%)] Loss: 2.474887 | TIME: 20.71 min
+Train Epoch: 2 [880/907 (97%)] Loss: 2.644129 | TIME: 20.94 min
+Train Epoch: 2 [900/907 (99%)] Loss: 2.604900 | TIME: 21.18 min
+|||train result:{'recall_at_1': 0.030801161184026746, 'recall_at_5': 0.11644313023801647, 'recall_at_10': 0.19881796759079826, 'recall_at_20': 0.33247274891426637, 'recall_at_30': 0.443832782498441, 'MRR_mls': np.float64(0.16050515300419024)}
+|||train epoch 2 TIME: 21.26 min
+|||MEM: 9.6%
+
+DEV EPOCH 2
+|||dev result:{'recall_at_1': 0.03473015873015873, 'recall_at_5': 0.10106349206349206, 'recall_at_10': 0.1543968253968254, 'recall_at_20': 0.2680634920634921, 'recall_at_30': 0.39079365079365097, 'MRR_mls': np.float64(0.12672659707077752)}
+|||dev epoch 2 TIME: 21.33 min
+
+TEST EPOCH 2
+|||test result:{'recall_at_1': 0.053514739229024944, 'recall_at_5': 0.21795162509448207, 'recall_at_10': 0.312509448223734, 'recall_at_20': 0.4439909297052154, 'recall_at_30': 0.5557445200302346, 'MRR_mls': np.float64(0.20319988846560616)}
+|||test epoch 2 TIME: 21.40 min
+Saving best checkpoint: best_models/ELAM/V2_base_s42/recall_at_20_best_epoch.pth ...
+    epoch          : 2
+
+TRAIN EPOCH 3
+train:
+Train Epoch: 3 [0/907 (0%)] Loss: 2.825605 | TIME: 21.46 min
+Train Epoch: 3 [20/907 (2%)] Loss: 2.449935 | TIME: 21.69 min
+Train Epoch: 3 [40/907 (4%)] Loss: 2.548717 | TIME: 21.92 min
+Train Epoch: 3 [60/907 (7%)] Loss: 2.461076 | TIME: 22.15 min
+Train Epoch: 3 [80/907 (9%)] Loss: 2.507636 | TIME: 22.38 min
+Train Epoch: 3 [100/907 (11%)] Loss: 2.481921 | TIME: 22.62 min
+Train Epoch: 3 [120/907 (13%)] Loss: 2.460657 | TIME: 22.85 min
+Train Epoch: 3 [140/907 (15%)] Loss: 2.538426 | TIME: 23.08 min
+Train Epoch: 3 [160/907 (18%)] Loss: 2.611018 | TIME: 23.32 min
+Train Epoch: 3 [180/907 (20%)] Loss: 2.480854 | TIME: 23.55 min
+Train Epoch: 3 [200/907 (22%)] Loss: 2.545352 | TIME: 23.78 min
+Train Epoch: 3 [220/907 (24%)] Loss: 2.603778 | TIME: 24.02 min
+Train Epoch: 3 [240/907 (26%)] Loss: 2.364900 | TIME: 24.25 min
+Train Epoch: 3 [260/907 (29%)] Loss: 2.355533 | TIME: 24.48 min
+Train Epoch: 3 [280/907 (31%)] Loss: 2.427171 | TIME: 24.71 min
+Train Epoch: 3 [300/907 (33%)] Loss: 2.436726 | TIME: 24.95 min
+Train Epoch: 3 [320/907 (35%)] Loss: 2.520598 | TIME: 25.19 min
+Train Epoch: 3 [340/907 (37%)] Loss: 2.386106 | TIME: 25.42 min
+Train Epoch: 3 [360/907 (40%)] Loss: 2.527368 | TIME: 25.65 min
+Train Epoch: 3 [380/907 (42%)] Loss: 2.769644 | TIME: 25.88 min
+Train Epoch: 3 [400/907 (44%)] Loss: 2.343616 | TIME: 26.11 min
+Train Epoch: 3 [420/907 (46%)] Loss: 2.429118 | TIME: 26.34 min
+Train Epoch: 3 [440/907 (49%)] Loss: 2.333417 | TIME: 26.58 min
+Train Epoch: 3 [460/907 (51%)] Loss: 2.524103 | TIME: 26.81 min
+Train Epoch: 3 [480/907 (53%)] Loss: 2.633833 | TIME: 27.04 min
+Train Epoch: 3 [500/907 (55%)] Loss: 2.377910 | TIME: 27.28 min
+Train Epoch: 3 [520/907 (57%)] Loss: 2.685530 | TIME: 27.51 min
+Train Epoch: 3 [540/907 (60%)] Loss: 2.241591 | TIME: 27.74 min
+Train Epoch: 3 [560/907 (62%)] Loss: 2.559550 | TIME: 27.97 min
+Train Epoch: 3 [580/907 (64%)] Loss: 2.283779 | TIME: 28.20 min
+Train Epoch: 3 [600/907 (66%)] Loss: 2.529469 | TIME: 28.43 min
+Train Epoch: 3 [620/907 (68%)] Loss: 2.557753 | TIME: 28.67 min
+Train Epoch: 3 [640/907 (71%)] Loss: 2.245221 | TIME: 28.90 min
+Train Epoch: 3 [660/907 (73%)] Loss: 2.275069 | TIME: 29.14 min
+Train Epoch: 3 [680/907 (75%)] Loss: 2.375414 | TIME: 29.37 min
+Train Epoch: 3 [700/907 (77%)] Loss: 2.446369 | TIME: 29.60 min
+Train Epoch: 3 [720/907 (79%)] Loss: 2.412024 | TIME: 29.83 min
+Train Epoch: 3 [740/907 (82%)] Loss: 2.500510 | TIME: 30.06 min
+Train Epoch: 3 [760/907 (84%)] Loss: 2.762768 | TIME: 30.30 min
+Train Epoch: 3 [780/907 (86%)] Loss: 2.544620 | TIME: 30.53 min
+Train Epoch: 3 [800/907 (88%)] Loss: 1.992136 | TIME: 30.76 min
+Train Epoch: 3 [820/907 (90%)] Loss: 2.325653 | TIME: 30.99 min
+Train Epoch: 3 [840/907 (93%)] Loss: 2.434477 | TIME: 31.23 min
+Train Epoch: 3 [860/907 (95%)] Loss: 2.475524 | TIME: 31.46 min
+Train Epoch: 3 [880/907 (97%)] Loss: 2.078790 | TIME: 31.69 min
+Train Epoch: 3 [900/907 (99%)] Loss: 2.153388 | TIME: 31.92 min
+|||train result:{'recall_at_1': 0.04356493859560913, 'recall_at_5': 0.1576250253984763, 'recall_at_10': 0.2625910926362368, 'recall_at_20': 0.4226373076690069, 'recall_at_30': 0.5494115683980647, 'MRR_mls': np.float64(0.1956623232362801)}
+|||train epoch 3 TIME: 32.01 min
+|||MEM: 9.6%
+
+DEV EPOCH 3
+|||dev result:{'recall_at_1': 0.023888888888888887, 'recall_at_5': 0.10406349206349207, 'recall_at_10': 0.1857301587301587, 'recall_at_20': 0.28106349206349207, 'recall_at_30': 0.4232857142857142, 'MRR_mls': np.float64(0.11733063165852234)}
+|||dev epoch 3 TIME: 32.08 min
+
+TEST EPOCH 3
+|||test result:{'recall_at_1': 0.07936507936507937, 'recall_at_5': 0.24236583522297808, 'recall_at_10': 0.3359410430839003, 'recall_at_20': 0.4532123960695387, 'recall_at_30': 0.5747543461829178, 'MRR_mls': np.float64(0.22448903034871842)}
+|||test epoch 3 TIME: 32.15 min
+Saving best checkpoint: best_models/ELAM/V2_base_s42/recall_at_20_best_epoch.pth ...
+    epoch          : 3
+
+TRAIN EPOCH 4
+train:
+Train Epoch: 4 [0/907 (0%)] Loss: 2.421412 | TIME: 32.20 min
+Train Epoch: 4 [20/907 (2%)] Loss: 2.329082 | TIME: 32.44 min
+Train Epoch: 4 [40/907 (4%)] Loss: 2.137446 | TIME: 32.67 min
+Train Epoch: 4 [60/907 (7%)] Loss: 2.038803 | TIME: 32.90 min
+Train Epoch: 4 [80/907 (9%)] Loss: 2.102093 | TIME: 33.14 min
+Train Epoch: 4 [100/907 (11%)] Loss: 2.437748 | TIME: 33.37 min
+Train Epoch: 4 [120/907 (13%)] Loss: 2.251407 | TIME: 33.60 min
+Train Epoch: 4 [140/907 (15%)] Loss: 2.272590 | TIME: 33.83 min
+Train Epoch: 4 [160/907 (18%)] Loss: 2.138668 | TIME: 34.06 min
+Train Epoch: 4 [180/907 (20%)] Loss: 2.531209 | TIME: 34.29 min
+Train Epoch: 4 [200/907 (22%)] Loss: 2.383295 | TIME: 34.53 min
+Train Epoch: 4 [220/907 (24%)] Loss: 2.222404 | TIME: 34.76 min
+Train Epoch: 4 [240/907 (26%)] Loss: 2.402608 | TIME: 34.99 min
+Train Epoch: 4 [260/907 (29%)] Loss: 2.471245 | TIME: 35.22 min
+Train Epoch: 4 [280/907 (31%)] Loss: 2.087149 | TIME: 35.45 min
+Train Epoch: 4 [300/907 (33%)] Loss: 2.399159 | TIME: 35.68 min
+Train Epoch: 4 [320/907 (35%)] Loss: 2.337243 | TIME: 35.91 min
+Train Epoch: 4 [340/907 (37%)] Loss: 2.237383 | TIME: 36.14 min
+Train Epoch: 4 [360/907 (40%)] Loss: 2.148595 | TIME: 36.37 min
+Train Epoch: 4 [380/907 (42%)] Loss: 2.359822 | TIME: 36.60 min
+Train Epoch: 4 [400/907 (44%)] Loss: 2.196747 | TIME: 36.83 min
+Train Epoch: 4 [420/907 (46%)] Loss: 2.526709 | TIME: 37.07 min
+Train Epoch: 4 [440/907 (49%)] Loss: 2.143430 | TIME: 37.30 min
+Train Epoch: 4 [460/907 (51%)] Loss: 2.099095 | TIME: 37.53 min
+Train Epoch: 4 [480/907 (53%)] Loss: 2.218242 | TIME: 37.76 min
+Train Epoch: 4 [500/907 (55%)] Loss: 2.410053 | TIME: 37.99 min
+Train Epoch: 4 [520/907 (57%)] Loss: 2.295759 | TIME: 38.22 min
+Train Epoch: 4 [540/907 (60%)] Loss: 2.061343 | TIME: 38.45 min
+Train Epoch: 4 [560/907 (62%)] Loss: 2.288009 | TIME: 38.69 min
+Train Epoch: 4 [580/907 (64%)] Loss: 2.453681 | TIME: 38.92 min
+Train Epoch: 4 [600/907 (66%)] Loss: 2.004545 | TIME: 39.16 min
+Train Epoch: 4 [620/907 (68%)] Loss: 1.925900 | TIME: 39.39 min
+Train Epoch: 4 [640/907 (71%)] Loss: 1.889285 | TIME: 39.62 min
+Train Epoch: 4 [660/907 (73%)] Loss: 2.256421 | TIME: 39.85 min
+Train Epoch: 4 [680/907 (75%)] Loss: 2.105721 | TIME: 40.08 min
+Train Epoch: 4 [700/907 (77%)] Loss: 2.442106 | TIME: 40.31 min
+Train Epoch: 4 [720/907 (79%)] Loss: 2.094432 | TIME: 40.54 min
+Train Epoch: 4 [740/907 (82%)] Loss: 2.264442 | TIME: 40.77 min
+Train Epoch: 4 [760/907 (84%)] Loss: 1.821756 | TIME: 41.00 min
+Train Epoch: 4 [780/907 (86%)] Loss: 1.976996 | TIME: 41.24 min
+Train Epoch: 4 [800/907 (88%)] Loss: 2.259129 | TIME: 41.47 min
+Train Epoch: 4 [820/907 (90%)] Loss: 2.199941 | TIME: 41.71 min
+Train Epoch: 4 [840/907 (93%)] Loss: 1.921473 | TIME: 41.94 min
+Train Epoch: 4 [860/907 (95%)] Loss: 1.971078 | TIME: 42.17 min
+Train Epoch: 4 [880/907 (97%)] Loss: 2.080567 | TIME: 42.40 min
+Train Epoch: 4 [900/907 (99%)] Loss: 2.176976 | TIME: 42.64 min
+|||train result:{'recall_at_1': 0.04861643322943218, 'recall_at_5': 0.17702591325859632, 'recall_at_10': 0.2857184006901417, 'recall_at_20': 0.4507222715024729, 'recall_at_30': 0.5805476364026303, 'MRR_mls': np.float64(0.2083348654711146)}
+|||train epoch 4 TIME: 42.73 min
+|||MEM: 9.7%
+
+DEV EPOCH 4
+|||dev result:{'recall_at_1': 0.018396825396825398, 'recall_at_5': 0.11617460317460318, 'recall_at_10': 0.1945079365079365, 'recall_at_20': 0.31217460317460327, 'recall_at_30': 0.4048412698412699, 'MRR_mls': np.float64(0.13024445765713938)}
+|||dev epoch 4 TIME: 42.81 min
+
+TEST EPOCH 4
+|||test result:{'recall_at_1': 0.08397581254724112, 'recall_at_5': 0.2382464096749811, 'recall_at_10': 0.3517006802721089, 'recall_at_20': 0.46413454270597126, 'recall_at_30': 0.5822751322751324, 'MRR_mls': np.float64(0.24550582644465382)}
+|||test epoch 4 TIME: 42.88 min
+Saving best checkpoint: best_models/ELAM/V2_base_s42/recall_at_20_best_epoch.pth ...
+    epoch          : 4
+
+TRAIN EPOCH 5
+train:
+Train Epoch: 5 [0/907 (0%)] Loss: 2.264284 | TIME: 42.93 min
+Train Epoch: 5 [20/907 (2%)] Loss: 2.102773 | TIME: 43.16 min
+Train Epoch: 5 [40/907 (4%)] Loss: 2.276229 | TIME: 43.39 min
+Train Epoch: 5 [60/907 (7%)] Loss: 1.972391 | TIME: 43.62 min
+Train Epoch: 5 [80/907 (9%)] Loss: 1.818635 | TIME: 43.85 min
+Train Epoch: 5 [100/907 (11%)] Loss: 2.138281 | TIME: 44.08 min
+Train Epoch: 5 [120/907 (13%)] Loss: 2.022427 | TIME: 44.31 min
+Train Epoch: 5 [140/907 (15%)] Loss: 1.673725 | TIME: 44.55 min
+Train Epoch: 5 [160/907 (18%)] Loss: 1.820999 | TIME: 44.78 min
+Train Epoch: 5 [180/907 (20%)] Loss: 1.857062 | TIME: 45.01 min
+Train Epoch: 5 [200/907 (22%)] Loss: 2.194739 | TIME: 45.24 min
+Train Epoch: 5 [220/907 (24%)] Loss: 2.038999 | TIME: 45.47 min
+Train Epoch: 5 [240/907 (26%)] Loss: 1.962968 | TIME: 45.70 min
+Train Epoch: 5 [260/907 (29%)] Loss: 2.201895 | TIME: 45.93 min
+Train Epoch: 5 [280/907 (31%)] Loss: 1.993568 | TIME: 46.16 min
+Train Epoch: 5 [300/907 (33%)] Loss: 1.854598 | TIME: 46.39 min
+Train Epoch: 5 [320/907 (35%)] Loss: 2.125526 | TIME: 46.63 min
+Train Epoch: 5 [340/907 (37%)] Loss: 1.949254 | TIME: 46.86 min
+Train Epoch: 5 [360/907 (40%)] Loss: 2.016868 | TIME: 47.09 min
+Train Epoch: 5 [380/907 (42%)] Loss: 2.076550 | TIME: 47.32 min
+Train Epoch: 5 [400/907 (44%)] Loss: 2.098578 | TIME: 47.55 min
+Train Epoch: 5 [420/907 (46%)] Loss: 2.044053 | TIME: 47.78 min
+Train Epoch: 5 [440/907 (49%)] Loss: 1.984794 | TIME: 48.02 min
+Train Epoch: 5 [460/907 (51%)] Loss: 2.214781 | TIME: 48.25 min
+Train Epoch: 5 [480/907 (53%)] Loss: 1.967945 | TIME: 48.49 min
+Train Epoch: 5 [500/907 (55%)] Loss: 2.088482 | TIME: 48.72 min
+Train Epoch: 5 [520/907 (57%)] Loss: 2.133571 | TIME: 48.95 min
+Train Epoch: 5 [540/907 (60%)] Loss: 1.694436 | TIME: 49.20 min
+Train Epoch: 5 [560/907 (62%)] Loss: 2.089040 | TIME: 49.43 min
+Train Epoch: 5 [580/907 (64%)] Loss: 1.928316 | TIME: 49.66 min
+Train Epoch: 5 [600/907 (66%)] Loss: 2.063408 | TIME: 49.89 min
+Train Epoch: 5 [620/907 (68%)] Loss: 1.627403 | TIME: 50.12 min
+Train Epoch: 5 [640/907 (71%)] Loss: 1.726597 | TIME: 50.36 min
+Train Epoch: 5 [660/907 (73%)] Loss: 1.968869 | TIME: 50.59 min
+Train Epoch: 5 [680/907 (75%)] Loss: 2.156160 | TIME: 50.82 min
+Train Epoch: 5 [700/907 (77%)] Loss: 1.971628 | TIME: 51.05 min
+Train Epoch: 5 [720/907 (79%)] Loss: 2.175249 | TIME: 51.28 min
+Train Epoch: 5 [740/907 (82%)] Loss: 1.800725 | TIME: 51.51 min
+Train Epoch: 5 [760/907 (84%)] Loss: 1.983327 | TIME: 51.74 min
+Train Epoch: 5 [780/907 (86%)] Loss: 1.890194 | TIME: 51.97 min
+Train Epoch: 5 [800/907 (88%)] Loss: 1.986054 | TIME: 52.21 min
+Train Epoch: 5 [820/907 (90%)] Loss: 1.949341 | TIME: 52.44 min
+Train Epoch: 5 [840/907 (93%)] Loss: 1.875101 | TIME: 52.67 min
+Train Epoch: 5 [860/907 (95%)] Loss: 1.684170 | TIME: 52.90 min
+Train Epoch: 5 [880/907 (97%)] Loss: 2.260770 | TIME: 53.13 min
+Train Epoch: 5 [900/907 (99%)] Loss: 1.853903 | TIME: 53.36 min
+|||train result:{'recall_at_1': 0.06085305364028983, 'recall_at_5': 0.19924968698833037, 'recall_at_10': 0.3127820150840306, 'recall_at_20': 0.4792242502215596, 'recall_at_30': 0.6060680702041328, 'MRR_mls': np.float64(0.22921174596338906)}
+|||train epoch 5 TIME: 53.46 min
+|||MEM: 9.7%
+
+DEV EPOCH 5
+|||dev result:{'recall_at_1': 0.05250793650793651, 'recall_at_5': 0.1185079365079365, 'recall_at_10': 0.19861904761904758, 'recall_at_20': 0.30173015873015885, 'recall_at_30': 0.4101746031746032, 'MRR_mls': np.float64(0.16098126276900915)}
+|||dev epoch 5 TIME: 53.54 min
+
+TEST EPOCH 5
+|||test result:{'recall_at_1': 0.08333333333333334, 'recall_at_5': 0.26103552532123964, 'recall_at_10': 0.35536659108087676, 'recall_at_20': 0.48703703703703705, 'recall_at_30': 0.5838624338624339, 'MRR_mls': np.float64(0.236348915166737)}
+|||test epoch 5 TIME: 53.61 min
+    epoch          : 5
+
+TRAIN EPOCH 6
+train:
+Train Epoch: 6 [0/907 (0%)] Loss: 1.736565 | TIME: 53.62 min
+Train Epoch: 6 [20/907 (2%)] Loss: 1.982618 | TIME: 53.85 min
+Train Epoch: 6 [40/907 (4%)] Loss: 1.756137 | TIME: 54.08 min
+Train Epoch: 6 [60/907 (7%)] Loss: 2.011741 | TIME: 54.31 min
+Train Epoch: 6 [80/907 (9%)] Loss: 1.665928 | TIME: 54.55 min
+Train Epoch: 6 [100/907 (11%)] Loss: 1.569992 | TIME: 54.78 min
+Train Epoch: 6 [120/907 (13%)] Loss: 1.995146 | TIME: 55.01 min
+Train Epoch: 6 [140/907 (15%)] Loss: 1.897974 | TIME: 55.24 min
+Train Epoch: 6 [160/907 (18%)] Loss: 1.958833 | TIME: 55.48 min
+Train Epoch: 6 [180/907 (20%)] Loss: 1.905977 | TIME: 55.71 min
+Train Epoch: 6 [200/907 (22%)] Loss: 2.074444 | TIME: 55.94 min
+Train Epoch: 6 [220/907 (24%)] Loss: 1.721212 | TIME: 56.17 min
+Train Epoch: 6 [240/907 (26%)] Loss: 1.350390 | TIME: 56.40 min
+Train Epoch: 6 [260/907 (29%)] Loss: 1.607680 | TIME: 56.64 min
+Train Epoch: 6 [280/907 (31%)] Loss: 1.945441 | TIME: 56.87 min
+Train Epoch: 6 [300/907 (33%)] Loss: 1.637203 | TIME: 57.10 min
+Train Epoch: 6 [320/907 (35%)] Loss: 1.998480 | TIME: 57.35 min
+Train Epoch: 6 [340/907 (37%)] Loss: 1.730465 | TIME: 57.58 min
+Train Epoch: 6 [360/907 (40%)] Loss: 1.947499 | TIME: 57.82 min
+Train Epoch: 6 [380/907 (42%)] Loss: 2.066450 | TIME: 58.05 min
+Train Epoch: 6 [400/907 (44%)] Loss: 1.733202 | TIME: 58.28 min
+Train Epoch: 6 [420/907 (46%)] Loss: 1.673031 | TIME: 58.52 min
+Train Epoch: 6 [440/907 (49%)] Loss: 1.799215 | TIME: 58.76 min
+Train Epoch: 6 [460/907 (51%)] Loss: 1.778339 | TIME: 59.00 min
+Train Epoch: 6 [480/907 (53%)] Loss: 1.872462 | TIME: 59.25 min
+Train Epoch: 6 [500/907 (55%)] Loss: 1.713417 | TIME: 59.49 min
+Train Epoch: 6 [520/907 (57%)] Loss: 1.789506 | TIME: 59.72 min
+Train Epoch: 6 [540/907 (60%)] Loss: 1.966937 | TIME: 59.95 min
+Train Epoch: 6 [560/907 (62%)] Loss: 1.968789 | TIME: 1.00 h
+Train Epoch: 6 [580/907 (64%)] Loss: 1.702369 | TIME: 1.01 h
+Train Epoch: 6 [600/907 (66%)] Loss: 1.744046 | TIME: 1.01 h
+Train Epoch: 6 [620/907 (68%)] Loss: 1.927149 | TIME: 1.01 h
+Train Epoch: 6 [640/907 (71%)] Loss: 1.926768 | TIME: 1.02 h
+Train Epoch: 6 [660/907 (73%)] Loss: 2.101218 | TIME: 1.02 h
+Train Epoch: 6 [680/907 (75%)] Loss: 1.775871 | TIME: 1.03 h
+Train Epoch: 6 [700/907 (77%)] Loss: 1.989225 | TIME: 1.03 h
+Train Epoch: 6 [720/907 (79%)] Loss: 1.493423 | TIME: 1.03 h
+Train Epoch: 6 [740/907 (82%)] Loss: 1.907820 | TIME: 1.04 h
+Train Epoch: 6 [760/907 (84%)] Loss: 2.122964 | TIME: 1.04 h
+Train Epoch: 6 [780/907 (86%)] Loss: 1.477013 | TIME: 1.05 h
+Train Epoch: 6 [800/907 (88%)] Loss: 1.688713 | TIME: 1.05 h
+Train Epoch: 6 [820/907 (90%)] Loss: 1.964697 | TIME: 1.05 h
+Train Epoch: 6 [840/907 (93%)] Loss: 1.889477 | TIME: 1.06 h
+Train Epoch: 6 [860/907 (95%)] Loss: 1.450479 | TIME: 1.06 h
+Train Epoch: 6 [880/907 (97%)] Loss: 1.718985 | TIME: 1.07 h
+Train Epoch: 6 [900/907 (99%)] Loss: 1.683058 | TIME: 1.07 h
+|||train result:{'recall_at_1': 0.07754492484487732, 'recall_at_5': 0.22499822471736267, 'recall_at_10': 0.3433222246389889, 'recall_at_20': 0.5104592193709302, 'recall_at_30': 0.6346610682109407, 'MRR_mls': np.float64(0.2539188883415403)}
+|||train epoch 6 TIME: 1.07 h
+|||MEM: 9.7%
+
+DEV EPOCH 6
+|||dev result:{'recall_at_1': 0.032063492063492065, 'recall_at_5': 0.12350793650793655, 'recall_at_10': 0.19150793650793652, 'recall_at_20': 0.29746031746031754, 'recall_at_30': 0.40412698412698417, 'MRR_mls': np.float64(0.1286983512075399)}
+|||dev epoch 6 TIME: 1.07 h
+
+TEST EPOCH 6
+|||test result:{'recall_at_1': 0.08560090702947848, 'recall_at_5': 0.23102796674225248, 'recall_at_10': 0.3323507180650038, 'recall_at_20': 0.46394557823129245, 'recall_at_30': 0.5768329554043842, 'MRR_mls': np.float64(0.23966222539766022)}
+|||test epoch 6 TIME: 1.07 h
+    epoch          : 6
+
+TRAIN EPOCH 7
+train:
+Train Epoch: 7 [0/907 (0%)] Loss: 1.574160 | TIME: 1.07 h
+Train Epoch: 7 [20/907 (2%)] Loss: 1.724258 | TIME: 1.08 h
+Train Epoch: 7 [40/907 (4%)] Loss: 2.135673 | TIME: 1.08 h
+Train Epoch: 7 [60/907 (7%)] Loss: 1.741907 | TIME: 1.09 h
+Train Epoch: 7 [80/907 (9%)] Loss: 1.633649 | TIME: 1.09 h
+Train Epoch: 7 [100/907 (11%)] Loss: 1.776570 | TIME: 1.09 h
+Train Epoch: 7 [120/907 (13%)] Loss: 1.769150 | TIME: 1.10 h
+Train Epoch: 7 [140/907 (15%)] Loss: 1.898664 | TIME: 1.10 h
+Train Epoch: 7 [160/907 (18%)] Loss: 1.954360 | TIME: 1.10 h
+Train Epoch: 7 [180/907 (20%)] Loss: 1.868937 | TIME: 1.11 h
+Train Epoch: 7 [200/907 (22%)] Loss: 1.515923 | TIME: 1.11 h
+Train Epoch: 7 [220/907 (24%)] Loss: 1.816012 | TIME: 1.12 h
+Train Epoch: 7 [240/907 (26%)] Loss: 1.973799 | TIME: 1.12 h
+Train Epoch: 7 [260/907 (29%)] Loss: 1.848958 | TIME: 1.12 h
+Train Epoch: 7 [280/907 (31%)] Loss: 1.536883 | TIME: 1.13 h
+Train Epoch: 7 [300/907 (33%)] Loss: 1.712933 | TIME: 1.13 h
+Train Epoch: 7 [320/907 (35%)] Loss: 2.048045 | TIME: 1.14 h
+Train Epoch: 7 [340/907 (37%)] Loss: 2.136838 | TIME: 1.14 h
+Train Epoch: 7 [360/907 (40%)] Loss: 1.614516 | TIME: 1.14 h
+Train Epoch: 7 [380/907 (42%)] Loss: 1.364560 | TIME: 1.15 h
+Train Epoch: 7 [400/907 (44%)] Loss: 1.699511 | TIME: 1.15 h
+Train Epoch: 7 [420/907 (46%)] Loss: 1.853255 | TIME: 1.16 h
+Train Epoch: 7 [440/907 (49%)] Loss: 1.386670 | TIME: 1.16 h
+Train Epoch: 7 [460/907 (51%)] Loss: 1.378627 | TIME: 1.16 h
+Train Epoch: 7 [480/907 (53%)] Loss: 1.473467 | TIME: 1.17 h
+Train Epoch: 7 [500/907 (55%)] Loss: 1.517299 | TIME: 1.17 h
+Train Epoch: 7 [520/907 (57%)] Loss: 1.686642 | TIME: 1.17 h
+Train Epoch: 7 [540/907 (60%)] Loss: 1.697342 | TIME: 1.18 h
+Train Epoch: 7 [560/907 (62%)] Loss: 1.710472 | TIME: 1.18 h
+Train Epoch: 7 [580/907 (64%)] Loss: 1.648235 | TIME: 1.19 h
+Train Epoch: 7 [600/907 (66%)] Loss: 1.692924 | TIME: 1.19 h
+Train Epoch: 7 [620/907 (68%)] Loss: 1.615974 | TIME: 1.19 h
+Train Epoch: 7 [640/907 (71%)] Loss: 1.773628 | TIME: 1.20 h
+Train Epoch: 7 [660/907 (73%)] Loss: 1.593231 | TIME: 1.20 h
+Train Epoch: 7 [680/907 (75%)] Loss: 1.893606 | TIME: 1.21 h
+Train Epoch: 7 [700/907 (77%)] Loss: 1.606311 | TIME: 1.21 h
+Train Epoch: 7 [720/907 (79%)] Loss: 1.944698 | TIME: 1.21 h
+Train Epoch: 7 [740/907 (82%)] Loss: 1.563255 | TIME: 1.22 h
+Train Epoch: 7 [760/907 (84%)] Loss: 1.915308 | TIME: 1.22 h
+Train Epoch: 7 [780/907 (86%)] Loss: 1.655631 | TIME: 1.22 h
+Train Epoch: 7 [800/907 (88%)] Loss: 1.769336 | TIME: 1.23 h
+Train Epoch: 7 [820/907 (90%)] Loss: 1.815026 | TIME: 1.23 h
+Train Epoch: 7 [840/907 (93%)] Loss: 1.535325 | TIME: 1.24 h
+Train Epoch: 7 [860/907 (95%)] Loss: 1.617059 | TIME: 1.24 h
+Train Epoch: 7 [880/907 (97%)] Loss: 1.672960 | TIME: 1.24 h
+Train Epoch: 7 [900/907 (99%)] Loss: 1.723238 | TIME: 1.25 h
+|||train result:{'recall_at_1': 0.09671300452712031, 'recall_at_5': 0.2594123794585555, 'recall_at_10': 0.379219058638723, 'recall_at_20': 0.5448634807653382, 'recall_at_30': 0.6630851334052841, 'MRR_mls': np.float64(0.28287320319227344)}
+|||train epoch 7 TIME: 1.25 h
+|||MEM: 5.9%
+
+DEV EPOCH 7
+|||dev result:{'recall_at_1': 0.037619047619047614, 'recall_at_5': 0.11228571428571431, 'recall_at_10': 0.1935079365079365, 'recall_at_20': 0.3131269841269841, 'recall_at_30': 0.4286825396825397, 'MRR_mls': np.float64(0.12764768597736245)}
+|||dev epoch 7 TIME: 1.25 h
+
+TEST EPOCH 7
+|||test result:{'recall_at_1': 0.059183673469387764, 'recall_at_5': 0.20192743764172327, 'recall_at_10': 0.3291761148904006, 'recall_at_20': 0.47830687830687824, 'recall_at_30': 0.585336356764928, 'MRR_mls': np.float64(0.20262881452502912)}
+|||test epoch 7 TIME: 1.25 h
+Saving best checkpoint: best_models/ELAM/V2_base_s42/recall_at_20_best_epoch.pth ...
+    epoch          : 7
+
+TRAIN EPOCH 8
+train:
+Train Epoch: 8 [0/907 (0%)] Loss: 1.797246 | TIME: 1.25 h
+Train Epoch: 8 [20/907 (2%)] Loss: 1.228381 | TIME: 1.26 h
+Train Epoch: 8 [40/907 (4%)] Loss: 1.927433 | TIME: 1.26 h
+Train Epoch: 8 [60/907 (7%)] Loss: 1.811623 | TIME: 1.27 h
+Train Epoch: 8 [80/907 (9%)] Loss: 1.823287 | TIME: 1.27 h
+Train Epoch: 8 [100/907 (11%)] Loss: 1.811683 | TIME: 1.27 h
+Train Epoch: 8 [120/907 (13%)] Loss: 1.717785 | TIME: 1.28 h
+Train Epoch: 8 [140/907 (15%)] Loss: 1.600703 | TIME: 1.28 h
+Train Epoch: 8 [160/907 (18%)] Loss: 1.380373 | TIME: 1.28 h
+Train Epoch: 8 [180/907 (20%)] Loss: 1.853102 | TIME: 1.29 h
+Train Epoch: 8 [200/907 (22%)] Loss: 1.700687 | TIME: 1.29 h
+Train Epoch: 8 [220/907 (24%)] Loss: 1.577090 | TIME: 1.30 h
+Train Epoch: 8 [240/907 (26%)] Loss: 1.416134 | TIME: 1.30 h
+Train Epoch: 8 [260/907 (29%)] Loss: 1.364345 | TIME: 1.30 h
+Train Epoch: 8 [280/907 (31%)] Loss: 1.522984 | TIME: 1.31 h
+Train Epoch: 8 [300/907 (33%)] Loss: 1.578030 | TIME: 1.31 h
+Train Epoch: 8 [320/907 (35%)] Loss: 1.484223 | TIME: 1.32 h
+Train Epoch: 8 [340/907 (37%)] Loss: 1.424209 | TIME: 1.32 h
+Train Epoch: 8 [360/907 (40%)] Loss: 1.535833 | TIME: 1.32 h
+Train Epoch: 8 [380/907 (42%)] Loss: 1.718491 | TIME: 1.33 h
+Train Epoch: 8 [400/907 (44%)] Loss: 1.541923 | TIME: 1.33 h
+Train Epoch: 8 [420/907 (46%)] Loss: 1.355788 | TIME: 1.34 h
+Train Epoch: 8 [440/907 (49%)] Loss: 1.825361 | TIME: 1.34 h
+Train Epoch: 8 [460/907 (51%)] Loss: 1.678039 | TIME: 1.34 h
+Train Epoch: 8 [480/907 (53%)] Loss: 1.696040 | TIME: 1.35 h
+Train Epoch: 8 [500/907 (55%)] Loss: 1.279522 | TIME: 1.35 h
+Train Epoch: 8 [520/907 (57%)] Loss: 1.445410 | TIME: 1.35 h
+Train Epoch: 8 [540/907 (60%)] Loss: 1.282182 | TIME: 1.36 h
+Train Epoch: 8 [560/907 (62%)] Loss: 1.800447 | TIME: 1.36 h
+Train Epoch: 8 [580/907 (64%)] Loss: 1.559212 | TIME: 1.37 h
+Train Epoch: 8 [600/907 (66%)] Loss: 1.518512 | TIME: 1.37 h
+Train Epoch: 8 [620/907 (68%)] Loss: 1.464954 | TIME: 1.37 h
+Train Epoch: 8 [640/907 (71%)] Loss: 1.205826 | TIME: 1.38 h
+Train Epoch: 8 [660/907 (73%)] Loss: 1.530476 | TIME: 1.38 h
+Train Epoch: 8 [680/907 (75%)] Loss: 1.892223 | TIME: 1.39 h
+Train Epoch: 8 [700/907 (77%)] Loss: 1.641580 | TIME: 1.39 h
+Train Epoch: 8 [720/907 (79%)] Loss: 1.685983 | TIME: 1.39 h
+Train Epoch: 8 [740/907 (82%)] Loss: 1.594542 | TIME: 1.40 h
+Train Epoch: 8 [760/907 (84%)] Loss: 1.431702 | TIME: 1.40 h
+Train Epoch: 8 [780/907 (86%)] Loss: 1.413019 | TIME: 1.40 h
+Train Epoch: 8 [800/907 (88%)] Loss: 1.671171 | TIME: 1.41 h
+Train Epoch: 8 [820/907 (90%)] Loss: 1.479655 | TIME: 1.41 h
+Train Epoch: 8 [840/907 (93%)] Loss: 1.630490 | TIME: 1.42 h
+Train Epoch: 8 [860/907 (95%)] Loss: 1.487450 | TIME: 1.42 h
+Train Epoch: 8 [880/907 (97%)] Loss: 1.455862 | TIME: 1.42 h
+Train Epoch: 8 [900/907 (99%)] Loss: 1.293737 | TIME: 1.43 h
+|||train result:{'recall_at_1': 0.11629196765663762, 'recall_at_5': 0.2959049426156008, 'recall_at_10': 0.41660471825368967, 'recall_at_20': 0.5795483909723415, 'recall_at_30': 0.6928221891830735, 'MRR_mls': np.float64(0.3102571511881248)}
+|||train epoch 8 TIME: 1.43 h
+|||MEM: 6.0%
+
+DEV EPOCH 8
+|||dev result:{'recall_at_1': 0.0495079365079365, 'recall_at_5': 0.11184126984126985, 'recall_at_10': 0.17795238095238092, 'recall_at_20': 0.31590476190476197, 'recall_at_30': 0.4165714285714286, 'MRR_mls': np.float64(0.13866365003989733)}
+|||dev epoch 8 TIME: 1.43 h
+
+TEST EPOCH 8
+|||test result:{'recall_at_1': 0.054421768707482984, 'recall_at_5': 0.2293272864701435, 'recall_at_10': 0.3040438397581255, 'recall_at_20': 0.4433106575963719, 'recall_at_30': 0.5803476946334089, 'MRR_mls': np.float64(0.19556058009774102)}
+|||test epoch 8 TIME: 1.43 h
+Saving best checkpoint: best_models/ELAM/V2_base_s42/recall_at_20_best_epoch.pth ...
+    epoch          : 8
+
+TRAIN EPOCH 9
+train:
+Train Epoch: 9 [0/907 (0%)] Loss: 1.692238 | TIME: 1.43 h
+Train Epoch: 9 [20/907 (2%)] Loss: 1.461959 | TIME: 1.44 h
+Train Epoch: 9 [40/907 (4%)] Loss: 1.474053 | TIME: 1.44 h
+Train Epoch: 9 [60/907 (7%)] Loss: 1.666002 | TIME: 1.45 h
+Train Epoch: 9 [80/907 (9%)] Loss: 1.339261 | TIME: 1.45 h
+Train Epoch: 9 [100/907 (11%)] Loss: 1.090578 | TIME: 1.45 h
+Train Epoch: 9 [120/907 (13%)] Loss: 1.466643 | TIME: 1.46 h
+Train Epoch: 9 [140/907 (15%)] Loss: 1.492675 | TIME: 1.46 h
+Train Epoch: 9 [160/907 (18%)] Loss: 1.542979 | TIME: 1.46 h
+Train Epoch: 9 [180/907 (20%)] Loss: 1.515466 | TIME: 1.47 h
+Train Epoch: 9 [200/907 (22%)] Loss: 1.809310 | TIME: 1.47 h
+Train Epoch: 9 [220/907 (24%)] Loss: 1.617391 | TIME: 1.48 h
+Train Epoch: 9 [240/907 (26%)] Loss: 1.559671 | TIME: 1.48 h
+Train Epoch: 9 [260/907 (29%)] Loss: 1.545216 | TIME: 1.48 h
+Train Epoch: 9 [280/907 (31%)] Loss: 1.291669 | TIME: 1.49 h
+Train Epoch: 9 [300/907 (33%)] Loss: 1.587088 | TIME: 1.49 h
+Train Epoch: 9 [320/907 (35%)] Loss: 1.685053 | TIME: 1.50 h
+Train Epoch: 9 [340/907 (37%)] Loss: 1.358883 | TIME: 1.50 h
+Train Epoch: 9 [360/907 (40%)] Loss: 1.437266 | TIME: 1.50 h
+Train Epoch: 9 [380/907 (42%)] Loss: 1.430573 | TIME: 1.51 h
+Train Epoch: 9 [400/907 (44%)] Loss: 1.474917 | TIME: 1.51 h
+Train Epoch: 9 [420/907 (46%)] Loss: 1.457606 | TIME: 1.51 h
+Train Epoch: 9 [440/907 (49%)] Loss: 1.271124 | TIME: 1.52 h
+Train Epoch: 9 [460/907 (51%)] Loss: 1.668481 | TIME: 1.52 h
+Train Epoch: 9 [480/907 (53%)] Loss: 1.542402 | TIME: 1.53 h
+Train Epoch: 9 [500/907 (55%)] Loss: 1.582324 | TIME: 1.53 h
+Train Epoch: 9 [520/907 (57%)] Loss: 1.430110 | TIME: 1.53 h
+Train Epoch: 9 [540/907 (60%)] Loss: 1.413449 | TIME: 1.54 h
+Train Epoch: 9 [560/907 (62%)] Loss: 1.592006 | TIME: 1.54 h
+Train Epoch: 9 [580/907 (64%)] Loss: 1.307538 | TIME: 1.55 h
+Train Epoch: 9 [600/907 (66%)] Loss: 1.343547 | TIME: 1.55 h
+Train Epoch: 9 [620/907 (68%)] Loss: 1.561871 | TIME: 1.55 h
+Train Epoch: 9 [640/907 (71%)] Loss: 1.468360 | TIME: 1.56 h
+Train Epoch: 9 [660/907 (73%)] Loss: 1.566672 | TIME: 1.56 h
+Train Epoch: 9 [680/907 (75%)] Loss: 1.501108 | TIME: 1.56 h
+Train Epoch: 9 [700/907 (77%)] Loss: 1.296304 | TIME: 1.57 h
+Train Epoch: 9 [720/907 (79%)] Loss: 1.652908 | TIME: 1.57 h
+Train Epoch: 9 [740/907 (82%)] Loss: 1.748728 | TIME: 1.58 h
+Train Epoch: 9 [760/907 (84%)] Loss: 1.801526 | TIME: 1.58 h
+Train Epoch: 9 [780/907 (86%)] Loss: 1.727982 | TIME: 1.58 h
+Train Epoch: 9 [800/907 (88%)] Loss: 1.585266 | TIME: 1.59 h
+Train Epoch: 9 [820/907 (90%)] Loss: 1.461471 | TIME: 1.59 h
+Train Epoch: 9 [840/907 (93%)] Loss: 1.563051 | TIME: 1.60 h
+Train Epoch: 9 [860/907 (95%)] Loss: 1.359989 | TIME: 1.60 h
+Train Epoch: 9 [880/907 (97%)] Loss: 1.909861 | TIME: 1.60 h
+Train Epoch: 9 [900/907 (99%)] Loss: 1.249523 | TIME: 1.61 h
+|||train result:{'recall_at_1': 0.13614431685284195, 'recall_at_5': 0.33142034197413067, 'recall_at_10': 0.45628355072837723, 'recall_at_20': 0.6116023522047439, 'recall_at_30': 0.7190284415196556, 'MRR_mls': np.float64(0.33601639092124014)}
+|||train epoch 9 TIME: 1.61 h
+|||MEM: 6.0%
+
+DEV EPOCH 9
+|||dev result:{'recall_at_1': 0.04317460317460317, 'recall_at_5': 0.1273968253968254, 'recall_at_10': 0.17684126984126985, 'recall_at_20': 0.28990476190476194, 'recall_at_30': 0.39319047619047615, 'MRR_mls': np.float64(0.13295864752498404)}
+|||dev epoch 9 TIME: 1.61 h
+
+TEST EPOCH 9
+|||test result:{'recall_at_1': 0.06598639455782314, 'recall_at_5': 0.19792139077853357, 'recall_at_10': 0.31613756613756616, 'recall_at_20': 0.45827664399092966, 'recall_at_30': 0.5847694633408917, 'MRR_mls': np.float64(0.21778286745353292)}
+|||test epoch 9 TIME: 1.61 h
+    epoch          : 9
+
+TRAIN EPOCH 10
+train:
+Train Epoch: 10 [0/907 (0%)] Loss: 1.380056 | TIME: 1.61 h
+Train Epoch: 10 [20/907 (2%)] Loss: 1.564193 | TIME: 1.62 h
+Train Epoch: 10 [40/907 (4%)] Loss: 1.347186 | TIME: 1.62 h
+Train Epoch: 10 [60/907 (7%)] Loss: 1.661172 | TIME: 1.62 h
+Train Epoch: 10 [80/907 (9%)] Loss: 1.037586 | TIME: 1.63 h
+Train Epoch: 10 [100/907 (11%)] Loss: 1.262130 | TIME: 1.63 h
+Train Epoch: 10 [120/907 (13%)] Loss: 1.413438 | TIME: 1.64 h
+Train Epoch: 10 [140/907 (15%)] Loss: 1.479913 | TIME: 1.64 h
+Train Epoch: 10 [160/907 (18%)] Loss: 1.644522 | TIME: 1.64 h
+Train Epoch: 10 [180/907 (20%)] Loss: 1.661008 | TIME: 1.65 h
+Train Epoch: 10 [200/907 (22%)] Loss: 1.398914 | TIME: 1.65 h
+Train Epoch: 10 [220/907 (24%)] Loss: 1.380773 | TIME: 1.65 h
+Train Epoch: 10 [240/907 (26%)] Loss: 1.345152 | TIME: 1.66 h
+Train Epoch: 10 [260/907 (29%)] Loss: 1.293466 | TIME: 1.66 h
+Train Epoch: 10 [280/907 (31%)] Loss: 1.187409 | TIME: 1.67 h
+Train Epoch: 10 [300/907 (33%)] Loss: 1.329403 | TIME: 1.67 h
+Train Epoch: 10 [320/907 (35%)] Loss: 1.398813 | TIME: 1.67 h
+Train Epoch: 10 [340/907 (37%)] Loss: 1.051944 | TIME: 1.68 h
+Train Epoch: 10 [360/907 (40%)] Loss: 1.406600 | TIME: 1.68 h
+Train Epoch: 10 [380/907 (42%)] Loss: 1.295709 | TIME: 1.69 h
+Train Epoch: 10 [400/907 (44%)] Loss: 1.368132 | TIME: 1.69 h
+Train Epoch: 10 [420/907 (46%)] Loss: 1.398001 | TIME: 1.69 h
+Train Epoch: 10 [440/907 (49%)] Loss: 1.292700 | TIME: 1.70 h
+Train Epoch: 10 [460/907 (51%)] Loss: 1.295731 | TIME: 1.70 h
+Train Epoch: 10 [480/907 (53%)] Loss: 1.341257 | TIME: 1.71 h
+Train Epoch: 10 [500/907 (55%)] Loss: 1.452663 | TIME: 1.71 h
+Train Epoch: 10 [520/907 (57%)] Loss: 1.225231 | TIME: 1.71 h
+Train Epoch: 10 [540/907 (60%)] Loss: 1.629219 | TIME: 1.72 h
+Train Epoch: 10 [560/907 (62%)] Loss: 1.399961 | TIME: 1.72 h
+Train Epoch: 10 [580/907 (64%)] Loss: 1.475396 | TIME: 1.73 h
+Train Epoch: 10 [600/907 (66%)] Loss: 1.682147 | TIME: 1.73 h
+Train Epoch: 10 [620/907 (68%)] Loss: 1.463311 | TIME: 1.73 h
+Train Epoch: 10 [640/907 (71%)] Loss: 1.353315 | TIME: 1.74 h
+Train Epoch: 10 [660/907 (73%)] Loss: 1.711120 | TIME: 1.74 h
+Train Epoch: 10 [680/907 (75%)] Loss: 1.370364 | TIME: 1.74 h
+Train Epoch: 10 [700/907 (77%)] Loss: 1.185336 | TIME: 1.75 h
+Train Epoch: 10 [720/907 (79%)] Loss: 1.344957 | TIME: 1.75 h
+Train Epoch: 10 [740/907 (82%)] Loss: 1.460499 | TIME: 1.76 h
+Train Epoch: 10 [760/907 (84%)] Loss: 1.724526 | TIME: 1.76 h
+Train Epoch: 10 [780/907 (86%)] Loss: 1.374929 | TIME: 1.76 h
+Train Epoch: 10 [800/907 (88%)] Loss: 1.536923 | TIME: 1.77 h
+Train Epoch: 10 [820/907 (90%)] Loss: 1.463477 | TIME: 1.77 h
+Train Epoch: 10 [840/907 (93%)] Loss: 1.371609 | TIME: 1.78 h
+Train Epoch: 10 [860/907 (95%)] Loss: 1.418662 | TIME: 1.78 h
+Train Epoch: 10 [880/907 (97%)] Loss: 1.462703 | TIME: 1.78 h
+Train Epoch: 10 [900/907 (99%)] Loss: 1.573378 | TIME: 1.79 h
+|||train result:{'recall_at_1': 0.15415190621097233, 'recall_at_5': 0.36654030085520417, 'recall_at_10': 0.49271804672763014, 'recall_at_20': 0.6431707313677187, 'recall_at_30': 0.7439390458447596, 'MRR_mls': np.float64(0.35761014010049746)}
+|||train epoch 10 TIME: 1.79 h
+|||MEM: 9.2%
+
+DEV EPOCH 10
+|||dev result:{'recall_at_1': 0.04095238095238095, 'recall_at_5': 0.09461904761904762, 'recall_at_10': 0.1913968253968254, 'recall_at_20': 0.32768253968253963, 'recall_at_30': 0.422015873015873, 'MRR_mls': np.float64(0.1318424756907191)}
+|||dev epoch 10 TIME: 1.79 h
+
+TEST EPOCH 10
+|||test result:{'recall_at_1': 0.06575963718820861, 'recall_at_5': 0.19089191232048366, 'recall_at_10': 0.31602418745275895, 'recall_at_20': 0.4470899470899469, 'recall_at_30': 0.6019274376417236, 'MRR_mls': np.float64(0.20384267267464917)}
+|||test epoch 10 TIME: 1.79 h
+Saving best checkpoint: best_models/ELAM/V2_base_s42/recall_at_20_best_epoch.pth ...
+    epoch          : 10
+[V2_base_s42] EXIT=0 wall=6480s
+[V2_base_s42] DONE dev-best-epoch=10

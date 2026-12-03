@@ -1,0 +1,869 @@
+The following values were not passed to `accelerate launch` and had defaults used instead:
+	`--num_machines` was set to a value of `1`
+	`--dynamo_backend` was set to a value of `'no'`
+To avoid this warning pass in values for each of the problematic parameters or run `accelerate config`.
+/hy-tmp/gear/work2/trainer/trainer.py:20: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = GradScaler()
+You are using the default legacy behaviour of the <class 'transformers.models.t5.tokenization_t5.T5Tokenizer'>. This is expected, and simply means that the `legacy` (previous) behavior will be used so nothing changes for you. If you want to use the new behaviour, set `legacy=False`. This should only be set if you understand what it means, and thoroughly read the reason why this was added as explained in https://github.com/huggingface/transformers/pull/24565
+|||SEED_KNOB: seed = 45
+  0%|          | 0/2363 [00:00<?, ?it/s]100%|██████████| 2363/2363 [00:00<00:00, 145175.63it/s]
+------TIME-------> 0.9430742263793945
+getting decode tree from Seq_ids/ELAM/decode_tree/tree.pickle
+|||P0_DEV_V2: sanitizing training label lists; held-out IDs = 297
+RankinglossModel_v6(
+  (model): T5ForConditionalGeneration(
+    (shared): Embedding(32596, 512)
+    (encoder): T5Stack(
+      (embed_tokens): Embedding(32596, 512)
+      (block): ModuleList(
+        (0): T5Block(
+          (layer): ModuleList(
+            (0): T5LayerSelfAttention(
+              (SelfAttention): T5Attention(
+                (q): Linear(in_features=512, out_features=384, bias=False)
+                (k): Linear(in_features=512, out_features=384, bias=False)
+                (v): Linear(in_features=512, out_features=384, bias=False)
+                (o): Linear(in_features=384, out_features=512, bias=False)
+                (relative_attention_bias): Embedding(32, 6)
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+            (1): T5LayerFF(
+              (DenseReluDense): T5DenseGatedActDense(
+                (wi_0): Linear(in_features=512, out_features=1024, bias=False)
+                (wi_1): Linear(in_features=512, out_features=1024, bias=False)
+                (wo): Linear(in_features=1024, out_features=512, bias=False)
+                (dropout): Dropout(p=0.1, inplace=False)
+                (act): NewGELUActivation()
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+          )
+        )
+        (1-7): 7 x T5Block(
+          (layer): ModuleList(
+            (0): T5LayerSelfAttention(
+              (SelfAttention): T5Attention(
+                (q): Linear(in_features=512, out_features=384, bias=False)
+                (k): Linear(in_features=512, out_features=384, bias=False)
+                (v): Linear(in_features=512, out_features=384, bias=False)
+                (o): Linear(in_features=384, out_features=512, bias=False)
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+            (1): T5LayerFF(
+              (DenseReluDense): T5DenseGatedActDense(
+                (wi_0): Linear(in_features=512, out_features=1024, bias=False)
+                (wi_1): Linear(in_features=512, out_features=1024, bias=False)
+                (wo): Linear(in_features=1024, out_features=512, bias=False)
+                (dropout): Dropout(p=0.1, inplace=False)
+                (act): NewGELUActivation()
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+          )
+        )
+      )
+      (final_layer_norm): T5LayerNorm()
+      (dropout): Dropout(p=0.1, inplace=False)
+    )
+    (decoder): T5Stack(
+      (embed_tokens): Embedding(32596, 512)
+      (block): ModuleList(
+        (0): T5Block(
+          (layer): ModuleList(
+            (0): T5LayerSelfAttention(
+              (SelfAttention): T5Attention(
+                (q): Linear(in_features=512, out_features=384, bias=False)
+                (k): Linear(in_features=512, out_features=384, bias=False)
+                (v): Linear(in_features=512, out_features=384, bias=False)
+                (o): Linear(in_features=384, out_features=512, bias=False)
+                (relative_attention_bias): Embedding(32, 6)
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+            (1): T5LayerCrossAttention(
+              (EncDecAttention): T5Attention(
+                (q): Linear(in_features=512, out_features=384, bias=False)
+                (k): Linear(in_features=512, out_features=384, bias=False)
+                (v): Linear(in_features=512, out_features=384, bias=False)
+                (o): Linear(in_features=384, out_features=512, bias=False)
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+            (2): T5LayerFF(
+              (DenseReluDense): T5DenseGatedActDense(
+                (wi_0): Linear(in_features=512, out_features=1024, bias=False)
+                (wi_1): Linear(in_features=512, out_features=1024, bias=False)
+                (wo): Linear(in_features=1024, out_features=512, bias=False)
+                (dropout): Dropout(p=0.1, inplace=False)
+                (act): NewGELUActivation()
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+          )
+        )
+        (1-7): 7 x T5Block(
+          (layer): ModuleList(
+            (0): T5LayerSelfAttention(
+              (SelfAttention): T5Attention(
+                (q): Linear(in_features=512, out_features=384, bias=False)
+                (k): Linear(in_features=512, out_features=384, bias=False)
+                (v): Linear(in_features=512, out_features=384, bias=False)
+                (o): Linear(in_features=384, out_features=512, bias=False)
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+            (1): T5LayerCrossAttention(
+              (EncDecAttention): T5Attention(
+                (q): Linear(in_features=512, out_features=384, bias=False)
+                (k): Linear(in_features=512, out_features=384, bias=False)
+                (v): Linear(in_features=512, out_features=384, bias=False)
+                (o): Linear(in_features=384, out_features=512, bias=False)
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+            (2): T5LayerFF(
+              (DenseReluDense): T5DenseGatedActDense(
+                (wi_0): Linear(in_features=512, out_features=1024, bias=False)
+                (wi_1): Linear(in_features=512, out_features=1024, bias=False)
+                (wo): Linear(in_features=1024, out_features=512, bias=False)
+                (dropout): Dropout(p=0.1, inplace=False)
+                (act): NewGELUActivation()
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+          )
+        )
+      )
+      (final_layer_norm): T5LayerNorm()
+      (dropout): Dropout(p=0.1, inplace=False)
+    )
+    (lm_head): Linear(in_features=512, out_features=32596, bias=False)
+  )
+)
+Trainable parameters: 77440384
+The following generation flags are not valid and may be ignored: ['top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+|||P0_DEV: checkpoint selection on: dev
+
+TRAIN EPOCH 1
+train:
+|||I6_SIB: resolved sib_lambda = 0.1
+|||I9_MARGIN: resolved margin_lambda = 1.0, margin_m = 1.0, margin_pairs = AB, num_beams = 30, labels_size = 10, L = 3
+Train Epoch: 1 [0/907 (0%)] Loss: 25.089954 | TIME: 1.59 s
+Train Epoch: 1 [20/907 (2%)] Loss: 19.383507 | TIME: 15.62 s
+Train Epoch: 1 [40/907 (4%)] Loss: 12.674198 | TIME: 29.70 s
+Train Epoch: 1 [60/907 (7%)] Loss: 14.660201 | TIME: 43.94 s
+Train Epoch: 1 [80/907 (9%)] Loss: 14.536400 | TIME: 58.32 s
+|||I9_MARGIN stats@100: pairsA/batch=30.8 pairsB/batch=1727.3 violated=0.702 mean_loss=5.0541 gold_in_beam=0.018
+Train Epoch: 1 [100/907 (11%)] Loss: 11.282558 | TIME: 1.21 min
+Train Epoch: 1 [120/907 (13%)] Loss: 10.385428 | TIME: 1.45 min
+Train Epoch: 1 [140/907 (15%)] Loss: 11.578498 | TIME: 1.69 min
+Train Epoch: 1 [160/907 (18%)] Loss: 9.908792 | TIME: 1.93 min
+Train Epoch: 1 [180/907 (20%)] Loss: 9.610318 | TIME: 2.16 min
+|||I9_MARGIN stats@200: pairsA/batch=39.7 pairsB/batch=1709.2 violated=0.795 mean_loss=2.2993 gold_in_beam=0.024
+Train Epoch: 1 [200/907 (22%)] Loss: 9.290757 | TIME: 2.40 min
+Train Epoch: 1 [220/907 (24%)] Loss: 9.321009 | TIME: 2.64 min
+Train Epoch: 1 [240/907 (26%)] Loss: 9.396532 | TIME: 2.87 min
+Train Epoch: 1 [260/907 (29%)] Loss: 9.135589 | TIME: 3.11 min
+Train Epoch: 1 [280/907 (31%)] Loss: 8.863228 | TIME: 3.35 min
+|||I9_MARGIN stats@300: pairsA/batch=39.3 pairsB/batch=1681.6 violated=0.755 mean_loss=1.7595 gold_in_beam=0.024
+Train Epoch: 1 [300/907 (33%)] Loss: 8.621693 | TIME: 3.59 min
+Train Epoch: 1 [320/907 (35%)] Loss: 8.426919 | TIME: 3.83 min
+Train Epoch: 1 [340/907 (37%)] Loss: 8.047481 | TIME: 4.07 min
+Train Epoch: 1 [360/907 (40%)] Loss: 8.393874 | TIME: 4.31 min
+Train Epoch: 1 [380/907 (42%)] Loss: 8.009234 | TIME: 4.54 min
+|||I9_MARGIN stats@400: pairsA/batch=51.5 pairsB/batch=1650.0 violated=0.747 mean_loss=1.6220 gold_in_beam=0.031
+Train Epoch: 1 [400/907 (44%)] Loss: 7.835622 | TIME: 4.78 min
+Train Epoch: 1 [420/907 (46%)] Loss: 8.031182 | TIME: 5.02 min
+Train Epoch: 1 [440/907 (49%)] Loss: 7.705865 | TIME: 5.25 min
+Train Epoch: 1 [460/907 (51%)] Loss: 7.584078 | TIME: 5.49 min
+Train Epoch: 1 [480/907 (53%)] Loss: 7.065526 | TIME: 5.73 min
+|||I9_MARGIN stats@500: pairsA/batch=58.8 pairsB/batch=1648.4 violated=0.757 mean_loss=1.5364 gold_in_beam=0.036
+Train Epoch: 1 [500/907 (55%)] Loss: 7.041566 | TIME: 5.96 min
+Train Epoch: 1 [520/907 (57%)] Loss: 6.859687 | TIME: 6.20 min
+Train Epoch: 1 [540/907 (60%)] Loss: 6.771167 | TIME: 6.44 min
+Train Epoch: 1 [560/907 (62%)] Loss: 6.431626 | TIME: 6.67 min
+Train Epoch: 1 [580/907 (64%)] Loss: 6.427267 | TIME: 6.91 min
+|||I9_MARGIN stats@600: pairsA/batch=69.2 pairsB/batch=1645.0 violated=0.804 mean_loss=1.3784 gold_in_beam=0.042
+Train Epoch: 1 [600/907 (66%)] Loss: 6.359787 | TIME: 7.15 min
+Train Epoch: 1 [620/907 (68%)] Loss: 6.609294 | TIME: 7.39 min
+Train Epoch: 1 [640/907 (71%)] Loss: 6.294025 | TIME: 7.63 min
+Train Epoch: 1 [660/907 (73%)] Loss: 6.630119 | TIME: 7.86 min
+Train Epoch: 1 [680/907 (75%)] Loss: 6.384034 | TIME: 8.10 min
+|||I9_MARGIN stats@700: pairsA/batch=81.5 pairsB/batch=1698.7 violated=0.825 mean_loss=1.3039 gold_in_beam=0.047
+Train Epoch: 1 [700/907 (77%)] Loss: 6.480455 | TIME: 8.34 min
+Train Epoch: 1 [720/907 (79%)] Loss: 6.449768 | TIME: 8.58 min
+Train Epoch: 1 [740/907 (82%)] Loss: 6.069118 | TIME: 8.81 min
+Train Epoch: 1 [760/907 (84%)] Loss: 6.140711 | TIME: 9.05 min
+Train Epoch: 1 [780/907 (86%)] Loss: 5.952214 | TIME: 9.29 min
+|||I9_MARGIN stats@800: pairsA/batch=80.3 pairsB/batch=1653.7 violated=0.839 mean_loss=1.2736 gold_in_beam=0.048
+Train Epoch: 1 [800/907 (88%)] Loss: 6.170501 | TIME: 9.53 min
+Train Epoch: 1 [820/907 (90%)] Loss: 6.097289 | TIME: 9.77 min
+Train Epoch: 1 [840/907 (93%)] Loss: 5.971995 | TIME: 10.01 min
+Train Epoch: 1 [860/907 (95%)] Loss: 5.880617 | TIME: 10.25 min
+Train Epoch: 1 [880/907 (97%)] Loss: 5.879621 | TIME: 10.49 min
+|||I9_MARGIN stats@900: pairsA/batch=96.9 pairsB/batch=1621.3 violated=0.850 mean_loss=1.2594 gold_in_beam=0.058
+Train Epoch: 1 [900/907 (99%)] Loss: 5.929495 | TIME: 10.73 min
+|||train result:{'recall_at_1': 0.0014118892418568472, 'recall_at_5': 0.006026296361605495, 'recall_at_10': 0.011650834328138078, 'recall_at_20': 0.021964413390424674, 'recall_at_30': 0.03111241497415566, 'MRR_mls': np.float64(0.02140794511500674)}
+|||train epoch 1 TIME: 10.81 min
+|||MEM: 8.9%
+
+DEV EPOCH 1
+|||dev result:{'recall_at_1': 0.0, 'recall_at_5': 0.0038888888888888883, 'recall_at_10': 0.009111111111111111, 'recall_at_20': 0.011333333333333332, 'recall_at_30': 0.021555555555555557, 'MRR_mls': np.float64(0.007544181575429109)}
+|||dev epoch 1 TIME: 10.88 min
+
+TEST EPOCH 1
+|||test result:{'recall_at_1': 0.0, 'recall_at_5': 0.005668934240362811, 'recall_at_10': 0.01020408163265306, 'recall_at_20': 0.02913832199546485, 'recall_at_30': 0.04576719576719576, 'MRR_mls': np.float64(0.00831929317439082)}
+|||test epoch 1 TIME: 10.95 min
+Saving best checkpoint: best_models/ELAM/V2_jcm_s45/recall_at_20_best_epoch.pth ...
+    epoch          : 1
+Warning: Metric 'val_loss' is not found. Model performance monitoring is disabled.
+
+TRAIN EPOCH 2
+train:
+Train Epoch: 2 [0/907 (0%)] Loss: 6.265854 | TIME: 10.99 min
+Train Epoch: 2 [20/907 (2%)] Loss: 6.052777 | TIME: 11.23 min
+Train Epoch: 2 [40/907 (4%)] Loss: 5.945065 | TIME: 11.47 min
+Train Epoch: 2 [60/907 (7%)] Loss: 5.706755 | TIME: 11.71 min
+Train Epoch: 2 [80/907 (9%)] Loss: 5.927593 | TIME: 11.94 min
+|||I9_MARGIN stats@1000: pairsA/batch=103.0 pairsB/batch=1599.9 violated=0.856 mean_loss=1.2014 gold_in_beam=0.063
+Train Epoch: 2 [100/907 (11%)] Loss: 5.869970 | TIME: 12.18 min
+Train Epoch: 2 [120/907 (13%)] Loss: 5.898460 | TIME: 12.42 min
+Train Epoch: 2 [140/907 (15%)] Loss: 6.034945 | TIME: 12.65 min
+Train Epoch: 2 [160/907 (18%)] Loss: 6.040308 | TIME: 12.89 min
+Train Epoch: 2 [180/907 (20%)] Loss: 5.938818 | TIME: 13.13 min
+|||I9_MARGIN stats@1100: pairsA/batch=124.5 pairsB/batch=1578.8 violated=0.860 mean_loss=1.2100 gold_in_beam=0.076
+Train Epoch: 2 [200/907 (22%)] Loss: 5.745198 | TIME: 13.37 min
+Train Epoch: 2 [220/907 (24%)] Loss: 5.871050 | TIME: 13.60 min
+Train Epoch: 2 [240/907 (26%)] Loss: 5.730591 | TIME: 13.84 min
+Train Epoch: 2 [260/907 (29%)] Loss: 5.682827 | TIME: 14.08 min
+Train Epoch: 2 [280/907 (31%)] Loss: 6.112085 | TIME: 14.31 min
+|||I9_MARGIN stats@1200: pairsA/batch=147.4 pairsB/batch=1563.9 violated=0.855 mean_loss=1.1672 gold_in_beam=0.089
+Train Epoch: 2 [300/907 (33%)] Loss: 5.723189 | TIME: 14.55 min
+Train Epoch: 2 [320/907 (35%)] Loss: 5.749825 | TIME: 14.78 min
+Train Epoch: 2 [340/907 (37%)] Loss: 5.911071 | TIME: 15.02 min
+Train Epoch: 2 [360/907 (40%)] Loss: 5.809272 | TIME: 15.26 min
+Train Epoch: 2 [380/907 (42%)] Loss: 5.843251 | TIME: 15.50 min
+|||I9_MARGIN stats@1300: pairsA/batch=175.4 pairsB/batch=1550.5 violated=0.857 mean_loss=1.1523 gold_in_beam=0.106
+Train Epoch: 2 [400/907 (44%)] Loss: 5.654185 | TIME: 15.74 min
+Train Epoch: 2 [420/907 (46%)] Loss: 5.753754 | TIME: 15.97 min
+Train Epoch: 2 [440/907 (49%)] Loss: 5.685431 | TIME: 16.21 min
+Train Epoch: 2 [460/907 (51%)] Loss: 5.709247 | TIME: 16.45 min
+Train Epoch: 2 [480/907 (53%)] Loss: 5.858387 | TIME: 16.69 min
+|||I9_MARGIN stats@1400: pairsA/batch=199.6 pairsB/batch=1484.1 violated=0.861 mean_loss=1.1442 gold_in_beam=0.123
+Train Epoch: 2 [500/907 (55%)] Loss: 5.785932 | TIME: 16.93 min
+Train Epoch: 2 [520/907 (57%)] Loss: 5.631709 | TIME: 17.17 min
+Train Epoch: 2 [540/907 (60%)] Loss: 5.759356 | TIME: 17.41 min
+Train Epoch: 2 [560/907 (62%)] Loss: 5.742241 | TIME: 17.65 min
+Train Epoch: 2 [580/907 (64%)] Loss: 5.604605 | TIME: 17.89 min
+|||I9_MARGIN stats@1500: pairsA/batch=236.8 pairsB/batch=1479.5 violated=0.873 mean_loss=1.1505 gold_in_beam=0.144
+Train Epoch: 2 [600/907 (66%)] Loss: 5.708915 | TIME: 18.13 min
+Train Epoch: 2 [620/907 (68%)] Loss: 5.580019 | TIME: 18.37 min
+Train Epoch: 2 [640/907 (71%)] Loss: 5.713728 | TIME: 18.61 min
+Train Epoch: 2 [660/907 (73%)] Loss: 5.798033 | TIME: 18.84 min
+Train Epoch: 2 [680/907 (75%)] Loss: 5.649631 | TIME: 19.08 min
+|||I9_MARGIN stats@1600: pairsA/batch=291.4 pairsB/batch=1398.5 violated=0.877 mean_loss=1.1397 gold_in_beam=0.179
+Train Epoch: 2 [700/907 (77%)] Loss: 5.512915 | TIME: 19.32 min
+Train Epoch: 2 [720/907 (79%)] Loss: 5.627142 | TIME: 19.56 min
+Train Epoch: 2 [740/907 (82%)] Loss: 5.845566 | TIME: 19.80 min
+Train Epoch: 2 [760/907 (84%)] Loss: 5.686352 | TIME: 20.03 min
+Train Epoch: 2 [780/907 (86%)] Loss: 5.566391 | TIME: 20.27 min
+|||I9_MARGIN stats@1700: pairsA/batch=355.4 pairsB/batch=1325.0 violated=0.872 mean_loss=1.1196 gold_in_beam=0.220
+Train Epoch: 2 [800/907 (88%)] Loss: 5.592829 | TIME: 20.51 min
+Train Epoch: 2 [820/907 (90%)] Loss: 5.700294 | TIME: 20.75 min
+Train Epoch: 2 [840/907 (93%)] Loss: 5.501403 | TIME: 20.99 min
+Train Epoch: 2 [860/907 (95%)] Loss: 5.604710 | TIME: 21.22 min
+Train Epoch: 2 [880/907 (97%)] Loss: 5.698590 | TIME: 21.46 min
+|||I9_MARGIN stats@1800: pairsA/batch=444.3 pairsB/batch=1246.1 violated=0.872 mean_loss=1.1034 gold_in_beam=0.273
+Train Epoch: 2 [900/907 (99%)] Loss: 5.752760 | TIME: 21.70 min
+|||train result:{'recall_at_1': 0.008391833123034475, 'recall_at_5': 0.032361274093991456, 'recall_at_10': 0.05603899932937092, 'recall_at_20': 0.09216629932737207, 'recall_at_30': 0.11928026561012978, 'MRR_mls': np.float64(0.07205600434244283)}
+|||train epoch 2 TIME: 21.78 min
+|||MEM: 9.0%
+
+DEV EPOCH 2
+|||dev result:{'recall_at_1': 0.012222222222222221, 'recall_at_5': 0.021666666666666667, 'recall_at_10': 0.034999999999999996, 'recall_at_20': 0.07555555555555556, 'recall_at_30': 0.11055555555555557, 'MRR_mls': np.float64(0.03636463427139559)}
+|||dev epoch 2 TIME: 21.86 min
+
+TEST EPOCH 2
+|||test result:{'recall_at_1': 0.016061980347694634, 'recall_at_5': 0.06557067271352986, 'recall_at_10': 0.10185185185185185, 'recall_at_20': 0.14663643235071805, 'recall_at_30': 0.19731670445956148, 'MRR_mls': np.float64(0.06925159804779009)}
+|||test epoch 2 TIME: 21.93 min
+Saving best checkpoint: best_models/ELAM/V2_jcm_s45/recall_at_20_best_epoch.pth ...
+    epoch          : 2
+
+TRAIN EPOCH 3
+train:
+Train Epoch: 3 [0/907 (0%)] Loss: 5.582682 | TIME: 21.98 min
+Train Epoch: 3 [20/907 (2%)] Loss: 5.593287 | TIME: 22.22 min
+Train Epoch: 3 [40/907 (4%)] Loss: 5.731702 | TIME: 22.45 min
+Train Epoch: 3 [60/907 (7%)] Loss: 5.662790 | TIME: 22.69 min
+Train Epoch: 3 [80/907 (9%)] Loss: 5.682649 | TIME: 22.93 min
+|||I9_MARGIN stats@1900: pairsA/batch=520.0 pairsB/batch=1131.4 violated=0.874 mean_loss=1.1002 gold_in_beam=0.325
+Train Epoch: 3 [100/907 (11%)] Loss: 5.370339 | TIME: 23.17 min
+Train Epoch: 3 [120/907 (13%)] Loss: 5.512713 | TIME: 23.40 min
+Train Epoch: 3 [140/907 (15%)] Loss: 5.340767 | TIME: 23.64 min
+Train Epoch: 3 [160/907 (18%)] Loss: 5.533811 | TIME: 23.88 min
+Train Epoch: 3 [180/907 (20%)] Loss: 5.472187 | TIME: 24.11 min
+|||I9_MARGIN stats@2000: pairsA/batch=611.5 pairsB/batch=1042.0 violated=0.871 mean_loss=1.0992 gold_in_beam=0.381
+Train Epoch: 3 [200/907 (22%)] Loss: 5.408322 | TIME: 24.35 min
+Train Epoch: 3 [220/907 (24%)] Loss: 5.689735 | TIME: 24.58 min
+Train Epoch: 3 [240/907 (26%)] Loss: 5.569960 | TIME: 24.83 min
+Train Epoch: 3 [260/907 (29%)] Loss: 5.401626 | TIME: 25.06 min
+Train Epoch: 3 [280/907 (31%)] Loss: 5.907763 | TIME: 25.30 min
+|||I9_MARGIN stats@2100: pairsA/batch=684.1 pairsB/batch=939.8 violated=0.871 mean_loss=1.0808 gold_in_beam=0.432
+Train Epoch: 3 [300/907 (33%)] Loss: 5.531824 | TIME: 25.54 min
+Train Epoch: 3 [320/907 (35%)] Loss: 5.501989 | TIME: 25.77 min
+Train Epoch: 3 [340/907 (37%)] Loss: 5.381748 | TIME: 26.01 min
+Train Epoch: 3 [360/907 (40%)] Loss: 5.430734 | TIME: 26.25 min
+Train Epoch: 3 [380/907 (42%)] Loss: 5.215186 | TIME: 26.48 min
+|||I9_MARGIN stats@2200: pairsA/batch=756.2 pairsB/batch=871.5 violated=0.863 mean_loss=1.0711 gold_in_beam=0.474
+Train Epoch: 3 [400/907 (44%)] Loss: 5.380212 | TIME: 26.72 min
+Train Epoch: 3 [420/907 (46%)] Loss: 5.141313 | TIME: 26.95 min
+Train Epoch: 3 [440/907 (49%)] Loss: 5.402874 | TIME: 27.19 min
+Train Epoch: 3 [460/907 (51%)] Loss: 5.574247 | TIME: 27.43 min
+Train Epoch: 3 [480/907 (53%)] Loss: 5.526732 | TIME: 27.67 min
+|||I9_MARGIN stats@2300: pairsA/batch=818.4 pairsB/batch=805.8 violated=0.858 mean_loss=1.0736 gold_in_beam=0.514
+Train Epoch: 3 [500/907 (55%)] Loss: 5.609734 | TIME: 27.91 min
+Train Epoch: 3 [520/907 (57%)] Loss: 5.322168 | TIME: 28.14 min
+Train Epoch: 3 [540/907 (60%)] Loss: 5.249566 | TIME: 28.38 min
+Train Epoch: 3 [560/907 (62%)] Loss: 5.411027 | TIME: 28.62 min
+Train Epoch: 3 [580/907 (64%)] Loss: 5.362682 | TIME: 28.85 min
+|||I9_MARGIN stats@2400: pairsA/batch=826.2 pairsB/batch=748.2 violated=0.855 mean_loss=1.0807 gold_in_beam=0.534
+Train Epoch: 3 [600/907 (66%)] Loss: 5.454279 | TIME: 29.09 min
+Train Epoch: 3 [620/907 (68%)] Loss: 5.557160 | TIME: 29.33 min
+Train Epoch: 3 [640/907 (71%)] Loss: 5.068724 | TIME: 29.57 min
+Train Epoch: 3 [660/907 (73%)] Loss: 5.289043 | TIME: 29.80 min
+Train Epoch: 3 [680/907 (75%)] Loss: 5.278856 | TIME: 30.04 min
+|||I9_MARGIN stats@2500: pairsA/batch=917.7 pairsB/batch=684.5 violated=0.846 mean_loss=1.0859 gold_in_beam=0.581
+Train Epoch: 3 [700/907 (77%)] Loss: 5.259794 | TIME: 30.28 min
+Train Epoch: 3 [720/907 (79%)] Loss: 5.007969 | TIME: 30.51 min
+Train Epoch: 3 [740/907 (82%)] Loss: 4.967117 | TIME: 30.75 min
+Train Epoch: 3 [760/907 (84%)] Loss: 5.251833 | TIME: 30.99 min
+Train Epoch: 3 [780/907 (86%)] Loss: 5.336674 | TIME: 31.22 min
+|||I9_MARGIN stats@2600: pairsA/batch=922.2 pairsB/batch=638.2 violated=0.838 mean_loss=1.1004 gold_in_beam=0.599
+Train Epoch: 3 [800/907 (88%)] Loss: 5.223879 | TIME: 31.46 min
+Train Epoch: 3 [820/907 (90%)] Loss: 4.961676 | TIME: 31.70 min
+Train Epoch: 3 [840/907 (93%)] Loss: 5.151599 | TIME: 31.93 min
+Train Epoch: 3 [860/907 (95%)] Loss: 4.937053 | TIME: 32.17 min
+Train Epoch: 3 [880/907 (97%)] Loss: 5.070772 | TIME: 32.41 min
+|||I9_MARGIN stats@2700: pairsA/batch=955.6 pairsB/batch=617.8 violated=0.829 mean_loss=1.1200 gold_in_beam=0.616
+Train Epoch: 3 [900/907 (99%)] Loss: 4.843628 | TIME: 32.65 min
+|||train result:{'recall_at_1': 0.03691556527037931, 'recall_at_5': 0.12872970720169016, 'recall_at_10': 0.20772570679869604, 'recall_at_20': 0.33246983486489906, 'recall_at_30': 0.4253262069410697, 'MRR_mls': np.float64(0.17557224532204435)}
+|||train epoch 3 TIME: 32.74 min
+|||MEM: 9.1%
+
+DEV EPOCH 3
+|||dev result:{'recall_at_1': 0.014285714285714285, 'recall_at_5': 0.07628571428571429, 'recall_at_10': 0.13139682539682543, 'recall_at_20': 0.23523809523809533, 'recall_at_30': 0.30663492063492065, 'MRR_mls': np.float64(0.09046275473377711)}
+|||dev epoch 3 TIME: 32.81 min
+
+TEST EPOCH 3
+|||test result:{'recall_at_1': 0.06598639455782314, 'recall_at_5': 0.21549508692365824, 'recall_at_10': 0.3136432350718066, 'recall_at_20': 0.4374527588813304, 'recall_at_30': 0.5432350718065005, 'MRR_mls': np.float64(0.21448104064591003)}
+|||test epoch 3 TIME: 32.88 min
+Saving best checkpoint: best_models/ELAM/V2_jcm_s45/recall_at_20_best_epoch.pth ...
+    epoch          : 3
+
+TRAIN EPOCH 4
+train:
+Train Epoch: 4 [0/907 (0%)] Loss: 4.999509 | TIME: 32.93 min
+Train Epoch: 4 [20/907 (2%)] Loss: 4.893584 | TIME: 33.17 min
+Train Epoch: 4 [40/907 (4%)] Loss: 4.891349 | TIME: 33.42 min
+Train Epoch: 4 [60/907 (7%)] Loss: 4.915997 | TIME: 33.65 min
+|||I9_MARGIN stats@2800: pairsA/batch=985.4 pairsB/batch=604.7 violated=0.816 mean_loss=1.1291 gold_in_beam=0.627
+Train Epoch: 4 [80/907 (9%)] Loss: 5.007551 | TIME: 33.89 min
+Train Epoch: 4 [100/907 (11%)] Loss: 4.860943 | TIME: 34.13 min
+Train Epoch: 4 [120/907 (13%)] Loss: 5.213065 | TIME: 34.37 min
+Train Epoch: 4 [140/907 (15%)] Loss: 4.871467 | TIME: 34.60 min
+Train Epoch: 4 [160/907 (18%)] Loss: 4.745289 | TIME: 34.84 min
+|||I9_MARGIN stats@2900: pairsA/batch=984.1 pairsB/batch=591.3 violated=0.821 mean_loss=1.1539 gold_in_beam=0.633
+Train Epoch: 4 [180/907 (20%)] Loss: 4.691430 | TIME: 35.08 min
+Train Epoch: 4 [200/907 (22%)] Loss: 5.010778 | TIME: 35.32 min
+Train Epoch: 4 [220/907 (24%)] Loss: 4.802596 | TIME: 35.55 min
+Train Epoch: 4 [240/907 (26%)] Loss: 4.609301 | TIME: 35.79 min
+Train Epoch: 4 [260/907 (29%)] Loss: 4.700070 | TIME: 36.03 min
+|||I9_MARGIN stats@3000: pairsA/batch=1029.9 pairsB/batch=563.7 violated=0.807 mean_loss=1.1321 gold_in_beam=0.652
+Train Epoch: 4 [280/907 (31%)] Loss: 4.836556 | TIME: 36.26 min
+Train Epoch: 4 [300/907 (33%)] Loss: 4.746928 | TIME: 36.50 min
+Train Epoch: 4 [320/907 (35%)] Loss: 4.928460 | TIME: 36.74 min
+Train Epoch: 4 [340/907 (37%)] Loss: 4.474298 | TIME: 36.97 min
+Train Epoch: 4 [360/907 (40%)] Loss: 4.713141 | TIME: 37.21 min
+|||I9_MARGIN stats@3100: pairsA/batch=1005.0 pairsB/batch=533.1 violated=0.813 mean_loss=1.1312 gold_in_beam=0.660
+Train Epoch: 4 [380/907 (42%)] Loss: 4.877357 | TIME: 37.45 min
+Train Epoch: 4 [400/907 (44%)] Loss: 4.619580 | TIME: 37.69 min
+Train Epoch: 4 [420/907 (46%)] Loss: 4.638190 | TIME: 37.93 min
+Train Epoch: 4 [440/907 (49%)] Loss: 4.934059 | TIME: 38.16 min
+Train Epoch: 4 [460/907 (51%)] Loss: 4.842078 | TIME: 38.40 min
+|||I9_MARGIN stats@3200: pairsA/batch=1031.1 pairsB/batch=538.8 violated=0.814 mean_loss=1.1440 gold_in_beam=0.663
+Train Epoch: 4 [480/907 (53%)] Loss: 4.617775 | TIME: 38.64 min
+Train Epoch: 4 [500/907 (55%)] Loss: 4.974560 | TIME: 38.88 min
+Train Epoch: 4 [520/907 (57%)] Loss: 4.540574 | TIME: 39.12 min
+Train Epoch: 4 [540/907 (60%)] Loss: 4.689697 | TIME: 39.36 min
+Train Epoch: 4 [560/907 (62%)] Loss: 4.537642 | TIME: 39.59 min
+|||I9_MARGIN stats@3300: pairsA/batch=999.6 pairsB/batch=544.8 violated=0.818 mean_loss=1.1393 gold_in_beam=0.654
+Train Epoch: 4 [580/907 (64%)] Loss: 4.446926 | TIME: 39.83 min
+Train Epoch: 4 [600/907 (66%)] Loss: 4.630257 | TIME: 40.06 min
+Train Epoch: 4 [620/907 (68%)] Loss: 4.514096 | TIME: 40.31 min
+Train Epoch: 4 [640/907 (71%)] Loss: 4.596749 | TIME: 40.55 min
+Train Epoch: 4 [660/907 (73%)] Loss: 4.679053 | TIME: 40.78 min
+|||I9_MARGIN stats@3400: pairsA/batch=1040.8 pairsB/batch=525.8 violated=0.821 mean_loss=1.1294 gold_in_beam=0.670
+Train Epoch: 4 [680/907 (75%)] Loss: 4.560403 | TIME: 41.02 min
+Train Epoch: 4 [700/907 (77%)] Loss: 4.749161 | TIME: 41.26 min
+Train Epoch: 4 [720/907 (79%)] Loss: 4.563655 | TIME: 41.50 min
+Train Epoch: 4 [740/907 (82%)] Loss: 4.512809 | TIME: 41.73 min
+Train Epoch: 4 [760/907 (84%)] Loss: 4.385517 | TIME: 41.97 min
+|||I9_MARGIN stats@3500: pairsA/batch=1030.8 pairsB/batch=514.7 violated=0.826 mean_loss=1.1236 gold_in_beam=0.672
+Train Epoch: 4 [780/907 (86%)] Loss: 4.385144 | TIME: 42.20 min
+Train Epoch: 4 [800/907 (88%)] Loss: 4.293502 | TIME: 42.44 min
+Train Epoch: 4 [820/907 (90%)] Loss: 4.338998 | TIME: 42.68 min
+Train Epoch: 4 [840/907 (93%)] Loss: 4.448393 | TIME: 42.92 min
+Train Epoch: 4 [860/907 (95%)] Loss: 4.275796 | TIME: 43.16 min
+|||I9_MARGIN stats@3600: pairsA/batch=1048.6 pairsB/batch=523.2 violated=0.829 mean_loss=1.1065 gold_in_beam=0.672
+Train Epoch: 4 [880/907 (97%)] Loss: 4.430795 | TIME: 43.40 min
+Train Epoch: 4 [900/907 (99%)] Loss: 4.356621 | TIME: 43.64 min
+|||train result:{'recall_at_1': 0.04888854875070332, 'recall_at_5': 0.17807109972145402, 'recall_at_10': 0.2883323725921423, 'recall_at_20': 0.44793330248219976, 'recall_at_30': 0.5746354703260844, 'MRR_mls': np.float64(0.20382826754793326)}
+|||train epoch 4 TIME: 43.73 min
+|||MEM: 9.1%
+
+DEV EPOCH 4
+|||dev result:{'recall_at_1': 0.025396825396825397, 'recall_at_5': 0.10095238095238097, 'recall_at_10': 0.17184126984126982, 'recall_at_20': 0.26957142857142863, 'recall_at_30': 0.38696825396825396, 'MRR_mls': np.float64(0.12228335513098848)}
+|||dev epoch 4 TIME: 43.81 min
+
+TEST EPOCH 4
+|||test result:{'recall_at_1': 0.09943310657596374, 'recall_at_5': 0.24531368102796675, 'recall_at_10': 0.34663643235071817, 'recall_at_20': 0.44799697656840515, 'recall_at_30': 0.5712396069538928, 'MRR_mls': np.float64(0.2500613279688793)}
+|||test epoch 4 TIME: 43.88 min
+Saving best checkpoint: best_models/ELAM/V2_jcm_s45/recall_at_20_best_epoch.pth ...
+    epoch          : 4
+
+TRAIN EPOCH 5
+train:
+Train Epoch: 5 [0/907 (0%)] Loss: 4.209133 | TIME: 43.93 min
+Train Epoch: 5 [20/907 (2%)] Loss: 4.235514 | TIME: 44.17 min
+Train Epoch: 5 [40/907 (4%)] Loss: 4.229642 | TIME: 44.40 min
+Train Epoch: 5 [60/907 (7%)] Loss: 4.253336 | TIME: 44.64 min
+|||I9_MARGIN stats@3700: pairsA/batch=1040.6 pairsB/batch=521.5 violated=0.827 mean_loss=1.0804 gold_in_beam=0.671
+Train Epoch: 5 [80/907 (9%)] Loss: 4.403013 | TIME: 44.88 min
+Train Epoch: 5 [100/907 (11%)] Loss: 4.227571 | TIME: 45.11 min
+Train Epoch: 5 [120/907 (13%)] Loss: 4.297217 | TIME: 45.36 min
+Train Epoch: 5 [140/907 (15%)] Loss: 4.476886 | TIME: 45.60 min
+Train Epoch: 5 [160/907 (18%)] Loss: 4.219380 | TIME: 45.83 min
+|||I9_MARGIN stats@3800: pairsA/batch=1067.3 pairsB/batch=494.4 violated=0.832 mean_loss=1.0938 gold_in_beam=0.689
+Train Epoch: 5 [180/907 (20%)] Loss: 4.100466 | TIME: 46.07 min
+Train Epoch: 5 [200/907 (22%)] Loss: 4.373497 | TIME: 46.31 min
+Train Epoch: 5 [220/907 (24%)] Loss: 4.631707 | TIME: 46.54 min
+Train Epoch: 5 [240/907 (26%)] Loss: 4.529874 | TIME: 46.78 min
+Train Epoch: 5 [260/907 (29%)] Loss: 4.312976 | TIME: 47.02 min
+|||I9_MARGIN stats@3900: pairsA/batch=1045.1 pairsB/batch=492.4 violated=0.829 mean_loss=1.0614 gold_in_beam=0.685
+Train Epoch: 5 [280/907 (31%)] Loss: 4.123901 | TIME: 47.26 min
+Train Epoch: 5 [300/907 (33%)] Loss: 4.304325 | TIME: 47.50 min
+Train Epoch: 5 [320/907 (35%)] Loss: 4.202107 | TIME: 47.74 min
+Train Epoch: 5 [340/907 (37%)] Loss: 4.176111 | TIME: 47.98 min
+Train Epoch: 5 [360/907 (40%)] Loss: 4.380685 | TIME: 48.22 min
+|||I9_MARGIN stats@4000: pairsA/batch=1065.1 pairsB/batch=502.6 violated=0.835 mean_loss=1.0651 gold_in_beam=0.684
+Train Epoch: 5 [380/907 (42%)] Loss: 4.267486 | TIME: 48.46 min
+Train Epoch: 5 [400/907 (44%)] Loss: 4.033534 | TIME: 48.70 min
+Train Epoch: 5 [420/907 (46%)] Loss: 3.868065 | TIME: 48.93 min
+Train Epoch: 5 [440/907 (49%)] Loss: 3.984423 | TIME: 49.18 min
+Train Epoch: 5 [460/907 (51%)] Loss: 4.321475 | TIME: 49.41 min
+|||I9_MARGIN stats@4100: pairsA/batch=1074.8 pairsB/batch=476.3 violated=0.828 mean_loss=1.0572 gold_in_beam=0.698
+Train Epoch: 5 [480/907 (53%)] Loss: 4.350806 | TIME: 49.65 min
+Train Epoch: 5 [500/907 (55%)] Loss: 4.131116 | TIME: 49.89 min
+Train Epoch: 5 [520/907 (57%)] Loss: 4.233652 | TIME: 50.12 min
+Train Epoch: 5 [540/907 (60%)] Loss: 4.093765 | TIME: 50.36 min
+Train Epoch: 5 [560/907 (62%)] Loss: 3.717835 | TIME: 50.60 min
+|||I9_MARGIN stats@4200: pairsA/batch=1070.6 pairsB/batch=490.9 violated=0.832 mean_loss=1.0556 gold_in_beam=0.691
+Train Epoch: 5 [580/907 (64%)] Loss: 4.053734 | TIME: 50.83 min
+Train Epoch: 5 [600/907 (66%)] Loss: 4.216082 | TIME: 51.07 min
+Train Epoch: 5 [620/907 (68%)] Loss: 4.231380 | TIME: 51.31 min
+Train Epoch: 5 [640/907 (71%)] Loss: 4.123520 | TIME: 51.55 min
+Train Epoch: 5 [660/907 (73%)] Loss: 4.163556 | TIME: 51.78 min
+|||I9_MARGIN stats@4300: pairsA/batch=1079.8 pairsB/batch=492.2 violated=0.842 mean_loss=1.0681 gold_in_beam=0.692
+Train Epoch: 5 [680/907 (75%)] Loss: 4.296558 | TIME: 52.02 min
+Train Epoch: 5 [700/907 (77%)] Loss: 4.032653 | TIME: 52.26 min
+Train Epoch: 5 [720/907 (79%)] Loss: 4.134892 | TIME: 52.50 min
+Train Epoch: 5 [740/907 (82%)] Loss: 3.737313 | TIME: 52.73 min
+Train Epoch: 5 [760/907 (84%)] Loss: 3.749656 | TIME: 52.97 min
+|||I9_MARGIN stats@4400: pairsA/batch=1077.1 pairsB/batch=478.5 violated=0.835 mean_loss=1.0550 gold_in_beam=0.697
+Train Epoch: 5 [780/907 (86%)] Loss: 3.953584 | TIME: 53.21 min
+Train Epoch: 5 [800/907 (88%)] Loss: 4.147511 | TIME: 53.44 min
+Train Epoch: 5 [820/907 (90%)] Loss: 3.747795 | TIME: 53.68 min
+Train Epoch: 5 [840/907 (93%)] Loss: 3.922229 | TIME: 53.92 min
+Train Epoch: 5 [860/907 (95%)] Loss: 4.412097 | TIME: 54.15 min
+|||I9_MARGIN stats@4500: pairsA/batch=1079.8 pairsB/batch=457.4 violated=0.833 mean_loss=1.0564 gold_in_beam=0.706
+Train Epoch: 5 [880/907 (97%)] Loss: 4.065485 | TIME: 54.39 min
+Train Epoch: 5 [900/907 (99%)] Loss: 4.354839 | TIME: 54.63 min
+|||train result:{'recall_at_1': 0.0508497885126187, 'recall_at_5': 0.1885812179871023, 'recall_at_10': 0.3100302921896393, 'recall_at_20': 0.48197295961097564, 'recall_at_30': 0.6092228220390136, 'MRR_mls': np.float64(0.20731735431213089)}
+|||train epoch 5 TIME: 54.73 min
+|||MEM: 9.0%
+
+DEV EPOCH 5
+|||dev result:{'recall_at_1': 0.033174603174603176, 'recall_at_5': 0.10806349206349208, 'recall_at_10': 0.1858412698412698, 'recall_at_20': 0.27617460317460324, 'recall_at_30': 0.3841269841269841, 'MRR_mls': np.float64(0.12860248834875188)}
+|||dev epoch 5 TIME: 54.80 min
+
+TEST EPOCH 5
+|||test result:{'recall_at_1': 0.08038548752834467, 'recall_at_5': 0.2582388510959939, 'recall_at_10': 0.36409674981103557, 'recall_at_20': 0.5130385487528343, 'recall_at_30': 0.6149659863945579, 'MRR_mls': np.float64(0.24441165185068903)}
+|||test epoch 5 TIME: 54.87 min
+Saving best checkpoint: best_models/ELAM/V2_jcm_s45/recall_at_20_best_epoch.pth ...
+    epoch          : 5
+
+TRAIN EPOCH 6
+train:
+Train Epoch: 6 [0/907 (0%)] Loss: 4.119045 | TIME: 54.93 min
+Train Epoch: 6 [20/907 (2%)] Loss: 4.071483 | TIME: 55.16 min
+Train Epoch: 6 [40/907 (4%)] Loss: 4.288668 | TIME: 55.40 min
+Train Epoch: 6 [60/907 (7%)] Loss: 4.308314 | TIME: 55.64 min
+|||I9_MARGIN stats@4600: pairsA/batch=1107.9 pairsB/batch=482.2 violated=0.840 mean_loss=1.0626 gold_in_beam=0.701
+Train Epoch: 6 [80/907 (9%)] Loss: 4.173697 | TIME: 55.88 min
+Train Epoch: 6 [100/907 (11%)] Loss: 3.967337 | TIME: 56.11 min
+Train Epoch: 6 [120/907 (13%)] Loss: 4.205819 | TIME: 56.35 min
+Train Epoch: 6 [140/907 (15%)] Loss: 3.961475 | TIME: 56.59 min
+Train Epoch: 6 [160/907 (18%)] Loss: 4.134903 | TIME: 56.82 min
+|||I9_MARGIN stats@4700: pairsA/batch=1084.2 pairsB/batch=440.9 violated=0.830 mean_loss=1.0309 gold_in_beam=0.715
+Train Epoch: 6 [180/907 (20%)] Loss: 4.089910 | TIME: 57.06 min
+Train Epoch: 6 [200/907 (22%)] Loss: 3.884530 | TIME: 57.30 min
+Train Epoch: 6 [220/907 (24%)] Loss: 4.062249 | TIME: 57.55 min
+Train Epoch: 6 [240/907 (26%)] Loss: 4.044257 | TIME: 57.78 min
+Train Epoch: 6 [260/907 (29%)] Loss: 4.017437 | TIME: 58.02 min
+|||I9_MARGIN stats@4800: pairsA/batch=1100.1 pairsB/batch=451.1 violated=0.838 mean_loss=1.0343 gold_in_beam=0.713
+Train Epoch: 6 [280/907 (31%)] Loss: 4.101457 | TIME: 58.26 min
+Train Epoch: 6 [300/907 (33%)] Loss: 4.205765 | TIME: 58.49 min
+Train Epoch: 6 [320/907 (35%)] Loss: 3.949497 | TIME: 58.73 min
+Train Epoch: 6 [340/907 (37%)] Loss: 4.082600 | TIME: 58.97 min
+Train Epoch: 6 [360/907 (40%)] Loss: 4.005622 | TIME: 59.21 min
+|||I9_MARGIN stats@4900: pairsA/batch=1107.3 pairsB/batch=454.4 violated=0.834 mean_loss=1.0351 gold_in_beam=0.713
+Train Epoch: 6 [380/907 (42%)] Loss: 4.175327 | TIME: 59.45 min
+Train Epoch: 6 [400/907 (44%)] Loss: 4.178140 | TIME: 59.69 min
+Train Epoch: 6 [420/907 (46%)] Loss: 4.064524 | TIME: 59.92 min
+Train Epoch: 6 [440/907 (49%)] Loss: 3.995120 | TIME: 1.00 h
+Train Epoch: 6 [460/907 (51%)] Loss: 4.077847 | TIME: 1.01 h
+|||I9_MARGIN stats@5000: pairsA/batch=1106.8 pairsB/batch=439.0 violated=0.832 mean_loss=1.0419 gold_in_beam=0.721
+Train Epoch: 6 [480/907 (53%)] Loss: 4.298114 | TIME: 1.01 h
+Train Epoch: 6 [500/907 (55%)] Loss: 3.989611 | TIME: 1.01 h
+Train Epoch: 6 [520/907 (57%)] Loss: 4.051593 | TIME: 1.02 h
+Train Epoch: 6 [540/907 (60%)] Loss: 3.843484 | TIME: 1.02 h
+Train Epoch: 6 [560/907 (62%)] Loss: 4.286894 | TIME: 1.03 h
+|||I9_MARGIN stats@5100: pairsA/batch=1122.7 pairsB/batch=423.4 violated=0.835 mean_loss=1.0329 gold_in_beam=0.730
+Train Epoch: 6 [580/907 (64%)] Loss: 4.138573 | TIME: 1.03 h
+Train Epoch: 6 [600/907 (66%)] Loss: 4.167305 | TIME: 1.03 h
+Train Epoch: 6 [620/907 (68%)] Loss: 4.038298 | TIME: 1.04 h
+Train Epoch: 6 [640/907 (71%)] Loss: 4.102330 | TIME: 1.04 h
+Train Epoch: 6 [660/907 (73%)] Loss: 4.067231 | TIME: 1.05 h
+|||I9_MARGIN stats@5200: pairsA/batch=1128.0 pairsB/batch=413.0 violated=0.831 mean_loss=1.0270 gold_in_beam=0.735
+Train Epoch: 6 [680/907 (75%)] Loss: 4.164871 | TIME: 1.05 h
+Train Epoch: 6 [700/907 (77%)] Loss: 3.983284 | TIME: 1.05 h
+Train Epoch: 6 [720/907 (79%)] Loss: 4.104581 | TIME: 1.06 h
+Train Epoch: 6 [740/907 (82%)] Loss: 4.170553 | TIME: 1.06 h
+Train Epoch: 6 [760/907 (84%)] Loss: 3.878431 | TIME: 1.07 h
+|||I9_MARGIN stats@5300: pairsA/batch=1127.7 pairsB/batch=440.2 violated=0.837 mean_loss=1.0336 gold_in_beam=0.724
+Train Epoch: 6 [780/907 (86%)] Loss: 3.912160 | TIME: 1.07 h
+Train Epoch: 6 [800/907 (88%)] Loss: 4.221986 | TIME: 1.07 h
+Train Epoch: 6 [820/907 (90%)] Loss: 4.083906 | TIME: 1.08 h
+Train Epoch: 6 [840/907 (93%)] Loss: 3.971070 | TIME: 1.08 h
+Train Epoch: 6 [860/907 (95%)] Loss: 3.894911 | TIME: 1.09 h
+|||I9_MARGIN stats@5400: pairsA/batch=1105.1 pairsB/batch=422.3 violated=0.836 mean_loss=1.0254 gold_in_beam=0.727
+Train Epoch: 6 [880/907 (97%)] Loss: 3.951014 | TIME: 1.09 h
+Train Epoch: 6 [900/907 (99%)] Loss: 3.686648 | TIME: 1.09 h
+|||train result:{'recall_at_1': 0.05302405970439638, 'recall_at_5': 0.1988753161818153, 'recall_at_10': 0.32765637977402645, 'recall_at_20': 0.5053356542294463, 'recall_at_30': 0.6330759670790075, 'MRR_mls': np.float64(0.2109349982544466)}
+|||train epoch 6 TIME: 1.10 h
+|||MEM: 9.0%
+
+DEV EPOCH 6
+|||dev result:{'recall_at_1': 0.032063492063492065, 'recall_at_5': 0.1032857142857143, 'recall_at_10': 0.20117460317460314, 'recall_at_20': 0.3082857142857143, 'recall_at_30': 0.41068253968253954, 'MRR_mls': np.float64(0.13651142769037242)}
+|||dev epoch 6 TIME: 1.10 h
+
+TEST EPOCH 6
+|||test result:{'recall_at_1': 0.10079365079365081, 'recall_at_5': 0.2568783068783068, 'recall_at_10': 0.3552532123960696, 'recall_at_20': 0.504572940287226, 'recall_at_30': 0.5972033257747544, 'MRR_mls': np.float64(0.2603229034583661)}
+|||test epoch 6 TIME: 1.10 h
+Saving best checkpoint: best_models/ELAM/V2_jcm_s45/recall_at_20_best_epoch.pth ...
+    epoch          : 6
+
+TRAIN EPOCH 7
+train:
+Train Epoch: 7 [0/907 (0%)] Loss: 3.856497 | TIME: 1.10 h
+Train Epoch: 7 [20/907 (2%)] Loss: 4.005747 | TIME: 1.10 h
+Train Epoch: 7 [40/907 (4%)] Loss: 3.865196 | TIME: 1.11 h
+|||I9_MARGIN stats@5500: pairsA/batch=1124.9 pairsB/batch=398.3 violated=0.833 mean_loss=1.0323 gold_in_beam=0.742
+Train Epoch: 7 [60/907 (7%)] Loss: 3.874143 | TIME: 1.11 h
+Train Epoch: 7 [80/907 (9%)] Loss: 4.455859 | TIME: 1.11 h
+Train Epoch: 7 [100/907 (11%)] Loss: 3.888206 | TIME: 1.12 h
+Train Epoch: 7 [120/907 (13%)] Loss: 4.000216 | TIME: 1.12 h
+Train Epoch: 7 [140/907 (15%)] Loss: 3.694206 | TIME: 1.13 h
+|||I9_MARGIN stats@5600: pairsA/batch=1138.6 pairsB/batch=424.6 violated=0.834 mean_loss=1.0385 gold_in_beam=0.732
+Train Epoch: 7 [160/907 (18%)] Loss: 4.003704 | TIME: 1.13 h
+Train Epoch: 7 [180/907 (20%)] Loss: 3.908757 | TIME: 1.13 h
+Train Epoch: 7 [200/907 (22%)] Loss: 4.073427 | TIME: 1.14 h
+Train Epoch: 7 [220/907 (24%)] Loss: 3.946954 | TIME: 1.14 h
+Train Epoch: 7 [240/907 (26%)] Loss: 4.122259 | TIME: 1.15 h
+|||I9_MARGIN stats@5700: pairsA/batch=1142.4 pairsB/batch=412.4 violated=0.834 mean_loss=1.0074 gold_in_beam=0.737
+Train Epoch: 7 [260/907 (29%)] Loss: 3.900457 | TIME: 1.15 h
+Train Epoch: 7 [280/907 (31%)] Loss: 3.933357 | TIME: 1.15 h
+Train Epoch: 7 [300/907 (33%)] Loss: 3.790385 | TIME: 1.16 h
+Train Epoch: 7 [320/907 (35%)] Loss: 4.110250 | TIME: 1.16 h
+Train Epoch: 7 [340/907 (37%)] Loss: 4.169910 | TIME: 1.17 h
+|||I9_MARGIN stats@5800: pairsA/batch=1140.0 pairsB/batch=387.2 violated=0.830 mean_loss=1.0240 gold_in_beam=0.749
+Train Epoch: 7 [360/907 (40%)] Loss: 3.948719 | TIME: 1.17 h
+Train Epoch: 7 [380/907 (42%)] Loss: 3.981481 | TIME: 1.17 h
+Train Epoch: 7 [400/907 (44%)] Loss: 3.960984 | TIME: 1.18 h
+Train Epoch: 7 [420/907 (46%)] Loss: 4.104340 | TIME: 1.18 h
+Train Epoch: 7 [440/907 (49%)] Loss: 4.008221 | TIME: 1.19 h
+|||I9_MARGIN stats@5900: pairsA/batch=1164.0 pairsB/batch=395.9 violated=0.832 mean_loss=1.0276 gold_in_beam=0.750
+Train Epoch: 7 [460/907 (51%)] Loss: 4.169806 | TIME: 1.19 h
+Train Epoch: 7 [480/907 (53%)] Loss: 3.968441 | TIME: 1.19 h
+Train Epoch: 7 [500/907 (55%)] Loss: 3.964900 | TIME: 1.20 h
+Train Epoch: 7 [520/907 (57%)] Loss: 4.003058 | TIME: 1.20 h
+Train Epoch: 7 [540/907 (60%)] Loss: 4.101809 | TIME: 1.21 h
+|||I9_MARGIN stats@6000: pairsA/batch=1141.5 pairsB/batch=386.0 violated=0.833 mean_loss=1.0073 gold_in_beam=0.750
+Train Epoch: 7 [560/907 (62%)] Loss: 4.103355 | TIME: 1.21 h
+Train Epoch: 7 [580/907 (64%)] Loss: 3.841557 | TIME: 1.21 h
+Train Epoch: 7 [600/907 (66%)] Loss: 4.032483 | TIME: 1.22 h
+Train Epoch: 7 [620/907 (68%)] Loss: 3.917127 | TIME: 1.22 h
+Train Epoch: 7 [640/907 (71%)] Loss: 4.045284 | TIME: 1.23 h
+|||I9_MARGIN stats@6100: pairsA/batch=1133.9 pairsB/batch=374.6 violated=0.829 mean_loss=1.0121 gold_in_beam=0.755
+Train Epoch: 7 [660/907 (73%)] Loss: 3.817142 | TIME: 1.23 h
+Train Epoch: 7 [680/907 (75%)] Loss: 3.894622 | TIME: 1.23 h
+Train Epoch: 7 [700/907 (77%)] Loss: 3.835216 | TIME: 1.24 h
+Train Epoch: 7 [720/907 (79%)] Loss: 3.951318 | TIME: 1.24 h
+Train Epoch: 7 [740/907 (82%)] Loss: 3.848329 | TIME: 1.25 h
+|||I9_MARGIN stats@6200: pairsA/batch=1152.4 pairsB/batch=404.6 violated=0.831 mean_loss=1.0131 gold_in_beam=0.744
+Train Epoch: 7 [760/907 (84%)] Loss: 3.961432 | TIME: 1.25 h
+Train Epoch: 7 [780/907 (86%)] Loss: 3.759203 | TIME: 1.25 h
+Train Epoch: 7 [800/907 (88%)] Loss: 4.006622 | TIME: 1.26 h
+Train Epoch: 7 [820/907 (90%)] Loss: 3.903653 | TIME: 1.26 h
+Train Epoch: 7 [840/907 (93%)] Loss: 3.934954 | TIME: 1.27 h
+|||I9_MARGIN stats@6300: pairsA/batch=1165.4 pairsB/batch=382.1 violated=0.832 mean_loss=1.0175 gold_in_beam=0.756
+Train Epoch: 7 [860/907 (95%)] Loss: 4.147936 | TIME: 1.27 h
+Train Epoch: 7 [880/907 (97%)] Loss: 3.867323 | TIME: 1.27 h
+Train Epoch: 7 [900/907 (99%)] Loss: 3.926056 | TIME: 1.28 h
+|||train result:{'recall_at_1': 0.05452320881192646, 'recall_at_5': 0.2074545162145955, 'recall_at_10': 0.3454903196373958, 'recall_at_20': 0.5252653301622936, 'recall_at_30': 0.6521128275160303, 'MRR_mls': np.float64(0.214472836949157)}
+|||train epoch 7 TIME: 1.28 h
+|||MEM: 9.0%
+
+DEV EPOCH 7
+|||dev result:{'recall_at_1': 0.030396825396825394, 'recall_at_5': 0.1030634920634921, 'recall_at_10': 0.19973015873015867, 'recall_at_20': 0.29806349206349214, 'recall_at_30': 0.3979047619047618, 'MRR_mls': np.float64(0.13292348003443308)}
+|||dev epoch 7 TIME: 1.28 h
+
+TEST EPOCH 7
+|||test result:{'recall_at_1': 0.095124716553288, 'recall_at_5': 0.2578609221466364, 'recall_at_10': 0.3529856386999246, 'recall_at_20': 0.49765684051398323, 'recall_at_30': 0.5953514739229027, 'MRR_mls': np.float64(0.2533638550504167)}
+|||test epoch 7 TIME: 1.28 h
+    epoch          : 7
+
+TRAIN EPOCH 8
+train:
+Train Epoch: 8 [0/907 (0%)] Loss: 3.983084 | TIME: 1.28 h
+Train Epoch: 8 [20/907 (2%)] Loss: 4.037899 | TIME: 1.29 h
+Train Epoch: 8 [40/907 (4%)] Loss: 4.066082 | TIME: 1.29 h
+|||I9_MARGIN stats@6400: pairsA/batch=1170.2 pairsB/batch=375.9 violated=0.823 mean_loss=1.0041 gold_in_beam=0.759
+Train Epoch: 8 [60/907 (7%)] Loss: 4.035926 | TIME: 1.29 h
+Train Epoch: 8 [80/907 (9%)] Loss: 3.709187 | TIME: 1.30 h
+Train Epoch: 8 [100/907 (11%)] Loss: 4.149432 | TIME: 1.30 h
+Train Epoch: 8 [120/907 (13%)] Loss: 4.046976 | TIME: 1.31 h
+Train Epoch: 8 [140/907 (15%)] Loss: 3.916766 | TIME: 1.31 h
+|||I9_MARGIN stats@6500: pairsA/batch=1169.8 pairsB/batch=356.9 violated=0.831 mean_loss=1.0069 gold_in_beam=0.769
+Train Epoch: 8 [160/907 (18%)] Loss: 3.930374 | TIME: 1.31 h
+Train Epoch: 8 [180/907 (20%)] Loss: 3.985387 | TIME: 1.32 h
+Train Epoch: 8 [200/907 (22%)] Loss: 4.022643 | TIME: 1.32 h
+Train Epoch: 8 [220/907 (24%)] Loss: 4.168309 | TIME: 1.33 h
+Train Epoch: 8 [240/907 (26%)] Loss: 3.936788 | TIME: 1.33 h
+|||I9_MARGIN stats@6600: pairsA/batch=1160.1 pairsB/batch=358.7 violated=0.827 mean_loss=1.0033 gold_in_beam=0.767
+Train Epoch: 8 [260/907 (29%)] Loss: 3.946381 | TIME: 1.33 h
+Train Epoch: 8 [280/907 (31%)] Loss: 4.145499 | TIME: 1.34 h
+Train Epoch: 8 [300/907 (33%)] Loss: 3.933261 | TIME: 1.34 h
+Train Epoch: 8 [320/907 (35%)] Loss: 3.923484 | TIME: 1.34 h
+Train Epoch: 8 [340/907 (37%)] Loss: 4.029480 | TIME: 1.35 h
+|||I9_MARGIN stats@6700: pairsA/batch=1193.1 pairsB/batch=339.6 violated=0.822 mean_loss=0.9951 gold_in_beam=0.781
+Train Epoch: 8 [360/907 (40%)] Loss: 4.007727 | TIME: 1.35 h
+Train Epoch: 8 [380/907 (42%)] Loss: 3.880653 | TIME: 1.36 h
+Train Epoch: 8 [400/907 (44%)] Loss: 3.848213 | TIME: 1.36 h
+Train Epoch: 8 [420/907 (46%)] Loss: 3.969259 | TIME: 1.36 h
+Train Epoch: 8 [440/907 (49%)] Loss: 3.724456 | TIME: 1.37 h
+|||I9_MARGIN stats@6800: pairsA/batch=1149.5 pairsB/batch=370.6 violated=0.825 mean_loss=0.9980 gold_in_beam=0.759
+Train Epoch: 8 [460/907 (51%)] Loss: 4.082756 | TIME: 1.37 h
+Train Epoch: 8 [480/907 (53%)] Loss: 4.124244 | TIME: 1.38 h
+Train Epoch: 8 [500/907 (55%)] Loss: 4.011922 | TIME: 1.38 h
+Train Epoch: 8 [520/907 (57%)] Loss: 3.853280 | TIME: 1.38 h
+Train Epoch: 8 [540/907 (60%)] Loss: 3.708879 | TIME: 1.39 h
+|||I9_MARGIN stats@6900: pairsA/batch=1207.0 pairsB/batch=388.5 violated=0.833 mean_loss=1.0191 gold_in_beam=0.759
+Train Epoch: 8 [560/907 (62%)] Loss: 3.950828 | TIME: 1.39 h
+Train Epoch: 8 [580/907 (64%)] Loss: 3.941334 | TIME: 1.40 h
+Train Epoch: 8 [600/907 (66%)] Loss: 3.966537 | TIME: 1.40 h
+Train Epoch: 8 [620/907 (68%)] Loss: 3.921899 | TIME: 1.40 h
+Train Epoch: 8 [640/907 (71%)] Loss: 3.583149 | TIME: 1.41 h
+|||I9_MARGIN stats@7000: pairsA/batch=1166.8 pairsB/batch=360.9 violated=0.823 mean_loss=0.9978 gold_in_beam=0.767
+Train Epoch: 8 [660/907 (73%)] Loss: 3.844085 | TIME: 1.41 h
+Train Epoch: 8 [680/907 (75%)] Loss: 4.054270 | TIME: 1.42 h
+Train Epoch: 8 [700/907 (77%)] Loss: 3.887081 | TIME: 1.42 h
+Train Epoch: 8 [720/907 (79%)] Loss: 3.849170 | TIME: 1.42 h
+Train Epoch: 8 [740/907 (82%)] Loss: 3.697864 | TIME: 1.43 h
+|||I9_MARGIN stats@7100: pairsA/batch=1186.1 pairsB/batch=336.6 violated=0.822 mean_loss=0.9822 gold_in_beam=0.780
+Train Epoch: 8 [760/907 (84%)] Loss: 3.780184 | TIME: 1.43 h
+Train Epoch: 8 [780/907 (86%)] Loss: 3.711235 | TIME: 1.44 h
+Train Epoch: 8 [800/907 (88%)] Loss: 3.822082 | TIME: 1.44 h
+Train Epoch: 8 [820/907 (90%)] Loss: 3.827359 | TIME: 1.44 h
+Train Epoch: 8 [840/907 (93%)] Loss: 3.726595 | TIME: 1.45 h
+|||I9_MARGIN stats@7200: pairsA/batch=1188.8 pairsB/batch=339.8 violated=0.818 mean_loss=1.0027 gold_in_beam=0.779
+Train Epoch: 8 [860/907 (95%)] Loss: 3.800839 | TIME: 1.45 h
+Train Epoch: 8 [880/907 (97%)] Loss: 3.703441 | TIME: 1.46 h
+Train Epoch: 8 [900/907 (99%)] Loss: 4.055934 | TIME: 1.46 h
+|||train result:{'recall_at_1': 0.05700863185183304, 'recall_at_5': 0.2177403670528615, 'recall_at_10': 0.36323640538782265, 'recall_at_20': 0.5476210964046188, 'recall_at_30': 0.6687362111012985, 'MRR_mls': np.float64(0.21843822925400624)}
+|||train epoch 8 TIME: 1.46 h
+|||MEM: 9.2%
+
+DEV EPOCH 8
+|||dev result:{'recall_at_1': 0.02484126984126984, 'recall_at_5': 0.1185079365079365, 'recall_at_10': 0.19806349206349202, 'recall_at_20': 0.29161904761904767, 'recall_at_30': 0.4082857142857142, 'MRR_mls': np.float64(0.1281104686166992)}
+|||dev epoch 8 TIME: 1.46 h
+
+TEST EPOCH 8
+|||test result:{'recall_at_1': 0.08945578231292517, 'recall_at_5': 0.2652305366591081, 'recall_at_10': 0.33257747543461835, 'recall_at_20': 0.4764172335600908, 'recall_at_30': 0.6015873015873017, 'MRR_mls': np.float64(0.2502670796245277)}
+|||test epoch 8 TIME: 1.46 h
+    epoch          : 8
+
+TRAIN EPOCH 9
+train:
+Train Epoch: 9 [0/907 (0%)] Loss: 3.916340 | TIME: 1.46 h
+Train Epoch: 9 [20/907 (2%)] Loss: 3.937023 | TIME: 1.47 h
+Train Epoch: 9 [40/907 (4%)] Loss: 4.095939 | TIME: 1.47 h
+|||I9_MARGIN stats@7300: pairsA/batch=1205.5 pairsB/batch=314.6 violated=0.820 mean_loss=0.9828 gold_in_beam=0.795
+Train Epoch: 9 [60/907 (7%)] Loss: 3.747725 | TIME: 1.48 h
+Train Epoch: 9 [80/907 (9%)] Loss: 3.980642 | TIME: 1.48 h
+Train Epoch: 9 [100/907 (11%)] Loss: 4.026010 | TIME: 1.48 h
+Train Epoch: 9 [120/907 (13%)] Loss: 4.200376 | TIME: 1.49 h
+Train Epoch: 9 [140/907 (15%)] Loss: 4.032499 | TIME: 1.49 h
+|||I9_MARGIN stats@7400: pairsA/batch=1205.9 pairsB/batch=325.2 violated=0.824 mean_loss=0.9969 gold_in_beam=0.789
+Train Epoch: 9 [160/907 (18%)] Loss: 3.812367 | TIME: 1.50 h
+Train Epoch: 9 [180/907 (20%)] Loss: 3.862027 | TIME: 1.50 h
+Train Epoch: 9 [200/907 (22%)] Loss: 4.069056 | TIME: 1.50 h
+Train Epoch: 9 [220/907 (24%)] Loss: 3.942492 | TIME: 1.51 h
+Train Epoch: 9 [240/907 (26%)] Loss: 4.006176 | TIME: 1.51 h
+|||I9_MARGIN stats@7500: pairsA/batch=1213.3 pairsB/batch=313.9 violated=0.806 mean_loss=0.9671 gold_in_beam=0.796
+Train Epoch: 9 [260/907 (29%)] Loss: 3.734612 | TIME: 1.52 h
+Train Epoch: 9 [280/907 (31%)] Loss: 3.923061 | TIME: 1.52 h
+Train Epoch: 9 [300/907 (33%)] Loss: 3.940145 | TIME: 1.52 h
+Train Epoch: 9 [320/907 (35%)] Loss: 3.636962 | TIME: 1.53 h
+Train Epoch: 9 [340/907 (37%)] Loss: 4.121731 | TIME: 1.53 h
+|||I9_MARGIN stats@7600: pairsA/batch=1211.4 pairsB/batch=314.9 violated=0.810 mean_loss=0.9939 gold_in_beam=0.795
+Train Epoch: 9 [360/907 (40%)] Loss: 3.644076 | TIME: 1.54 h
+Train Epoch: 9 [380/907 (42%)] Loss: 3.983850 | TIME: 1.54 h
+Train Epoch: 9 [400/907 (44%)] Loss: 4.129639 | TIME: 1.54 h
+Train Epoch: 9 [420/907 (46%)] Loss: 3.737118 | TIME: 1.55 h
+Train Epoch: 9 [440/907 (49%)] Loss: 4.031761 | TIME: 1.55 h
+|||I9_MARGIN stats@7700: pairsA/batch=1221.9 pairsB/batch=322.9 violated=0.814 mean_loss=0.9896 gold_in_beam=0.793
+Train Epoch: 9 [460/907 (51%)] Loss: 4.135517 | TIME: 1.56 h
+Train Epoch: 9 [480/907 (53%)] Loss: 3.893952 | TIME: 1.56 h
+Train Epoch: 9 [500/907 (55%)] Loss: 3.913568 | TIME: 1.56 h
+Train Epoch: 9 [520/907 (57%)] Loss: 4.028375 | TIME: 1.57 h
+Train Epoch: 9 [540/907 (60%)] Loss: 3.705754 | TIME: 1.57 h
+|||I9_MARGIN stats@7800: pairsA/batch=1231.7 pairsB/batch=310.0 violated=0.809 mean_loss=0.9861 gold_in_beam=0.801
+Train Epoch: 9 [560/907 (62%)] Loss: 3.863179 | TIME: 1.58 h
+Train Epoch: 9 [580/907 (64%)] Loss: 4.032461 | TIME: 1.58 h
+Train Epoch: 9 [600/907 (66%)] Loss: 3.842595 | TIME: 1.58 h
+Train Epoch: 9 [620/907 (68%)] Loss: 3.733128 | TIME: 1.59 h
+Train Epoch: 9 [640/907 (71%)] Loss: 3.774146 | TIME: 1.59 h
+|||I9_MARGIN stats@7900: pairsA/batch=1204.5 pairsB/batch=294.4 violated=0.807 mean_loss=0.9862 gold_in_beam=0.805
+Train Epoch: 9 [660/907 (73%)] Loss: 3.590487 | TIME: 1.60 h
+Train Epoch: 9 [680/907 (75%)] Loss: 3.965405 | TIME: 1.60 h
+Train Epoch: 9 [700/907 (77%)] Loss: 3.669064 | TIME: 1.60 h
+Train Epoch: 9 [720/907 (79%)] Loss: 4.120495 | TIME: 1.61 h
+Train Epoch: 9 [740/907 (82%)] Loss: 3.867540 | TIME: 1.61 h
+|||I9_MARGIN stats@8000: pairsA/batch=1204.1 pairsB/batch=312.6 violated=0.813 mean_loss=0.9936 gold_in_beam=0.796
+Train Epoch: 9 [760/907 (84%)] Loss: 3.764501 | TIME: 1.62 h
+Train Epoch: 9 [780/907 (86%)] Loss: 3.929490 | TIME: 1.62 h
+Train Epoch: 9 [800/907 (88%)] Loss: 3.681269 | TIME: 1.62 h
+Train Epoch: 9 [820/907 (90%)] Loss: 3.672647 | TIME: 1.63 h
+Train Epoch: 9 [840/907 (93%)] Loss: 3.962228 | TIME: 1.63 h
+|||I9_MARGIN stats@8100: pairsA/batch=1227.4 pairsB/batch=279.8 violated=0.804 mean_loss=0.9778 gold_in_beam=0.816
+Train Epoch: 9 [860/907 (95%)] Loss: 3.889194 | TIME: 1.64 h
+Train Epoch: 9 [880/907 (97%)] Loss: 3.841901 | TIME: 1.64 h
+Train Epoch: 9 [900/907 (99%)] Loss: 3.954599 | TIME: 1.64 h
+|||train result:{'recall_at_1': 0.06268927024147981, 'recall_at_5': 0.23446309684678968, 'recall_at_10': 0.38799918138086814, 'recall_at_20': 0.5729276658355255, 'recall_at_30': 0.690497764884352, 'MRR_mls': np.float64(0.22980828769443784)}
+|||train epoch 9 TIME: 1.64 h
+|||MEM: 9.2%
+
+DEV EPOCH 9
+|||dev result:{'recall_at_1': 0.03117460317460317, 'recall_at_5': 0.10895238095238097, 'recall_at_10': 0.18673015873015872, 'recall_at_20': 0.28306349206349213, 'recall_at_30': 0.3986190476190475, 'MRR_mls': np.float64(0.13294183279586272)}
+|||dev epoch 9 TIME: 1.65 h
+
+TEST EPOCH 9
+|||test result:{'recall_at_1': 0.09285714285714287, 'recall_at_5': 0.24841269841269845, 'recall_at_10': 0.3368858654572941, 'recall_at_20': 0.4696523053665911, 'recall_at_30': 0.5899092970521543, 'MRR_mls': np.float64(0.24145203284480962)}
+|||test epoch 9 TIME: 1.65 h
+    epoch          : 9
+
+TRAIN EPOCH 10
+train:
+Train Epoch: 10 [0/907 (0%)] Loss: 3.865691 | TIME: 1.65 h
+Train Epoch: 10 [20/907 (2%)] Loss: 3.839299 | TIME: 1.65 h
+|||I9_MARGIN stats@8200: pairsA/batch=1258.0 pairsB/batch=306.7 violated=0.803 mean_loss=0.9772 gold_in_beam=0.805
+Train Epoch: 10 [40/907 (4%)] Loss: 3.788038 | TIME: 1.66 h
+Train Epoch: 10 [60/907 (7%)] Loss: 3.701111 | TIME: 1.66 h
+Train Epoch: 10 [80/907 (9%)] Loss: 3.791587 | TIME: 1.66 h
+Train Epoch: 10 [100/907 (11%)] Loss: 3.890161 | TIME: 1.67 h
+Train Epoch: 10 [120/907 (13%)] Loss: 3.915135 | TIME: 1.67 h
+|||I9_MARGIN stats@8300: pairsA/batch=1251.7 pairsB/batch=266.8 violated=0.801 mean_loss=0.9678 gold_in_beam=0.826
+Train Epoch: 10 [140/907 (15%)] Loss: 3.958540 | TIME: 1.68 h
+Train Epoch: 10 [160/907 (18%)] Loss: 3.487272 | TIME: 1.68 h
+Train Epoch: 10 [180/907 (20%)] Loss: 3.964259 | TIME: 1.68 h
+Train Epoch: 10 [200/907 (22%)] Loss: 3.661606 | TIME: 1.69 h
+Train Epoch: 10 [220/907 (24%)] Loss: 3.510255 | TIME: 1.69 h
+|||I9_MARGIN stats@8400: pairsA/batch=1250.2 pairsB/batch=257.9 violated=0.795 mean_loss=0.9634 gold_in_beam=0.829
+Train Epoch: 10 [240/907 (26%)] Loss: 3.953053 | TIME: 1.70 h
+Train Epoch: 10 [260/907 (29%)] Loss: 4.009240 | TIME: 1.70 h
+Train Epoch: 10 [280/907 (31%)] Loss: 3.899881 | TIME: 1.70 h
+Train Epoch: 10 [300/907 (33%)] Loss: 3.813170 | TIME: 1.71 h
+Train Epoch: 10 [320/907 (35%)] Loss: 3.758923 | TIME: 1.71 h
+|||I9_MARGIN stats@8500: pairsA/batch=1248.6 pairsB/batch=275.0 violated=0.785 mean_loss=0.9609 gold_in_beam=0.820
+Train Epoch: 10 [340/907 (37%)] Loss: 3.379738 | TIME: 1.71 h
+Train Epoch: 10 [360/907 (40%)] Loss: 3.738016 | TIME: 1.72 h
+Train Epoch: 10 [380/907 (42%)] Loss: 3.762353 | TIME: 1.72 h
+Train Epoch: 10 [400/907 (44%)] Loss: 3.866622 | TIME: 1.73 h
+Train Epoch: 10 [420/907 (46%)] Loss: 3.643706 | TIME: 1.73 h
+|||I9_MARGIN stats@8600: pairsA/batch=1246.9 pairsB/batch=254.2 violated=0.786 mean_loss=0.9585 gold_in_beam=0.831
+Train Epoch: 10 [440/907 (49%)] Loss: 3.937858 | TIME: 1.73 h
+Train Epoch: 10 [460/907 (51%)] Loss: 3.545945 | TIME: 1.74 h
+Train Epoch: 10 [480/907 (53%)] Loss: 3.561076 | TIME: 1.74 h
+Train Epoch: 10 [500/907 (55%)] Loss: 3.645833 | TIME: 1.75 h
+Train Epoch: 10 [520/907 (57%)] Loss: 3.886058 | TIME: 1.75 h
+|||I9_MARGIN stats@8700: pairsA/batch=1273.4 pairsB/batch=257.1 violated=0.787 mean_loss=0.9506 gold_in_beam=0.833
+Train Epoch: 10 [540/907 (60%)] Loss: 3.833039 | TIME: 1.75 h
+Train Epoch: 10 [560/907 (62%)] Loss: 3.757921 | TIME: 1.76 h
+Train Epoch: 10 [580/907 (64%)] Loss: 3.794406 | TIME: 1.76 h
+Train Epoch: 10 [600/907 (66%)] Loss: 3.689275 | TIME: 1.77 h
+Train Epoch: 10 [620/907 (68%)] Loss: 3.892988 | TIME: 1.77 h
+|||I9_MARGIN stats@8800: pairsA/batch=1246.0 pairsB/batch=254.6 violated=0.779 mean_loss=0.9480 gold_in_beam=0.831
+Train Epoch: 10 [640/907 (71%)] Loss: 3.903799 | TIME: 1.77 h
+Train Epoch: 10 [660/907 (73%)] Loss: 3.846052 | TIME: 1.78 h
+Train Epoch: 10 [680/907 (75%)] Loss: 4.022321 | TIME: 1.78 h
+Train Epoch: 10 [700/907 (77%)] Loss: 4.046262 | TIME: 1.79 h
+Train Epoch: 10 [720/907 (79%)] Loss: 3.901129 | TIME: 1.79 h
+|||I9_MARGIN stats@8900: pairsA/batch=1254.8 pairsB/batch=237.4 violated=0.777 mean_loss=0.9370 gold_in_beam=0.842
+Train Epoch: 10 [740/907 (82%)] Loss: 3.659392 | TIME: 1.79 h
+Train Epoch: 10 [760/907 (84%)] Loss: 3.638670 | TIME: 1.80 h
+Train Epoch: 10 [780/907 (86%)] Loss: 3.777293 | TIME: 1.80 h
+Train Epoch: 10 [800/907 (88%)] Loss: 3.712707 | TIME: 1.81 h
+Train Epoch: 10 [820/907 (90%)] Loss: 3.886827 | TIME: 1.81 h
+|||I9_MARGIN stats@9000: pairsA/batch=1278.2 pairsB/batch=246.8 violated=0.777 mean_loss=0.9414 gold_in_beam=0.839
+Train Epoch: 10 [840/907 (93%)] Loss: 3.868055 | TIME: 1.81 h
+Train Epoch: 10 [860/907 (95%)] Loss: 3.571956 | TIME: 1.82 h
+Train Epoch: 10 [880/907 (97%)] Loss: 3.758526 | TIME: 1.82 h
+Train Epoch: 10 [900/907 (99%)] Loss: 3.973739 | TIME: 1.83 h
+|||train result:{'recall_at_1': 0.07038401153605624, 'recall_at_5': 0.26358344330637284, 'recall_at_10': 0.4227278570289752, 'recall_at_20': 0.6025490920349389, 'recall_at_30': 0.7136225044971345, 'MRR_mls': np.float64(0.24551973745063102)}
+|||train epoch 10 TIME: 1.83 h
+|||MEM: 8.7%
+
+DEV EPOCH 10
+|||dev result:{'recall_at_1': 0.027507936507936506, 'recall_at_5': 0.09595238095238097, 'recall_at_10': 0.17939682539682536, 'recall_at_20': 0.3188412698412699, 'recall_at_30': 0.43117460317460304, 'MRR_mls': np.float64(0.13065683406755385)}
+|||dev epoch 10 TIME: 1.83 h
+
+TEST EPOCH 10
+|||test result:{'recall_at_1': 0.07902494331065762, 'recall_at_5': 0.22913832199546477, 'recall_at_10': 0.3397581254724113, 'recall_at_20': 0.5151927437641723, 'recall_at_30': 0.6193877551020408, 'MRR_mls': np.float64(0.23368863758114194)}
+|||test epoch 10 TIME: 1.83 h
+Saving best checkpoint: best_models/ELAM/V2_jcm_s45/recall_at_20_best_epoch.pth ...
+    epoch          : 10
+[V2_jcm_s45] EXIT=0 wall=6661s
+[V2_jcm_s45] DONE dev-best-epoch=10
