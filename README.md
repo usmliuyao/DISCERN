@@ -1,4 +1,12 @@
-# DISCERN: code
+# DISCERN: A Framework for Distinguishing Legal Cases under the Same Charge in Legal Case Retrieval
+
+Yao Liu, Xiaoping Zhan, Zhilan Liu, Tien-Ping Tan
+
+DISCERN ranks the cases under the charge predicted by a charge-first generative retrieval model by their facts. For each training query, a comparison set holds the retrieved cases and the missed relevant cases; a two-level score adds the similarity between the encoded texts of a case and the query case to the generation probability of the case; and a pairwise objective trains the score to rank every relevant case above the retrieved non-relevant cases. This repository holds the code, configurations, test predictions and training logs behind every number of the paper.
+
+The citation will be added when the paper is published.
+
+## Code
 
 DISCERN is implemented as patches to the released code of the charge-first generative retrieval model GEAR (https://github.com/E-qin/GEAR, commit `f09d6a7`). Each patch reproduces, byte for byte, the code that produced one group of results in the paper. `verify.sh` checks this.
 
@@ -43,3 +51,6 @@ The per-epoch test predictions of the runs are in `results/ELAM/` and `results/L
 
 ## Figure icons
 The schematic figures (Figs 1, 3 and 5) use the duotone icons of `@phosphor-icons/core` 2.1.1 (MIT). Unpack the package into `figures/icons/package/` before running the `build_fig*_svg.py` scripts: `cd figures && mkdir -p icons && npm pack @phosphor-icons/core@2.1.1 && tar xzf phosphor-icons-core-2.1.1.tgz -C icons`.
+
+## License
+The code written for DISCERN is released under the MIT License (`LICENSE`). The patches in `patches/` modify the released code of GEAR (https://github.com/E-qin/GEAR, commit `f09d6a7`); the GEAR code they contain remains under the terms of the GEAR release, and the ELAM and LeCaRDv2 data are not part of this repository.
