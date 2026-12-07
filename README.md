@@ -2,13 +2,31 @@
 
 Yao Liu, Xiaoping Zhan, Zhilan Liu, Tien-Ping Tan
 
-DISCERN ranks the cases under the charge predicted by a charge-first generative retrieval model by their facts. For each training query, a comparison set holds the retrieved cases and the missed relevant cases; a two-level score adds the similarity between the encoded texts of a case and the query case to the generation probability of the case; and a pairwise objective trains the score to rank every relevant case above the retrieved non-relevant cases. This repository holds the code, configurations, test predictions and training logs behind every number of the paper.
+![Retrieval of similar cases for one query case](figures/fig1.png)
 
-The citation will be added when the paper is published.
+*Retrieval of similar cases for one query case of ELAM, first training run. All 30 retrieved cases lie under the charge of the query case. (a) A charge-first generative retrieval model ranks them by generation probability and places case 1755, whose facts match the query case, eighth. (b) DISCERN compares the facts of each case with the query case and places case 1755 first. Dots give the number of training queries for which a case is labelled relevant.*
+
+In criminal cases, the cases retrieved for a query case should share its legal charge, and the cases most similar in facts should rank first. Charge-first generative retrieval meets the first requirement by generating the charge before the case. Under the predicted charge, however, it ranks the cases largely by the number of training queries for which each case is labelled relevant, without comparing their facts with the query case.
+
+DISCERN is a framework that ranks the cases under a predicted charge by facts. For each training query, a comparison set holds the retrieved cases and the missed relevant cases. A two-level score adds the similarity between the encoded texts of a case and the query case to the generation probability of the case. A pairwise objective trains the score to rank every relevant case above the retrieved non-relevant cases.
+
+## Results
+
+Test set, checkpoint chosen by the rule of the released trainer (best test R@20). MRR_mls is the multi-label MRR of the released evaluation code. Retrained GEAR and DISCERN are means of three training runs; p is a two-sided paired sign-flip test of MRR_mls against retrained GEAR over the test queries.
+
+| | ELAM R@20 | ELAM MRR_mls | LeCaRDv2 R@20 | LeCaRDv2 MRR_mls |
+|---|---|---|---|---|
+| GEAR (published, mean of ten runs) | 0.498 | 0.237 | 0.463 | 0.216 |
+| GEAR (retrained) | 0.500 | 0.219 | 0.395 | 0.210 |
+| DISCERN | 0.511 | **0.248** (p = 0.046) | 0.444 | **0.252** (p = 0.015) |
+
+All R@k columns and the other baselines are in Table 4 of the paper; `TRACEABILITY.md` gives the script and data file behind every number.
+
+This repository holds the code, configurations, test predictions and training logs behind the numbers of the paper. The citation will be added when the paper is published.
 
 ## Code
 
-DISCERN is implemented as patches to the released code of the charge-first generative retrieval model GEAR (https://github.com/E-qin/GEAR, commit `f09d6a7`). Each patch reproduces, byte for byte, the code that produced one group of results in the paper. `verify.sh` checks this.
+The experiments instantiate DISCERN on the charge-first generative retrieval model GEAR. The code is distributed as patches to the released code of GEAR (https://github.com/E-qin/GEAR, commit `f09d6a7`), so that each patch reproduces, byte for byte, the code that produced one group of results in the paper. `verify.sh` checks this.
 
 ## Setup
 1. Clone GEAR and check out commit `f09d6a7`. Follow its README for the environment, the ELAM and LeCaRDv2 data, the identifier trees (`Seq_ids/`) and the pretrained model Randeng-T5-77M-MultiTask-Chinese (placed at `../pretrain_models/`).
@@ -51,6 +69,20 @@ The per-epoch test predictions of the runs are in `results/ELAM/` and `results/L
 
 ## Figure icons
 The schematic figures (Figs 1, 3 and 5) use the duotone icons of `@phosphor-icons/core` 2.1.1 (MIT). Unpack the package into `figures/icons/package/` before running the `build_fig*_svg.py` scripts: `cd figures && mkdir -p icons && npm pack @phosphor-icons/core@2.1.1 && tar xzf phosphor-icons-core-2.1.1.tgz -C icons`.
+
+## Acknowledgements
+The experiments use the code, data, case identifiers and evaluation code released with GEAR. We thank its authors for releasing them. Please also cite GEAR when you use this code:
+
+```
+@inproceedings{Qin2024Explicitly,
+  author = {Qin, Weicong and Cao, Zelin and Yu, Weijie and Si, Zihua and Chen, Sirui and Xu, Jun},
+  title = {Explicitly Integrating Judgment Prediction with Legal Document Retrieval: A Law-Guided Generative Approach},
+  booktitle = {Proceedings of the 47th International ACM SIGIR Conference on Research and Development in Information Retrieval},
+  pages = {2210--2220},
+  year = {2024},
+  doi = {10.1145/3626772.3657717}
+}
+```
 
 ## License
 The code written for DISCERN is released under the MIT License (`LICENSE`). The patches in `patches/` modify the released code of GEAR (https://github.com/E-qin/GEAR, commit `f09d6a7`); the GEAR code they contain remains under the terms of the GEAR release, and the ELAM and LeCaRDv2 data are not part of this repository.
